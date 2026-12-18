@@ -21,8 +21,9 @@ export const HeroSection = () => {
 						</h1>
 
 						<p className="text-base md:text-sm text-muted-foreground max-1-1xl mx-auto opacity-0 animate-fade-in-delay-3">
-							I'm a Junior Java Full-Stack Developer and career shifter passionate about building scalable web applications. I develop full-stack applications using Java, Spring Boot, PostgreSQL, JavaScript, Ruby and REST APIs, with experience deploying projects to the cloud. I'm continuously learning and excited to contribute to real-world software development.
-						</p>
+								Full-Stack Web Developer | Software Engineering & AI-Assisted Development
+								<br/>
+								I build web applications from frontend to backend, working with Java, Ruby, JavaScript, Typescript, React, Next.js. My experience spans responsive web design, RESTful API development, database management, and AI integration. I enjoy solving problems, exploring modern technologies, and creating practical, user-centered software solutions.						</p>
 
 						<div className="pt-4 opacity-0 animate-fade-in-delay-4">
 							<a href="#projects" className="cosmic-button">						

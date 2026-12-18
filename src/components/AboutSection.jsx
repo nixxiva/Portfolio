@@ -12,15 +12,17 @@ export const AboutSection = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 <div className="space-y-6">
                     <h3 className="text-2xl font-semibold">
-                        Passionate Web Developer
+                        My Journey as a Developer
                     </h3>
 
                     <p className="text-muted-foreground">
-                        With a hands-on experience in JavaScript, React, HTML, CSS, Java and Ruby on Rails. I completed the Full Stack Web Development bootcamp and TESDA Programming(JAVA) NCIII, where I built real full-stack projects from scratch. I enjoy creating clean, responsive interfaces and writing efficient, maintainable code, motivated by solving real problems and contributing to projects that deliver high value.
+                        My journey into software development began with a curiosity about how technology works and a desire to build solutions that make everyday tasks easier. I completed a Full-Stack Web Development bootcamp and TESDA Programming (Java) NC III training, which strengthened my foundation in programming and application development.
                     </p>
 
                     <p className="text-muted-foreground">
-                       I am passionate about solving complex challenges by writing clean, efficient, and user-centric code. My goal is to transform ideas into reliable digital products that deliver real value. I am eager to join a collaborative development team where I can continuously grow my skills, embrace new technologies, and contribute to meaningful features that enhance the user experience.
+                        I am currently working as an intern, gaining hands-on industry experience, expanding my technical knowledge, and developing my professional skills in a collaborative environment. Alongside my internship, I continue to build personal projects, explore modern technologies, and develop AI-powered applications.
+
+                        I am committed to continuous learning, writing clean and maintainable code, and delivering practical solutions. I look forward to pursuing a full-time opportunity where I can contribute my skills and grow as a software developer.                            
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
@@ -41,8 +43,8 @@ export const AboutSection = () => {
                                 <Code className="h-6 w-6 text-primary"/>
                             </div>
                             <div className="text-left">
-                                <h4 className="font-semibold text-lg">Web Development</h4>
-                                <p>Creating responsive websites and web applications with modern frameworks.</p>
+                                <h4 className="font-semibold text-lg">💻 Full-Stack Development</h4>
+                                <p>Building complete web applications, from responsive user interfaces to backend services, APIs, and database management.</p>
                             </div>
                         </div>
                     </div>
@@ -53,8 +55,8 @@ export const AboutSection = () => {
                                 <User className="h-6 w-6 text-primary"/>
                             </div>
                             <div className="text-left">
-                                <h4 className="font-semibold text-lg">UI/UX Design</h4>
-                                <p>Designing intuitive user interfaces and seamless user experiences .</p>
+                                <h4 className="font-semibold text-lg">🤖 AI & Automation</h4>
+                                <p>Exploring artificial intelligence and integrating AI-powered features to simplify tasks and improve application functionality.</p>
                             </div>
                         </div>
                     </div>
@@ -65,8 +67,8 @@ export const AboutSection = () => {
                                 <Briefcase className="h-6 w-6 text-primary"/>
                             </div>
                             <div className="text-left">
-                                <h4 className="font-semibold text-lg">Team Collaboration</h4>
-                                <p>Collaborating effectively within development team members to ensure features meet quality standards and within the deadline.</p>
+                                <h4 className="font-semibold text-lg">🧩 Problem-Solving & Collaboration</h4>
+                                <p>Breaking down complex problems, debugging applications, and collaborating with others to develop reliable software solutions.</p>
                             </div>
                         </div>
                     </div>
