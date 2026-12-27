@@ -1,4 +1,7 @@
-import { ExternalLink, Github, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, ArrowUp, Github } from "lucide-react";
+import { CaseDialog } from "./CaseDialog";
+import "./projects.css";
 
 const projects = [
     {
@@ -76,132 +79,54 @@ const projects = [
     }
 ];
 
-export const ProjectsSection = () => {
-    return (
-        <section id="projects" className="py-20 px-4 relative">
-            <div className="container mx-auto max-w-4xl">
+function ProjectFolder({ project, onOpen }) {
+  const thumbnail = project.image.replace(/\.[^.]+$/, ".webp");
+  return (
+    <button className="project-folder" aria-haspopup="dialog" onClick={() => onOpen(project)}>
+      <span className="tab-label">File No.<b>{String(project.id).padStart(2, "0")}</b></span>
+      <span className="folder-face paper">
+        <img src={thumbnail} alt="" loading="lazy" />
+        <strong>{project.title}</strong>
+        <span className="summary">
+          {project.tags.slice(0, 2).join(" · ")}
+          <ArrowUpRight aria-hidden="true" />
+        </span>
+      </span>
+    </button>
+  );
+}
 
-                {/* Section Heading */}
-                <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-                    Featured <span className="text-primary">Projects</span>
-                </h2>
+export function ProjectsSection() {
+  const [selected, setSelected] = useState(null);
+  const [expanded, setExpanded] = useState(false);
 
-                <p className="text-center text-muted-foreground text-sm mb-10 max-w-xl mx-auto leading-relaxed">
-                    A collection of projects showcasing my experience in
-                    full-stack development, AI integration, RESTful APIs,
-                    automated testing, and cloud deployment.
-                </p>
-
-                {/* Project Grid */}
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch auto-rows-fr">
-
-                    {projects.map((project) => (
-                        <article
-                            key={project.id}
-                            className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover flex flex-col h-full"
-                        >
-
-                            {/* Project Image */}
-								<div className="relative w-full aspect-video shrink-0 overflow-hidden">
-									<img
-										src={project.image}
-										alt={`${project.title} application preview`}
-										loading="lazy"
-										className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-									/>
-								</div>
-
-                            {/* Project Content */}
-                            <div className="p-4 flex flex-col flex-1 text-left">
-
-                                {/* Title and Category */}
-                                <div className="flex items-start justify-between gap-3 mb-3">
-
-                                    <div className="min-w-0">
-                                        <h3 className="text-xl font-semibold tracking-tight">
-                                            {project.title}
-                                        </h3>
-
-                                        <p className="text-xs text-muted-foreground mt-0.5">
-                                            {project.subtitle}
-                                        </p>
-                                    </div>
-
-                                    <span className="shrink-0 flex items-center gap-1 text-[11px] font-medium text-primary mt-1">
-                                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                                        {project.category}
-                                    </span>
-
-                                </div>
-
-                                {/* Description */}
-                                <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-                                    {project.description}
-                                </p>
-
-                                {/* Minimal Technology Stack */}
-                                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-4">
-                                    {project.tags.map((tag, index) => (
-                                        <span
-                                            key={tag}
-                                            className="inline-flex items-center gap-2 text-[12px] font-medium text-muted-foreground"
-                                        >
-                                            {index !== 0 && (
-                                                <span className="text-primary/50">
-                                                    ·
-                                                </span>
-                                            )}
-                                            {tag}
-                                        </span>
-                                    ))}
-                                </div>
-
-                                {/* Project Links */}
-                                <div className="flex justify-between items-center gap-4 mt-auto pt-3 border-t border-border">
-
-                                    <a
-                                        href={project.demoUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={`View ${project.title} live demo`}
-                                        className="flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-primary transition-colors duration-300"
-                                    >
-                                        <ExternalLink size={14} />
-                                        Live Demo
-                                    </a>
-
-                                    <a
-                                        href={project.githubUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={`View ${project.title} source code`}
-                                        className="flex items-center gap-1.5 text-xs font-medium text-foreground/80 hover:text-primary transition-colors duration-300"
-                                    >
-                                        <Github size={14} />
-                                        Source Code
-                                    </a>
-
-                                </div>
-                            </div>
-                        </article>
-                    ))}
-
-                </div>
-
-                {/* GitHub Button */}
-                <div className="text-center mt-10">
-                    <a
-                        className="cosmic-button w-fit flex items-center mx-auto gap-2"
-                        href="https://github.com/nixxiva"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Explore My GitHub
-                        <ArrowRight size={16} />
-                    </a>
-                </div>
-
-            </div>
-        </section>
-    );
-};
+  return (
+    <section id="projects" className="paper">
+      <div className="wrap">
+        <div className="section-heading">
+          <h2>Project case files</h2>
+          <button aria-controls="project-files" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+            {expanded ? <>Show less <ArrowUp /></> : <>View all <ArrowUpRight /></>}
+          </button>
+        </div>
+        <div id="project-files" className={expanded ? "show-all" : ""}>
+          {projects.map(project =>
+            <ProjectFolder key={project.id} project={project} onOpen={setSelected} />
+          )}
+        </div>
+      </div>
+      {selected && (
+        <CaseDialog title={selected.title} onClose={() => setSelected(null)}>
+          <p className="category">{selected.category}</p>
+          <img className="dossier-shot" src={selected.image} alt={selected.title + " application screenshot"} />
+          <p>{selected.description}</p>
+          <p className="stack">{selected.tags.join(" · ")}</p>
+          <div className="actions">
+            <a className="action primary" href={selected.demoUrl} target="_blank" rel="noreferrer">Live demo <ArrowUpRight /></a>
+            <a className="action" href={selected.githubUrl} target="_blank" rel="noreferrer">GitHub <Github size={18} /></a>
+          </div>
+        </CaseDialog>
+      )}
+    </section>
+  );
+}

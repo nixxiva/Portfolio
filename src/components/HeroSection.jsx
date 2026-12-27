@@ -1,42 +1,36 @@
-import { ArrowDown } from "lucide-react";
+import { useRef } from "react";
+import { ArrowDownRight } from "lucide-react";
 
-export const HeroSection = () => {
+export function HeroSection() {
+  const artwork = useRef(null);
+
+  function moveArtwork(event) {
+    if (event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    artwork.current.style.setProperty("--dx", x * 12 + "px");
+    artwork.current.style.setProperty("--dy", y * 10 + "px");
+  }
+
   return (
-    <section 
-      id="hero" 
-      className="relative min-h-screen flex flex-col items-center justify-center px-4"
-		>
-				<div className="container max-w-4xl mx-auto text-center z-10">
-					<div className="space-y-6">
-						<h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-							<span className="opacity-0 animate-fade-in"> Hi, I'm</span>
-							<span className="text-primary opacity-0 animate-fade-in-delay-1"> 
-								{" "}
-								Sarah Angelica
-							</span>
-							<span className="text-gradient ml-2 opacity-0 animate-fade-in-delay-2"> 
-								{" "}
-								Bustinera
-							</span>
-						</h1>
-
-						<p className="text-base md:text-sm text-muted-foreground max-1-1xl mx-auto opacity-0 animate-fade-in-delay-3">
-								Full-Stack Web Developer | Software Engineering & AI-Assisted Development
-								<br/>
-								I build web applications from frontend to backend, working with Java, Ruby, JavaScript, Typescript, React, Next.js. My experience spans responsive web design, RESTful API development, database management, and AI integration. I enjoy solving problems, exploring modern technologies, and creating practical, user-centered software solutions.						</p>
-
-						<div className="pt-4 opacity-0 animate-fade-in-delay-4">
-							<a href="#projects" className="cosmic-button">						
-									View My Work
-							</a>
-						</div>
-					</div>
-				</div>
-
-				<div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce">
-					<span className="text-sm text-muted-foreground mb-2"> Scroll </span>
-					<ArrowDown className="h-5 w-5 text-primary"/>
-				</div>
+    <section className="hero wrap" onPointerMove={moveArtwork}
+      onPointerLeave={() => artwork.current.removeAttribute("style")}>
+      <div className="identity">
+        <p className="eyebrow">Developer profile</p>
+        <h1>Sarah Angelica<br />Bustinera<span>.</span></h1>
+        <p className="role">Full-Stack Web Developer</p>
+        <p className="location">Taguig, Philippines</p>
+        <div className="actions">
+          <a className="action primary" href="#projects">View projects <ArrowDownRight /></a>
+          <a className="action" href="/resume/Sarah_Bustinera_CV.pdf" target="_blank" rel="noreferrer">View CV</a>
+        </div>
+      </div>
+      <div className="artwork" ref={artwork} aria-hidden="true">
+        <img src="/materials/archive.webp" alt="" width="480" height="390" fetchPriority="high" />
+        <div className="map-layer" />
+        <div className="photo-layer" />
+      </div>
     </section>
   );
-};
+}
