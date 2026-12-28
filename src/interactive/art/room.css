@@ -6,14 +6,12 @@
 .cozy .face{left:2%;top:18%;width:10.7%}
 .cozy .pet{left:80%;top:65%;width:17%}
 .cozy .title{position:absolute;inset:21.975806451612904% auto auto 11.916771752837327%;width:21.37452711223203%;height:13.004032258064516%;background:15.156375300721733% 25.26071842410197% / 467.8466076696165% auto no-repeat}
-.cozy nav{position:absolute;inset:38.608870967741936% auto auto 1.5132408575031526%;width:30.517023959646913%;height:26.713709677419356%;background:2.1778584392014517% 52.68225584594223% / 327.68595041322317% auto no-repeat}
 .cozy .quick{position:absolute;inset:66.83467741935483% auto auto 7.124842370744011%;width:21.941992433795715%;height:7.661290322580645%;background:9.12762520193861% 72.37991266375546% / 455.7471264367816% auto no-repeat}
 .cozy .tag{position:absolute;inset:43.649193548387096% auto auto 56.179066834804544%;width:12.35813366960908%;height:9.778225806451612%;background:64.10071942446044% 48.37988826815643% / 809.1836734693877% auto no-repeat}
 .cozy .skills{position:absolute;inset:25.100806451612904% auto auto 84.30012610340479%;width:13.240857503152586%;height:11.290322580645162%;background:97.16569767441861% 28.295454545454547% / 755.2380952380952% auto no-repeat}
 .cozy .contact{position:absolute;inset:0% auto auto 72.00504413619169%;width:13.177805800756621%;height:12.5%;background:82.93391430646332% 0% / 758.8516746411483% auto no-repeat}
 .cozy .resume{position:absolute;inset:0% auto auto 86.2547288776797%;width:12.736443883984869%;height:12.5%;background:98.84393063583815% 0% / 785.1485148514852% auto no-repeat}
-.cozy :is(.title,nav,.quick,.tag,.skills,.contact,.resume){background-image:url(ui.png)}.cozy .title{mask-image:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 3% 97%,transparent);mask-composite:intersect}.cozy .face{width:10.7%}.cozy nav i{display:none}.cozy nav a{position:absolute;left:6%;width:88%;height:29%;top:33%}.cozy nav a+a{top:63%}
-.cozy nav a:hover,.cozy nav a:focus-visible{background:#ffbc4244}
+.cozy :is(.title,.quick,.tag,.skills,.contact,.resume){background-image:url(ui.png)}.cozy .title{mask-image:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 3% 97%,transparent);mask-composite:intersect}.cozy .face{width:10.7%}
 
 .roomShell .charcoal{background-image:url(characters.png);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:5.6415929203539825% 2.9484029484029484%}
 .roomShell .charcoalPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:5.9734513274336285% 55.208333333333336%}
@@ -29,8 +27,13 @@
 .cozy .monitor{inset:52% 34% 35% 57%}
 .cozy .books{inset:36% 8% 38% 79%}
 .cozy :is(button,a){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='28'%3E%3Cpath fill='wheat' stroke='black' stroke-width='2' d='M5 2h4v9h4v2h6v2h3v8h-3v3H9v-3H6v-3H2v-5h3Z'/%3E%3C/svg%3E") 6 3,pointer}
-.cozy :is(button,a):hover{filter:brightness(1.15);box-shadow:inset 0 0 1rem #ffe99888}
-.cozy :focus-visible{outline:3px dashed white;box-shadow:0 0 0 5px #492619}
+
+.cozy :focus-visible{outline:none;box-shadow:none}
+.cozy :is(.player,.face,.pet):focus-visible{
+  filter:drop-shadow(0 0 2px white) drop-shadow(0 0 5px #fff6a2) drop-shadow(0 0 4px #542515);
+}
+.cozy .light:focus-visible::after{opacity:1;filter:brightness(1.4)}
+.cozy nav a:focus-visible{color:#a34215;text-decoration:underline;text-underline-offset:3px}
 .cozy :is(button,a):active{translate:0 2px}
 
 .roomShell dialog::backdrop{background:#20132999}
@@ -43,13 +46,11 @@
 @keyframes typeKeys{to{translate:0 1%}}
 @keyframes blinkEyes{0%,97%{opacity:0}98%{opacity:1}}
 
-.toolbelt{display:flex;flex-wrap:wrap;justify-content:center;padding:10px;gap:7px}
+
 
 .cozy .pet{transform-origin:bottom;animation:petBreath 2s infinite alternate}
 .cozy .pet span{position:absolute;top:-12%;left:38%;color:#ff5865;font:bold 2.2cqw Georgia;-webkit-text-stroke:1px #542215}
 .cozy .pet .happy{animation:petHeart .8s both}
-.cozy .pet:has(.happy):after{content:"";position:absolute;right:7%;bottom:23%;width:25%;height:7%;border:1px solid #502419;background:#bb6d39;transform-origin:left;border-radius:60%;animation:wagTail .16s alternate 8 both}
-@keyframes wagTail{0%{rotate:-12deg;opacity:0}10%{opacity:1}90%{opacity:1}90%{rotate:-58deg}100%{rotate:-60deg;opacity:0}}
 @keyframes petHeart{50%{scale:1.8;translate:0 -60%}}
 @keyframes petBreath{to{scale:1 1.018}}
 
@@ -60,18 +61,9 @@
 .looks{display:flex;flex-wrap:wrap}
 .looks i{display:block;width:100%;background-repeat:no-repeat}
 
-.roomShell .smallOnly{display:none}
-
-.roomShell :is(button,a):focus-visible{outline:3px solid #f58b18}
-@media(max-width:700px){
- .roomShell .smallOnly{display:block}
- .roomShell .toolbelt{display:grid;grid-template-columns:repeat(2,1fr);width:100%}
- .roomShell .toolbelt>*{min-height:44px;text-align:center;text-decoration:none}
- .roomShell .toolbelt>:first-child{grid-column:span 2}
-}
 @media(prefers-reduced-motion:reduce){
  .roomShell *,.roomShell *:before,.roomShell *:after{animation:none!important}
- .cozy .face:after,.cozy .face:before,.cozy .pet:after{display:none}
+ .cozy .face:after,.cozy .face:before{display:none}
 }
 @font-face {
   font-family: Balcony;
@@ -104,7 +96,7 @@
   padding:10px 14px;border-bottom:4px double #af6335;
 }
 .roomShell dialog h2,.roomShell dialog h3{font:30px/1.2 Balcony,monospace;margin:0}
-.roomShell dialog h2::before{content:"◆";color:#be5a20;font:22px Georgia;margin-right:10px}
+.roomShell dialog h2::before{content:"\25C6";color:#be5a20;font:22px Georgia;margin-right:10px}
 .roomShell dialog h3{font-size:20px;display:flex;align-items:center;gap:10px}
 .roomShell dialog h3 span{background:#8d3f24;color:#ffebaa;padding:6px 9px;font:16px Balcony,monospace}
 .roomShell article{
@@ -126,13 +118,13 @@
 .roomShell dialog a+a::before,.roomShell dialog .close::before{
   background:linear-gradient(#fff7da 8%,#ffeac1 10%,#f5c68c 84%,#b9693a 86%);
 }
-.roomShell :is(dialog,.toolbelt) :is(a,button):is(:hover,:focus-visible)::before{background:#fff6b8;box-shadow:inset 0 0 0 4px #de772e}
+.roomShell :is(dialog,.toolbelt) :is(a,button):focus-visible::before{background:#fff6b8;box-shadow:inset 0 0 0 4px #de772e}
 .roomShell :is(dialog,.toolbelt) :is(a,button):active{translate:0 2px}
 .roomShell .looks button{flex:1;min-width:115px;text-transform:capitalize}
 .roomShell .looks [aria-pressed=true]::before{background:#ffebbe;box-shadow:inset 0 0 0 5px #bf5122}
-.roomShell .toolbelt .smallOnly{display:none}
+
 @media(max-width:700px){
-  .roomShell .toolbelt .smallOnly{display:block}
+
   .roomShell dialog h2{font-size:23px}
   .roomShell dialog h2::before{display:none}
   .roomShell dialog header{padding:8px}
@@ -141,9 +133,9 @@
 }
 .roomShell {
   height:100vh;height:100dvh;min-height:0;width:100%;
-  grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  background:radial-gradient(ellipse at center,#68363b,#271520 85%);
+  background:#ffaaa0;
 }
 
 .roomShell .stageFit {
@@ -157,7 +149,7 @@
   overflow:clip;
 }
 .roomShell .cozy {
-  width:min(100cqw,180cqh);
+  width:min(100cqw,159.88cqh);
 }
 .roomIntro {
   position:absolute;
@@ -166,105 +158,194 @@
 }
 .roomIntro > * {pointer-events:auto}
 
-.roomShell .toolbelt{max-width:100%;max-height:43dvh;overflow:auto;align-items:stretch}
-.roomShell .toolbelt>*{margin:0}
-.roomShell dialog{max-height:90dvh}
-@media(max-width:900px){
-  .roomShell .toolbelt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,690px)}
-  .roomShell .toolbelt>:first-child{grid-column:auto}
-  .roomShell .toolbelt :is(button,a){padding:12px 5px;font-size:14px}
-}
-@media(max-width:700px){
-  .roomShell .toolbelt{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-height:500px) and (orientation:landscape){
-  .roomShell{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) min(26vw,150px)}
-  .roomShell .toolbelt{display:flex;flex-direction:column;flex-wrap:nowrap;max-height:100%;width:100%;gap:3px;padding:4px;justify-content:flex-start;align-self:center}
-  .roomShell .toolbelt :is(button,a){font-size:13px;min-height:0;padding:8px 4px;flex:none}
-}
-
-/* Grow the full scene together. Trim only the outer scenery on wide screens. */
-@container (aspect-ratio > 1586/992) {
-  .roomShell .cozy {
-    justify-self:end;
-    align-self:start;
-    top:max(-1cqh,calc(50cqh - 31.274cqw));
-  }
-}
-
-/* Keep the project menu close to the roof even on ultrawide displays. */
-@container (aspect-ratio > 9/5) {
-  .roomShell .cozy {
-    --extra:calc(100cqw - 180cqh);
-    --gap:min(9cqh,calc(var(--extra) * .28));
-    --growth:min(34cqh,calc(var(--extra) * 1.35));
-    isolation:isolate;
-    overflow:visible;
-    background:none;
-  }
-  .cozy::after {
-    content:"";
-    position:absolute;
-    inset:0;
-    z-index:-2;
-    background:url(sunset.png) center/cover;
-    mask-image:linear-gradient(to right,transparent 17%,black 25%),
-      linear-gradient(to bottom right,transparent 27.7%,black 28.4%);
-    mask-composite:intersect;
-  }
-  .stageFit::before {
-    content:"";
-    position:absolute;
-    inset:-1cqh 0 auto;
-    height:112.59cqh;
-    background:url(horizon.png) left center / max(112.59cqh,calc(100cqw - 73cqh)) 100% no-repeat;
-  }
-  .cozy .roomIntro {
-    inset:auto;
-    top:46%;
-    left:calc(-1 * var(--gap) - var(--growth) * .32);
-    width:calc(100% + var(--growth));
-    aspect-ratio:1586/992;
-    transform:translateY(-45%);
-  }
-  .cozy.dusk::before {
-    left:calc(-1 * var(--extra));
-    background:radial-gradient(circle at calc(100% - 54cqh) 25%,#ffbe4822,transparent 7%,#17154891 33%,#13113cb5);
-  }
-  .cozy .pet span {font-size:3.96cqh}
-}
-
-
-/* Keep the actions directly under the picture on tall screens. */
-@media (orientation:portrait) {
-  .roomShell {
-    grid-template-rows:minmax(0,62.55vw) auto;
-    align-content:center;
-  }
-
-}
-/* Follow the stepped corners of the sprite instead of showing its sky-colored margins. */
-.cozy nav {
-  clip-path:polygon(5% 0.6%,95% 0.6%,95% 4.8%,97.5% 4.8%,97.5% 8.5%,99.6% 8.5%,99.6% 91%,97.5% 91%,97.5% 95%,95% 95%,95% 99%,5% 99%,5% 95%,2.4% 95%,2.4% 91%,.4% 91%,.4% 8.5%,2.4% 8.5%,2.4% 4.8%,5% 4.8%);
-}
 /* Keep the pixel button and accent strokes clear of the landscape. */
 .cozy .quick {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 348 76'%3E%3Cpath d='M51 3H293V7H299V11H304V16H310V55H304V62H298V67H293V72H50V68H44V63H38V57H34V17H39V11H46V7H51Z'/%3E%3Cpath stroke='black' stroke-width='7' d='M8 18L21 26M3 35H19M8 53L22 45M324 18L336 8M327 31L345 28M324 42L337 51'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
-/* Anchor the lit houses to the visible stage, independent of the room crop. */
-@container (aspect-ratio > 1586/992) {
-  .roomShell .cozy {isolation:isolate}
-  .cozy .village {
-    position:absolute;
-    z-index:-1;
-    pointer-events:none;
-    left:calc(0px - var(--extra,0px));
-    bottom:max(0px,calc(100% - 101cqh));
-    width:calc(31.9% + var(--extra,0px));
-    height:clamp(37cqh,calc(25cqh + 8cqw),46cqh);
-    background:url(village.png) left bottom / cover no-repeat;
-    mask-image:linear-gradient(transparent,black 35%),
-      linear-gradient(to right,black 84%,transparent);
-    mask-composite:intersect;
+/* The terrace always fits vertically. Only the sky grows on wide displays. */
+.roomShell dialog{max-height:90dvh}
+.stageFit{background:#ffa998 url(horizon.png) left center/cover no-repeat}
+.roomShell .cozy{
+  --extra:max(0px,100cqw - 159.88cqh);
+  --stretch:min(26cqh,calc(var(--extra) * .8));
+  --gap:min(8cqh,calc(var(--extra) * .25));
+  isolation:isolate;
+  overflow:visible;
+  justify-self:end;
+  background:none;
+}
+.cozy::after{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:url(sunset.png) center / 100% 100%;
+  mask-image:linear-gradient(to right,transparent 17%,black 25%),
+    linear-gradient(to bottom right,transparent 27.7%,black 28.4%);
+  mask-composite:intersect;
+}
+.cozy .roomIntro{
+  container-type:inline-size;
+  inset:auto;
+  top:45%;
+  left:calc(-1 * var(--gap) - var(--stretch) * .32);
+  width:calc(100% + var(--stretch));
+  aspect-ratio:1586/992;
+  transform:translateY(-45%);
+}
+.cozy.dusk::before{
+  left:calc(-1 * var(--extra));
+  background:radial-gradient(circle at calc(100% - 48cqh) 25%,#ffbe4822,transparent 7%,#17154891 33%,#13113cb5);
+}
+.cozy .pet span{font-size:min(3.6cqh,2.3cqw)}
+.cozy .village{
+  position:absolute;z-index:-1;pointer-events:none;
+  left:calc(-1 * var(--extra));bottom:0;
+  width:calc(31.9% + var(--extra));
+  height:clamp(37%,calc(24% + 8cqw),47%);
+  container-type:size;
+  mask-image:linear-gradient(transparent,black 32%),linear-gradient(to right,black 84%,transparent);
+  mask-composite:intersect;
+}
+@container (aspect-ratio >= 1586/992) {
+  .stageFit::before{
+    content:"";position:absolute;inset:0;
+    background:#ffa998 url(horizon.png) left top/max(100cqh,calc(100cqw - 65cqh)) 100% no-repeat;
   }
+}
+.cozy .roomIntro nav{
+  position:absolute;top:37%;left:2.4%;width:28.8%;height:30%;
+  display:grid;grid-template-rows:1fr repeat(3,1.1fr);align-items:stretch;
+  isolation:isolate;color:#442013;padding:.8cqw 1.3cqw 1.1cqw;
+  background:#542517;clip-path:var(--steps);text-align:center;
+}
+.roomIntro nav::before,.roomIntro nav::after{
+  content:"";position:absolute;z-index:-1;inset:.2cqw;
+  background:linear-gradient(#ffedc6,#d49759);clip-path:var(--steps);
+}
+.roomIntro nav::after{
+  inset:.52cqw;background:linear-gradient(120deg,#fff1ce,#ffdeaf);
+  box-shadow:inset 0 0 0 max(1px,.17cqw) #ad643c;
+}
+.roomIntro strong{align-self:center;font:bold 1.46cqw Georgia,serif}
+.cozy .roomIntro nav a{
+  font:bold 1.53cqw/1.1 Balcony,monospace;color:#391a13;text-decoration:none;
+  display:flex;align-items:center;gap:.9cqw;padding:0 1cqw;
+  transform-origin:left center;width:94%;
+}
+.cozy nav a::before{content:"";width:.7cqw;height:.9cqw;clip-path:polygon(0 0,100% 50%,0 100%);background:#5c2713;opacity:0}
+.cozy nav a:first-of-type::before{opacity:1}
+.cozy nav:has(a:hover) a:not(:hover)::before{opacity:0}
+.cozy nav a:hover::before,.cozy nav a:focus-visible::before{opacity:1}
+.cozy nav i{display:block;width:3.15cqw;flex:none;background-repeat:no-repeat}
+.cozy nav .meal{aspect-ratio:310/275;background-image:url(objects.png);background-size:404.516% auto;background-position:7.945% 91.522%}
+.cozy nav .market{aspect-ratio:350/300;background-image:url(objects.png);background-size:358.286% auto;background-position:50.442% 92.138%}
+.cozy nav .estate{aspect-ratio:1;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' shape-rendering='crispEdges'%3E%3Cpath fill='%2345221c' d='M1 9h2V7h2V5h2V3h2V1h2v2h2v2h1V3h3v6h2v3h-2v6H3v-6H1z'/%3E%3Cpath fill='%23b84626' d='M2 10h2V8h2V6h2V4h1V3h2v1h1v2h2v2h2v2h2v1h-3V9h-2V7h-2V5H9v2H7v2H5v2H2z'/%3E%3Cpath fill='%23ffc16b' d='M4 12h2v-2h2V8h1V7h2v1h1v2h2v2h2v5H4z'/%3E%3Cpath fill='%237a3427' d='M8 12h4v5H8zM5 12h2v2H5zM13 12h2v2h-2z'/%3E%3C/svg%3E")}
+.cozy .quick{top:68.2%;left:5.9%}
+
+/* Interaction follows the silhouettes, including the signs and lamp. */
+.cozy .tag{clip-path:polygon(5% 2%,95% 2%,99% 11%,99% 52%,94% 62%,52% 62%,42% 100%,41% 63%,6% 63%,1% 54%,1% 12%)}
+.cozy .skills{clip-path:polygon(6% 23%,81% 23%,87% 31%,87% 66%,81% 74%,28% 74%,14% 99%,16% 74%,5% 74%,1% 66%,1% 32%)}
+.cozy :is(.contact,.resume){transform-origin:top;clip-path:polygon(3% 0,96% 0,96% 100%,88% 100%,88% 82%,58% 87%,55% 99%,48% 99%,44% 87%,17% 85%,17% 99%,5% 99%)}
+.cozy .player{transform-origin:bottom}
+.cozy .light::after{
+  content:"";position:absolute;inset:0;background:url(sunset.png) 76.09% 20.93%/1250% 714.286% no-repeat;
+  clip-path:polygon(28% 10%,72% 10%,94% 33%,96% 70%,83% 91%,65% 95%,28% 94%,6% 75%,5% 38%);
+  opacity:0;transition:transform .2s ease;
+}
+.cozy :is(button,a),.roomShell :is(dialog,.toolbelt) :is(button,a),.menuToggle{
+  transition:transform .17s ease-out;
+  -webkit-tap-highlight-color:transparent;
+}
+@media(hover:hover){
+  .cozy :is(button,a):not(.books,.light,.monitor):hover,
+  .cozy:has(.monitor:hover) .tag,.cozy:has(.books:hover) .skills,
+  .roomShell :is(dialog,.toolbelt) :is(button,a):hover,.roomShell .menuToggle:hover{
+    transform:scale(1.055);
+  }
+  .cozy .light:hover::after{opacity:1;transform:scale(1.07)}
+}
+.roomShell .menuToggle{
+  position:absolute;bottom:max(14px,env(safe-area-inset-bottom));right:max(14px,env(safe-area-inset-right));
+  display:grid;place-items:center;width:52px;height:48px;color:#422018;
+  border:0;isolation:isolate;clip-path:var(--steps);background:#4a2018;
+}
+.menuToggle::before{content:"";position:absolute;inset:3px;background:linear-gradient(#fff0bc,#ffc65a 84%,#bb6027 85%);z-index:-1;clip-path:var(--steps)}
+.roomShell .toolbelt{
+  position:fixed;inset:auto max(14px,env(safe-area-inset-right)) calc(max(14px,env(safe-area-inset-bottom)) + 56px) auto;
+  margin:0;padding:14px;max-height:calc(100dvh - 96px);overflow:auto;
+  width:min(340px,92vw);border:3px double #692916;background:#ffe5b9;
+  clip-path:var(--steps);
+}
+.roomShell .toolbelt:popover-open{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.roomShell .toolbelt :is(button,a){padding-inline:5px;font-size:15px;text-decoration:none;text-align:center}
+.cozy .buchiTalk{
+  position:absolute;bottom:35%;right:2%;width:clamp(185px,17%,265px);
+  z-index:5;color:#412013;font:bold clamp(14px,1.2vw,21px)/1.2 Georgia,serif;
+  background:#ffebbd;border:3px solid #4e261a;padding:10px;text-align:center;
+  box-shadow:0 3px #a7522e;
+}
+.buchiTalk::after{content:"";position:absolute;top:100%;left:30%;border:10px solid transparent;border-top-color:#ffebbd}
+.cozy .buchiTalk button{font:14px Balcony,monospace;color:#5d2414;margin:8px auto 0;padding:7px;background:#ffd074;clip-path:var(--steps)}
+/* Ambient movement is confined to scenery. */
+.breeze{position:absolute;left:calc(-1 * var(--extra));top:0;width:calc(30% + var(--extra));height:100%;pointer-events:none;z-index:-1;overflow:hidden}
+.breeze::before,.breeze::after{
+  content:"";position:absolute;left:5%;top:24%;width:16%;height:.7%;background:#ffe2a950;
+  clip-path:polygon(0 60%,20% 60%,20% 30%,31% 30%,31% 0,51% 0,51% 34%,79% 34%,79% 62%,100% 62%,100% 100%,0 100%);
+  animation:drift 36s linear infinite alternate;
+}
+.breeze::after{top:66%;animation-delay:-23s;width:23%}
+.breeze i{position:absolute;top:7%;left:7%;width:1.5%;aspect-ratio:.7;background:#b0513a;clip-path:polygon(20% 0,80% 24%,100% 80%,52% 100%,10% 62%);animation:fall 13s linear infinite}
+.breeze i:nth-child(2){left:26%;background:#dc596e;animation-delay:-5s}
+.breeze i:nth-child(3){left:1%;background:#ac712e;animation-delay:-9s}
+@keyframes drift{to{translate:235% 0}}
+@keyframes fall{0%{opacity:0}12%{opacity:.9}45%{translate:2vw 17vh;rotate:140deg}85%,100%{opacity:0;translate:1vw 36vh;rotate:330deg}}
+.village div{
+  position:absolute;bottom:0;left:0;width:max(100cqw,200cqh);aspect-ratio:2;
+  background:url(village.png) left bottom/cover no-repeat;
+}
+.village i{position:absolute;bottom:22.8%;left:16.2%;width:2.9%;height:4.7%;background:radial-gradient(#fff7a3,transparent 75%);filter:drop-shadow(0 0 7px #ffbd3f);opacity:.16;animation:twinkle 4s steps(5) infinite alternate}
+.village i:nth-child(2){bottom:17.4%;left:35.4%;animation-delay:-3s;width:2%;height:4%}
+.village i:nth-child(3){bottom:8%;left:22.6%;animation-delay:-2s;width:2%}
+@keyframes twinkle{to{opacity:.55}}
+@container (aspect-ratio < 1586/992) {
+  .roomShell .cozy{align-self:end}
+  .cozy.dusk::before{top:calc(100% - 100cqh)}
+}
+@media (orientation:portrait) {
+  .stageFit{background-position:left 24% top 28%}
+  .roomShell .menuToggle{top:max(8px,env(safe-area-inset-top));bottom:auto;right:8px;width:44px;height:42px}
+  .roomShell .toolbelt{inset:calc(max(8px,env(safe-area-inset-top)) + 50px) 8px auto auto}
+}
+@container (aspect-ratio < 1) {
+  .roomShell .cozy{
+    --room-width:min(147cqw,86cqh);
+    width:var(--room-width);
+
+  }
+  .cozy .roomIntro{
+    width:min(276cqw,118cqh);
+    top:calc(50% - 50cqh);
+    left:calc(100% - 50cqw);
+    transform:translate(-17%,-45%);
+  }
+  .cozy .village{display:none}
+  .cozy .breeze{left:calc(100% - 100cqw);width:100cqw;top:calc(100% - 100cqh);height:100cqh}
+  .cozy.dusk::before{left:calc(100% - 100cqw)}
+  .cozy .roomIntro nav a{font-size:max(12px,1.53cqw)}
+  .cozy .buchiTalk{bottom:33%;width:170px}
+  .cozy .pet span{font-size:20px}
+}
+/* Keep the speech bubble clear of both signs when the room is short. */
+@container (width <= 510px) or (height <= 480px) or ((aspect-ratio >= 1) and (width <= 760px)) {
+  .cozy .buchiTalk{bottom:2%;right:22%;width:min(170px,54vw);padding:5px;font-size:13px}
+  .buchiTalk::after{left:100%;top:45%;border-color:transparent transparent transparent #ffebbd}
+  .cozy .buchiTalk button{margin-top:4px}
+}
+.cozy :is(.tag,.skills,.contact,.resume,.quick):focus-visible,
+.cozy:has(.monitor:focus-visible) .tag,.cozy:has(.books:focus-visible) .skills,
+.roomShell .menuToggle:focus-visible,.cozy .buchiTalk button:focus-visible{
+  filter:brightness(1.22) saturate(1.6);
+  outline:3px dashed #662806;outline-offset:-7px;
+}
+@media(prefers-reduced-motion:reduce){
+  .roomShell *,.roomShell *::before,.roomShell *::after{transition:none!important}
+  .breeze i{display:none}
 }

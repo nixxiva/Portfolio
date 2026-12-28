@@ -1,12 +1,28 @@
 import { projects } from "../components/projects"
 import { groups } from "../components/groups"
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import "./art/room.css"
 
 export default function Room(){
   const [sleep,setSleep] = useState(false)
   const [pets,pet] = useState(0)
+  const [greeting,showGreeting] = useState(false)
+  const [greetingFocused,setGreetingFocused] = useState(false)
+  const buchi = useRef(null)
+  const controls = useRef(null)
+  useEffect(()=>{
+    if (!greeting || greetingFocused) return
+    const timeout = setTimeout(()=>showGreeting(false), 6000)
+    return ()=>clearTimeout(timeout)
+  },[greeting,pets,greetingFocused])
+  function rest(){
+    if (greetingFocused) buchi.current?.focus()
+    setGreetingFocused(false)
+    setSleep(true)
+    showGreeting(false)
+  }
   function pat(){
+    showGreeting(true)
     setSleep(false)
     pet(n=>n+1)
   }
@@ -27,39 +43,59 @@ export default function Room(){
   const dialog = useRef(null)
   const [panel,setPanel] = useState("")
   function open(name){
+    controls.current?.hidePopover()
     setPanel(name)
     dialog.current.showModal()
   }
   return <main className="roomShell">
-    <div className="stageFit"><div className={night?"cozy dusk":"cozy"}>
-      <div className="village" aria-hidden="true"/>
+    <div className="stageFit">
+      <div className={night?"cozy dusk":"cozy"}>
+      <div className="breeze" aria-hidden="true"><i/><i/><i/></div>
+      <div className="village" aria-hidden="true"><div><i/><i/><i/></div></div>
       <button className="light" aria-label="Toggle lamp" aria-pressed={night} onClick={()=>setNight(!night)}/>
       <div className="roomIntro">
         <h1 className="title">Hi, I'm Nica! Full-Stack Developer</h1>
         <button aria-label="Change outfit" onClick={()=>open("Wardrobe")} className={"face "+outfit+"Portrait"}/>
         <nav aria-label="Featured projects">
-          {projects.slice(0,2).map(p=><a key={p.id} href={p.demoUrl} target="_blank" rel="noreferrer">{p.title}</a>)}
+          <strong>Which project do you want to see?</strong>
+          {projects.slice(0,3).map((p,index)=>(
+            <a key={p.id} href={p.demoUrl} target="_blank" rel="noreferrer" aria-label={p.title}>
+              <i className={["meal","market","estate"][index]} aria-hidden="true"/>
+              <span>{["Mealiably","Kanto Finds","Real Estate"][index]}</span>
+            </a>
+          ))}
         </nav>
         <a className="quick" href="/" onClick={e=>{if(location.protocol==="file:"){e.preventDefault();open("Projects")}}}>Quick View</a>
       </div>
       <button aria-label="Change outfit" onClick={()=>open("Wardrobe")} className={"player "+outfit}><i className={"hands "+outfit}/></button>
-      <button className={"pet "+(sleep?"asleep":"awake")} onClick={pat} aria-label={sleep?"Wake Buchi":"Pet Buchi"}>
-        {!sleep && <span key={pets} className={pets?"happy":""}>♥</span>}
+      <button ref={buchi} className={"pet "+(sleep?"asleep":"awake")} onClick={pat} aria-label={sleep?"Wake Buchi":"Pet Buchi"}>
+        {!sleep && <span key={pets} className={pets?"happy":""}>&hearts;</span>}
       </button>
+      {greeting && <div className="buchiTalk">
+        <span role="status">Woof! I'm Buchi, Nica's coding buddy!</span>
+        <button onFocus={()=>setGreetingFocused(true)} onBlur={()=>setGreetingFocused(false)} onClick={rest}>Let Buchi sleep</button>
+      </div>}
       <button className="tag" onClick={()=>open("Projects")}>Projects</button>
       <button className="monitor" onClick={()=>open("Projects")}>Computer</button>
       <button className="skills" onClick={()=>open("Skills")}>Skills</button>
       <button className="books" onClick={()=>open("Skills")}>Bookshelf</button>
       <a className="contact" href="mailto:sarahbustinera24@gmail.com">Contact</a>
       <a className="resume" href="/resume/Sarah_Bustinera_CV.pdf" download>Resume</a>
+      </div>
     </div>
-  </div><div id="overview" className="toolbelt">
+    <button className="menuToggle" popoverTarget="overview" aria-label="Room menu">
+      <svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true">
+        <path fill="currentColor" d="M2 2h12v2H2zM2 7h12v2H2zM2 12h12v2H2z"/>
+      </svg>
+    </button>
+    <div id="overview" className="toolbelt" popover="auto" ref={controls}
+      onClick={e=>{if(e.target.closest("button,a") && controls.current.matches(":popover-open")) controls.current.hidePopover()}}>
       <button onClick={()=>open("Projects")}>Projects</button>
       <button onClick={()=>open("Skills")}>Skills</button>
       <button onClick={()=>setNight(!night)}>{night?"Sunset":"Night"}</button>
       <button onClick={()=>open("Wardrobe")}>Outfits</button>
       <button onClick={pat}>Pet Buchi</button>
-      <button onClick={()=>setSleep(!sleep)}>{sleep?"Wake Buchi":"Let Buchi sleep"}</button>
+      <button onClick={sleep?pat:rest}>{sleep?"Wake Buchi":"Let Buchi sleep"}</button>
       <a className="smallOnly" href="mailto:sarahbustinera24@gmail.com">Contact</a>
       <a className="smallOnly" href="/resume/Sarah_Bustinera_CV.pdf" download>Resume</a>
     </div>
