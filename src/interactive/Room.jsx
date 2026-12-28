@@ -61,8 +61,14 @@ export default function Room() {
   return <main className="roomShell">
     <Scene {...{night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi}}>
       {greeting && <div className="buchiTalk">
-        <span role="status">Woof! I'm Buchi, Nica's coding buddy!</span>
-        <button onFocus={() => setGreetingFocused(true)} onBlur={() => setGreetingFocused(false)} onClick={rest}>Let Buchi sleep</button>
+        <strong>Buchi</strong>
+        <span role="status">Woof! I'm Nica's coding buddy!</span>
+        <button aria-label="Let Buchi sleep" onFocus={() => setGreetingFocused(true)} onBlur={() => setGreetingFocused(false)} onClick={rest}>
+          <svg aria-hidden="true" width="18" height="16" viewBox="0 0 18 16" fill="currentColor" shapeRendering="crispEdges">
+            <path d="M1 7h7v2H6v2H4v2h4v2H0v-2h2v-2h2V9H1zM9 0h9v2h-2v2h-2v2h-2v2h6v2H9V8h1V6h2V4h2V2H9z"/>
+          </svg>
+          Sleep
+        </button>
       </div>}
     </Scene>
     <div id="overview" className="toolbelt" popover="auto" ref={controls}

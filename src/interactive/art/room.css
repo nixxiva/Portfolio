@@ -375,14 +375,51 @@
     @keyframes unpack {from {opacity:0}}
   }
 }
-.cozy .buchiTalk{
-  position:absolute;bottom:35%;right:2%;width:clamp(185px,17%,265px);
-  z-index:5;color:#412013;font:bold clamp(14px,1.2vw,21px)/1.2 Georgia,serif;
-  background:#ffebbd;border:3px solid #4e261a;padding:10px;text-align:center;
-  box-shadow:0 3px #a7522e;
+/* Anchor the pointer to Buchi's head, independently of the panel width. */
+.cozy .buchiTalk {
+  position:absolute;bottom:44%;left:83%;translate:-38% 0;
+  width:clamp(176px,13.4%,236px);z-index:5;
+  padding:20px 12px 10px;text-align:center;
+  color:#412013;font:bold clamp(15px,1.05vw,19px)/1.12 Georgia,serif;
+  filter:drop-shadow(0 3px 0 #682e21);
+  transform-origin:38% bottom;
 }
-.buchiTalk::after{content:"";position:absolute;top:100%;left:30%;border:10px solid transparent;border-top-color:#ffebbd}
-.cozy .buchiTalk button{font:14px Balcony,monospace;color:#5d2414;margin:8px auto 0;padding:7px;background:#ffd074;clip-path:var(--steps)}
+.buchiTalk::before,.buchiTalk button::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  clip-path:var(--steps);background:#421c16;
+}
+.buchiTalk span::before {
+  content:"";position:absolute;inset:3px;z-index:-1;clip-path:var(--steps);
+  background:linear-gradient(#fff3ce,#ffdfae);
+  box-shadow:inset 0 0 0 2px #cf8554,inset 0 0 0 4px #ffefbf;
+}
+.buchiTalk::after,.buchiTalk span::after {
+  content:"";position:absolute;top:calc(100% - 6px);left:38%;translate:-50% 0;
+  width:var(--tail,24px);height:calc(var(--tail,24px) * .8);background:#421c16;
+  clip-path:polygon(0 0,100% 0,100% 45%,75% 45%,75% 72%,50% 72%,50% 100%,25% 100%,25% 45%,0 45%);
+}
+.buchiTalk span::after {
+  z-index:1;background:#ffdfae;
+  clip-path:polygon(10% 0,90% 0,90% 32%,65% 32%,65% 59%,43% 59%,43% 80%,35% 80%,35% 32%,10% 32%);
+}
+.buchiTalk strong {
+  position:absolute;top:-12px;left:10px;clip-path:var(--steps);
+  padding:6px 15px;background:#6e311e;color:#fff0bc;
+  font:15px/1.1 Balcony,monospace;
+}
+.cozy .buchiTalk button {
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  gap:6px;margin:7px auto 0;padding:8px 15px 10px;clip-path:var(--steps);
+  color:#492013;font:14px/1 Balcony,monospace;background:#542114;
+}
+.buchiTalk button::before {
+  inset:2px;background:linear-gradient(#fff3bb 9%,#ffdd83 10%,#ffb849 83%,#b25b26 84%);
+}
+.cozy .buchiTalk button:focus-visible::before {background:#fff6bb}
+@media (prefers-reduced-motion:no-preference) {
+  .buchiTalk {animation:buchiPop .16s ease-out}
+  @keyframes buchiPop {from {opacity:0;transform:scale(.91)}}
+}
 
 /* Keep the eave at 39% on wide desktops. Trim the outer roof and lower
    storey equally across the artwork, without stretching people or controls. */
@@ -476,10 +513,17 @@
     transform:translate(-18.9%,-50%);
   }
   .cozy .menuToggle {transform-origin:bottom right;scale:1.2}
-  .cozy .buchiTalk {bottom:35%;right:3%;width:170px}
 }
-@container (width <= 510px) or (height <= 480px) or ((aspect-ratio >= 1) and (width <= 820px)) {
-  .cozy .buchiTalk{bottom:2%;right:22%;width:min(170px,54vw);padding:5px;font-size:13px}
-  .buchiTalk::after{left:100%;top:45%;border-color:transparent transparent transparent #ffebbd}
-  .cozy .buchiTalk button{margin-top:4px}
+@container (width < 1080px) or (height < 580px) {
+  .cozy .buchiTalk {width:156px;padding:20px 8px 8px;font-size:14px;bottom:43%}
+  .buchiTalk strong {font-size:12px;left:4px;padding:6px 11px}
+  .cozy .buchiTalk button {position:absolute;right:3px;top:-15px;margin:0;padding:7px 11px;font-size:12px;gap:3px}
+  .buchiTalk button svg {width:14px;height:13px}
+  .buchiTalk {--tail:16px}
+}
+@container (width < 440px) or (height < 380px) {
+  .cozy .buchiTalk {width:clamp(122px,34vw,142px);padding:15px 5px 6px;font: bold 13px/1 Georgia,serif}
+  .buchiTalk strong {left:1px;top:-10px;padding:5px 8px;font-size:11px}
+  .cozy .buchiTalk button {right:1px;top:-11px;padding:6px 8px;font-size:11px}
+  .buchiTalk button svg {width:11px;height:12px}
 }
