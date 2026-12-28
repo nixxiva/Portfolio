@@ -42,7 +42,7 @@ export default function Room(){
       <nav aria-label="Featured projects">
         {projects.slice(0,2).map(p=><a key={p.id} href={p.demoUrl} target="_blank" rel="noreferrer">{p.title}</a>)}
       </nav>
-      <a className="quick" href={location.protocol==="file:"?"#overview":"/"}>Quick View</a>
+      <a className="quick" href="/" onClick={e=>{if(location.protocol==="file:"){e.preventDefault();open("Projects")}}}>Quick View</a>
       <button className="tag" onClick={()=>open("Projects")}>Projects</button>
       <button className="monitor" onClick={()=>open("Projects")}>Computer</button>
       <button className="skills" onClick={()=>open("Skills")}>Skills</button>
@@ -57,6 +57,8 @@ export default function Room(){
       <button onClick={()=>open("Wardrobe")}>Outfits</button>
       <button onClick={pat}>Pet Buchi</button>
       <button onClick={()=>setSleep(!sleep)}>{sleep?"Wake Buchi":"Let Buchi sleep"}</button>
+      <a className="smallOnly" href="mailto:sarahbustinera24@gmail.com">Contact</a>
+      <a className="smallOnly" href="/resume/Sarah_Bustinera_CV.pdf" download>Resume</a>
     </div>
     <dialog ref={dialog} aria-label={panel} onClick={e=>{if(e.target===dialog.current) dialog.current.close()}}>
       <article><button className="close" onClick={()=>dialog.current.close()}>Close ×</button>
