@@ -24,24 +24,28 @@ aside .face{position:static;width:20%}
 @media(max-width:600px){body{font-size:13px}label{padding:10px 7px}}
 
 body{max-width:1586px;margin:0 auto;padding:0}
-section{container-type:inline-size;color:#371614;font:bold 1.6vw Georgia,serif}
-section .player{left:60.4%;top:47.8%;width:19.8%}
-section .player{clip-path:polygon(0 0,100% 0,100% 82%,84% 86%,76% 100%,0 100%)}section .face{left:1.5%;top:17%;width:10.8%;background-color:transparent;border:0;border-radius:0}
-section a,summary{color:inherit;text-decoration:none;cursor:pointer}
-.title,nav,.quick,.tag,details,.contact,.resume{position:absolute;font-size:1.62cqw}
-.title{left:12%;top:21%;font-size:3.34cqw}
-small,nav,.quick,.tag,details,.contact,.resume{background:#ffe4b4;border:.23cqw solid #4c211b;border-radius:.7cqw;padding:.62cqw 1cqw;box-shadow:0 .26cqw #803e2c}
-small{font-size:1.55cqw;text-align:center;margin-top:.6cqw;display:block}
-nav{left:2%;top:39%;width:26.5%;padding:1.6cqw;font-size:1.36cqw}
-nav a{display:flex;align-items:center;gap:1.5cqw;padding:.35cqw 1cqw;font-size:2cqw;margin-top:.7cqw}
-nav i{position:static;width:4cqw}
-nav a:first-child,.quick,section a:hover,summary:hover{background:#ffc467;border-radius:.65cqw}
-.quick{top:68%;left:9%;font-size:2cqw;padding:.6cqw 2cqw}
-.tag{left:57%;top:44%}details{right:5%;top:28%;max-width:15%}
-.contact{right:15%;top:3%}.resume{right:2%;top:3%}
+
+section{container-type:inline-size;}
+section .player{left:60.4%;top:47%;width:19.8%}
+section .face{left:2%;top:18%;width:9.8%;border:none;background-color:transparent;border-radius:0}
+section a,summary,.title,nav{font-size:0;color:transparent;cursor:pointer;list-style:none}
+section a:hover,summary:hover,section a:focus-visible,summary:focus-visible{filter:brightness(1.13);outline:2px dashed #672c14;outline-offset:1px}
+section a:active,summary:active{translate:0 2px}
+section .title{position:absolute;inset:21.975806451612904% auto auto 11.916771752837327%;width:21.37452711223203%;height:13.004032258064516%;background:15.156375300721733% 25.26071842410197% / 467.8466076696165% auto no-repeat}
+section nav{position:absolute;inset:38.608870967741936% auto auto 1.5132408575031526%;width:30.517023959646913%;height:26.713709677419356%;background:2.1778584392014517% 52.68225584594223% / 327.68595041322317% auto no-repeat}
+section .quick{position:absolute;inset:66.83467741935483% auto auto 7.124842370744011%;width:21.941992433795715%;height:7.661290322580645%;background:9.12762520193861% 72.37991266375546% / 455.7471264367816% auto no-repeat}
+section .tag{position:absolute;inset:43.649193548387096% auto auto 56.179066834804544%;width:12.35813366960908%;height:9.778225806451612%;background:64.10071942446044% 48.37988826815643% / 809.1836734693877% auto no-repeat}
+section summary{position:absolute;inset:25.100806451612904% auto auto 84.30012610340479%;width:13.240857503152586%;height:11.290322580645162%;background:97.16569767441861% 28.295454545454547% / 755.2380952380952% auto no-repeat}
+section .contact{position:absolute;inset:0% auto auto 72.00504413619169%;width:13.177805800756621%;height:12.5%;background:82.93391430646332% 0% / 758.8516746411483% auto no-repeat}
+section .resume{position:absolute;inset:0% auto auto 86.2547288776797%;width:12.736443883984869%;height:12.5%;background:98.84393063583815% 0% / 785.1485148514852% auto no-repeat}
+section :is(.title,nav,.quick,.tag,summary,.contact,.resume){background-image:url(ui.png)}section .title{mask-image:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 3% 97%,transparent);mask-composite:intersect}section .face{width:10.7%}nav i{display:none}nav a{position:absolute;left:6%;width:88%;height:29%;top:33%}nav a+a{top:63%}
+nav a:hover,nav a:focus-visible{background:#ffbc4244}
+details span{position:absolute;top:37%;right:3%;background:#ffeaca;border:3px solid #542719;padding:1%;font-size:1.4cqw;color:#392015}
+section .awake:after{content:"♥";position:absolute;left:37%;top:-12%;color:#ff5368;font: bold 2cqw Georgia;-webkit-text-stroke:1px #582015;animation:pulse 1.4s infinite alternate}
+@keyframes pulse{to{transform:translateY(-20%)}}
+@media(prefers-reduced-motion:reduce){section .awake:after{animation:none}}
 h2,label{margin-left:1rem}h2{font-size:16px}
 </style>
-<h2>Nica &amp; Buchi · Cozy Room</h2>
 <input id="charcoal" type="radio" name="look" checked><label for="charcoal">charcoal</label><input id="forest" type="radio" name="look" ><label for="forest">forest</label><input id="burgundy" type="radio" name="look" ><label for="burgundy">burgundy</label><input id="sleep" type="checkbox" ><label for="sleep">Buchi asleep</label><input id="night" type="checkbox" ><label for="night">Night mode</label>
 <section>
 <i class="awake" style="left:80%;top:65%;width:17%"></i>
@@ -51,10 +55,12 @@ h2,label{margin-left:1rem}h2{font-size:16px}
 <a href="https://mealiably.pages.dev/"><i class="meal"></i>Mealiably</a>
 <a href="https://kanto-finds.vercel.app/"><i class="market"></i>Kanto Finds</a></nav>
 <a class="quick" href="#desktop">Quick View &#187;</a>
-<a class="tag" href="#projects">Projects</a>
-<details><summary>Skills</summary>React, Next.js, Rails, PostgreSQL</details>
+<a class="tag" href="#desktop">Projects</a>
+<details><summary>Skills</summary><span>React, Next.js, Rails, PostgreSQL</span></details>
 <a class="contact" href="mailto:sarahbustinera24@gmail.com">Contact</a>
 <a class="resume" download="Sarah_Bustinera_CV.pdf" href="../../../public/resume/Sarah_Bustinera_CV.pdf">Resume</a>
 <i class="player charcoal"></i><i class="face charcoalPortrait"></i><i class="player forest"></i><i class="face forestPortrait"></i><i class="player burgundy"></i><i class="face burgundyPortrait"></i>
 </section><h2>Retro Desktop · Outfit preview</h2><aside id="desktop"><i class="face charcoalPortrait"></i><i class="face forestPortrait"></i><i class="face burgundyPortrait"></i><i class="asleep"></i><i class="meal"></i><i class="market"></i><i class="folder"></i><i class="sitting"></i></aside></html>
+
+
 
