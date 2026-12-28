@@ -20,7 +20,7 @@ function AboutCard({ outfit }) {
   return <section className="aboutCard">
     <div className="profileHead">
       <i aria-hidden="true" className={outfit + "Portrait"}/>
-      <div><strong>Nica</strong>Full-Stack Developer</div>
+      <div><strong>Sarah Angelica Bustinera</strong>Full-Stack Developer</div>
     </div>
     <div className="chapters" role="group" aria-label="About Me sections">
       {Object.keys(chapters).map(name =>

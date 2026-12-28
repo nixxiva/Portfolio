@@ -542,7 +542,7 @@
 .aboutCard {padding:12px 0 18px}
 .aboutCard .profileHead {display:flex;align-items:center;gap:14px;font-weight:bold;color:#803b23}
 .aboutCard .profileHead i {display:block;width:76px;background-repeat:no-repeat;flex-shrink:0}
-.aboutCard strong {display:block;font:26px/1.25 Balcony,monospace;color:#412013}
+.aboutCard strong {display:block;font:clamp(18px,5vw,24px)/1.25 Balcony,monospace;color:#412013;text-wrap:balance}
 .aboutCard .chapters {display:flex;gap:5px;margin:10px 0 18px}
 .roomShell .aboutCard .chapters button {flex:1;padding-inline:3px;font-size:clamp(12px,3vw,16px)}
 .roomShell .aboutCard button[aria-pressed=true] {color:#fff4ce}
