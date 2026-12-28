@@ -45,3 +45,11 @@
 .roomShell article{padding:20px}
 .roomShell .close{float:right}
 .roomShell dialog :is(a,button){display:inline-block;padding:9px;color:#401924;background:#ffd07b;border:2px solid #773520;margin:3px;cursor:pointer;font:inherit}
+
+.cozy .hands{position:absolute;inset:0;clip-path:polygon(24% 40%,42% 43%,38% 52%,23% 49%);animation:typeKeys .46s steps(2) infinite alternate}
+.cozy .face:after,.cozy .face:before{content:"";position:absolute;background:#c87648;border-bottom:2px solid #431e17;top:33%;left:42%;width:11%;height:5%;animation:blinkEyes 5s steps(1) infinite}
+.cozy .face:after{left:65%}
+.cozy .face{animation:idleFace 4s ease-in-out infinite alternate}
+@keyframes idleFace{to{translate:0 -1.4%}}
+@keyframes typeKeys{to{translate:0 1%}}
+@keyframes blinkEyes{0%,97%{opacity:0}98%{opacity:1}}

@@ -13,7 +13,7 @@ export default function Room(){
     <div className="cozy">
       <h1 className="title">Hi, I'm Nica! Full-Stack Developer</h1>
       <i className={"face "+outfit+"Portrait"}/>
-      <i className={"player "+outfit}/>
+      <i className={"player "+outfit}><i className={"hands "+outfit}/></i>
       <i className="pet awake"/>
       <nav aria-label="Featured projects">
         <a href="https://mealiably.pages.dev/">Mealiably</a>
