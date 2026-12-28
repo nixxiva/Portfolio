@@ -176,3 +176,33 @@
   .roomShell .toolbelt{display:flex;flex-direction:column;flex-wrap:nowrap;max-height:100%;width:100%;gap:3px;padding:4px;justify-content:flex-start;align-self:center}
   .roomShell .toolbelt :is(button,a){font-size:13px;min-height:0;padding:8px 4px;flex:none}
 }
+/* Keep the room coordinates fixed. Center the menu in the expanded sky. */
+@container (aspect-ratio > 1586/992){
+  .roomShell .cozy{
+    justify-self:end;overflow:visible;isolation:isolate;background:none;
+  }
+  .roomShell .cozy::after{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:url(sunset.png) center/100% 100%;
+    mask-image:linear-gradient(to right,transparent 18%,#000 25%),radial-gradient(ellipse 39% 23% at 0 0,transparent 96%,#000);mask-composite:intersect;
+  }
+  .roomShell .cozy :is(.face,.title,nav,.quick){
+    margin-left:calc(50% - 50vw);
+  }
+  .roomShell .cozy.dusk::before{
+    left:calc(100% - 100vw);
+    background:radial-gradient(circle at calc(100% - 30cqw) 25%,#ffbe4822,transparent 7%,#17154891 33%,#13113cb5);
+  }
+}
+
+.roomShell .stageFit{overflow:clip;position:relative}
+@container (aspect-ratio > 1586/992){
+  .stageFit::before{
+    content:"";position:absolute;inset:0;
+    background:url(horizon.png) left center/max(100cqh,calc(100% - 114cqh)) 100% no-repeat;
+  }
+}
+@media(max-height:500px) and (orientation:landscape){
+  .roomShell .cozy :is(.face,.title,nav,.quick){margin-left:min(0px,calc(50% - 50vw + min(13vw,75px)))}
+}
+
