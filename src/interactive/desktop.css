@@ -7,6 +7,7 @@
   --unit:min(1vw,1.62dvh);
   --edge:clamp(2px,.2vw,4px);
   position:fixed;inset:0;z-index:20;isolation:isolate;overflow:hidden;
+  box-shadow:0 10px 48px #1a0d2999;
   background:#33898b;color:var(--ink);font:clamp(15px,1.6vw,30px)/1.2 Balcony,monospace;
   -webkit-font-smoothing:antialiased;
 }
@@ -163,7 +164,6 @@
   .osDog.peek {bottom:-13%}
 }
 @media(prefers-reduced-motion:no-preference){
-  .retroOS {animation:desktopIn .32s ease-out}
   .osDog {animation:dogIn .32s steps(5)}
   .osDog.walk {animation:stroll 7s linear forwards}
   .osDog .step,.osDog .stride,.osDog .wag {transform-box:fill-box;transform-origin:top center;animation:trot .3s steps(3) infinite alternate}
@@ -171,6 +171,5 @@
   .osDog .wag {transform-origin:bottom right}
   @keyframes trot {from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
   @keyframes stroll {from{left:0;translate:0}to{left:100%;translate:-100%}}
-  @keyframes desktopIn{from{transform-origin:64% 53%;transform:scale(.26);opacity:0}}
   @keyframes dogIn{from{translate:0 70%}}
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { about } from "../components/about"
 import Explorer from "./Explorer"
 import Accessories from "./Accessories"
@@ -141,12 +141,57 @@ function update(stack,name,type,data) {
   return [...rest,{...current,minimized:false,full:type==="maximize"?!current.full:current.full}]
 }
 
-export default function Desktop({night,leave,contact,resume}){
+function useMonitorZoom(root, monitor, visible, setPresent) {
+  useLayoutEffect(() => {
+    const desktop = root.current
+    const stage = monitor.current.closest(".stageFit")
+    if (visible) {
+      setPresent(true)
+      desktop.focus({preventScroll:true})
+    }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (!visible) setPresent(false)
+      return
+    }
+
+    // The village can be cropped or repositioned. Measure the screen in viewport pixels.
+    const screen = monitor.current.getBoundingClientRect()
+    const room = stage.getBoundingClientRect()
+    const x = screen.left + screen.width / 2
+    const y = screen.top + screen.height / 2
+    const dx = x - desktop.clientWidth / 2
+    const dy = y - desktop.clientHeight / 2
+    const scale = Math.min(screen.width / desktop.clientWidth, screen.height / desktop.clientHeight) * .86
+    const timing = {
+      duration: visible ? 500 : 400,
+      easing: visible ? "cubic-bezier(.35,0,.16,1)" : "cubic-bezier(.42,0,.2,1)",
+      direction: visible ? "normal" : "reverse"
+    }
+    const origin = `${x - room.left}px ${y - room.top}px`
+    const zoom = stage.animate([
+      {transformOrigin:origin, scale:1, opacity:1},
+      {transformOrigin:origin, scale:1.38, opacity:.44}
+    ], timing)
+    const expand = desktop.animate([
+      {transform:`translate(${dx}px,${dy}px) scale(${scale})`, opacity:0},
+      {opacity:1, offset:.25},
+      {transform:"translate(0,0) scale(1)", opacity:1}
+    ], {...timing, fill:visible ? "none" : "forwards"})
+    if (!visible) expand.onfinish = () => setPresent(false)
+    return () => {
+      zoom.cancel()
+      expand.cancel()
+    }
+  }, [root, monitor, visible, setPresent])
+}
+
+export default function Desktop({night,leave,contact,resume,monitor,visible,setPresent}){
   const [stack,setStack]=useState(initial)
   const [menu,setMenu]=useState(false)
   const [sound,setSound]=useState(false)
   const audio=useRef(null)
   const root=useRef(null)
+  useMonitorZoom(root, monitor, visible, setPresent)
   const active=stack.findLast(w=>!w.minimized)?.name
   function dispatch(name,type="open",data) {
     setStack(s=>update(s,name,type,data))
@@ -163,7 +208,6 @@ export default function Desktop({night,leave,contact,resume}){
     requestAnimationFrame(()=>root.current?.querySelector(".osFrame.front")?.focus({preventScroll:true}))
   }
   useEffect(()=>{
-    root.current.focus()
     return ()=>{audio.current?.close()}
   },[])
   useEffect(()=>{
@@ -201,7 +245,7 @@ export default function Desktop({night,leave,contact,resume}){
       default:return <Accessories {...{name,contact,resume}}/>
     }
   }
-  return <main className={"retroOS"+(night?" osNight":"")} tabIndex={-1} ref={root} aria-label="Nica’s desktop"
+  return <main className={"retroOS"+(night?" osNight":"")} tabIndex={-1} ref={root} inert={!visible} aria-label="Nica’s desktop"
     onKeyDown={keys} onClickCapture={e=>{
       if(!e.target.closest(".osStart,.osMenu"))setMenu(false)
       if(sound && e.target.closest("a,button") && !e.target.closest(".osSound"))tick()

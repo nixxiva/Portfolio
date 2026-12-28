@@ -46,19 +46,14 @@ export default function Room() {
   const { pathname, state } = useLocation()
   const desktop = pathname.replace(/\/$/, "") === "/play/desktop"
   const monitor = useRef(null)
-  const returning = useRef(desktop)
+  // Keep the desktop mounted until the return animation has finished.
+  const [present, setPresent] = useState(false)
+  const showingDesktop = desktop || present
+  const returning = useRef(showingDesktop)
   useEffect(() => {
-    if (!desktop && returning.current) {
-      monitor.current?.focus({preventScroll:true})
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        monitor.current?.closest(".cozy")?.animate([
-          {scale:1.35,transformOrigin:"64% 53%",opacity:.5},
-          {scale:1,transformOrigin:"64% 53%",opacity:1}
-        ], {duration:320,easing:"ease-out"})
-      }
-    }
-    returning.current = desktop
-  }, [desktop])
+    if (!showingDesktop && returning.current) monitor.current?.focus({preventScroll:true})
+    returning.current = showingDesktop
+  }, [showingDesktop])
   const [night, setNight] = useState(false)
   const [outfit, wear] = useState("charcoal")
   const [sleep, setSleep] = useState(false)
@@ -102,7 +97,7 @@ export default function Room() {
 
   const toggleLight = () => setNight(value => !value)
   return <>
-  <main className="roomShell" inert={desktop}>
+  <main className="roomShell" inert={showingDesktop}>
     <Scene {...{night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor}}
       enterDesktop={() => navigate("/play/desktop", {state:{fromRoom:true}})}>
       {greeting && <div className="buchiTalk">
@@ -148,8 +143,9 @@ export default function Room() {
       </article>
     </dialog>
   </main>
-  {desktop && <Suspense fallback={<div className="bootScreen" role="status">Starting desktop…</div>}>
-    <Desktop {...{night, contact, resume}} leave={() => state?.fromRoom ? navigate(-1) : navigate("/play", {replace:true})}/>
+  {showingDesktop && <Suspense fallback={<div className="bootScreen" role="status">Starting desktop…</div>}>
+    <Desktop {...{night, contact, resume, monitor, setPresent}} visible={desktop}
+      leave={() => state?.fromRoom ? navigate(-1) : navigate("/play", {replace:true})}/>
   </Suspense>}
   </>
 }
