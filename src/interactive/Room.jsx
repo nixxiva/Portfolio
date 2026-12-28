@@ -31,7 +31,7 @@ export default function Room(){
     dialog.current.showModal()
   }
   return <main className="roomShell">
-    <div className={night?"cozy dusk":"cozy"}>
+    <div className="stageFit"><div className={night?"cozy dusk":"cozy"}>
       <button className="light" aria-label="Toggle lamp" aria-pressed={night} onClick={()=>setNight(!night)}/>
       <h1 className="title">Hi, I'm Nica! Full-Stack Developer</h1>
       <button aria-label="Change outfit" onClick={()=>open("Wardrobe")} className={"face "+outfit+"Portrait"}/>
@@ -50,7 +50,7 @@ export default function Room(){
       <a className="contact" href="mailto:sarahbustinera24@gmail.com">Contact</a>
       <a className="resume" href="/resume/Sarah_Bustinera_CV.pdf" download>Resume</a>
     </div>
-  <div id="overview" className="toolbelt">
+  </div><div id="overview" className="toolbelt">
       <button onClick={()=>open("Projects")}>Projects</button>
       <button onClick={()=>open("Skills")}>Skills</button>
       <button onClick={()=>setNight(!night)}>{night?"Sunset":"Night"}</button>
@@ -61,19 +61,20 @@ export default function Room(){
       <a className="smallOnly" href="/resume/Sarah_Bustinera_CV.pdf" download>Resume</a>
     </div>
     <dialog ref={dialog} aria-label={panel} onClick={e=>{if(e.target===dialog.current) dialog.current.close()}}>
-      <article><button className="close" onClick={()=>dialog.current.close()}>Close ×</button>
-        <h2>{panel}</h2>
+      <header><button className="close" onClick={()=>dialog.current.close()}>Close</button>
+        <h2>{panel}</h2></header>
+      <article key={panel}>
         {panel==="Wardrobe" && <div className="looks">{looks.map(look=>
           <button key={look} aria-pressed={look===outfit} onClick={()=>change(look)}>
             <i className={look+"Portrait"}/>{look}
           </button>)}</div>}
-        {panel==="Projects" && projects.map(p=><div key={p.id}>
-          <h3>{p.title}</h3><p>{p.description}</p>
+        {panel==="Projects" && projects.map((p,index)=><div className="quest" key={p.id}>
+          <h3><span aria-hidden="true">0{index+1}</span>{p.title}</h3><p>{p.description}</p>
           <a href={p.demoUrl} target="_blank" rel="noreferrer">Live demo</a>
           {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noreferrer">Code</a>}
         </div>)}
         {panel==="Skills" && Object.entries(groups).map(([name,items])=><div key={name}>
-          <h3>{name}</h3><p>{items.map(item=>item.name).join(" · ")}</p>
+          <h3>{name}</h3><p>{items.map(item=>item.name).join("  /  ")}</p>
         </div>)}
       </article>
     </dialog>

@@ -40,11 +40,11 @@
 .cozy :is(button,a):hover{filter:brightness(1.15);box-shadow:inset 0 0 1rem #ffe99888}
 .cozy :focus-visible{outline:3px dashed white;box-shadow:0 0 0 5px #492619}
 .cozy :is(button,a):active{translate:0 2px}
-.roomShell dialog{margin:auto;width:min(92vw,490px);max-height:85svh;padding:0;background:#ffebc6;color:#341922;border:5px double #703720;font:16px/1.5 monospace}
+
 .roomShell dialog::backdrop{background:#20132999}
-.roomShell article{padding:20px}
-.roomShell .close{float:right}
-.roomShell dialog :is(a,button){display:inline-block;padding:9px;color:#401924;background:#ffd07b;border:2px solid #773520;margin:3px;cursor:pointer;font:inherit}
+
+
+
 
 .cozy .hands{position:absolute;inset:0;clip-path:polygon(24% 40%,42% 43%,38% 52%,23% 49%);animation:typeKeys .46s steps(2) infinite alternate}
 .cozy .face:after,.cozy .face:before{content:"";position:absolute;background:#c87648;border-bottom:2px solid #431e17;top:33%;left:42%;width:11%;height:5%;animation:blinkEyes 5s steps(1) infinite}
@@ -55,7 +55,7 @@
 @keyframes blinkEyes{0%,97%{opacity:0}98%{opacity:1}}
 
 .toolbelt{display:flex;flex-wrap:wrap;justify-content:center;padding:10px;gap:7px}
-.toolbelt :is(button,a){color:#ffebc6;font:14px monospace;padding:10px;background:#432637;border:1px solid #be8461;cursor:pointer}
+
 .cozy .pet{transform-origin:bottom;animation:petBreath 2s infinite alternate}
 .cozy .pet span{position:absolute;top:-12%;left:38%;color:#ff5865;font:bold 2.2cqw Georgia;-webkit-text-stroke:1px #542215}
 .cozy .pet .happy{animation:petHeart .8s both}
@@ -70,11 +70,11 @@
 
 .looks{display:flex;flex-wrap:wrap}
 .looks i{display:block;width:100%;background-repeat:no-repeat}
-.roomShell .looks button{flex:1;min-width:100px;font-size:14px}
-.roomShell .looks [aria-pressed=true]{background:#a63c23;color:white}
+
+
 
 .roomShell .smallOnly{display:none}
-.roomShell .toolbelt button:hover,.roomShell .toolbelt a:hover{background:#69364a}
+
 .roomShell :is(button,a):focus-visible{outline:3px solid #f58b18}
 @media(max-width:700px){
  .roomShell .smallOnly{display:block}
@@ -85,4 +85,94 @@
 @media(prefers-reduced-motion:reduce){
  .roomShell *,.roomShell *:before,.roomShell *:after{animation:none!important}
  .cozy .face:after,.cozy .face:before,.cozy .pet:after{display:none}
+}
+@font-face {
+  font-family: Balcony;
+  src: url("./balcony.ttf") format("truetype");
+  font-display: swap;
+}
+.roomShell {
+  --steps:polygon(0 12px,4px 12px,4px 6px,8px 6px,8px 3px,13px 3px,13px 0,
+    calc(100% - 13px) 0,calc(100% - 13px) 3px,calc(100% - 8px) 3px,calc(100% - 8px) 6px,calc(100% - 4px) 6px,calc(100% - 4px) 12px,100% 12px,
+    100% calc(100% - 12px),calc(100% - 4px) calc(100% - 12px),calc(100% - 4px) calc(100% - 6px),calc(100% - 8px) calc(100% - 6px),calc(100% - 8px) calc(100% - 3px),calc(100% - 13px) calc(100% - 3px),calc(100% - 13px) 100%,
+    13px 100%,13px calc(100% - 3px),8px calc(100% - 3px),8px calc(100% - 6px),4px calc(100% - 6px),4px calc(100% - 12px),0 calc(100% - 12px));
+}
+.roomShell dialog {
+  margin:auto;width:min(94vw,570px);max-width:96vw;max-height:90svh;
+  border:0;padding:12px;overflow:hidden;clip-path:var(--steps);
+  background:#482118;color:#411d17;font:17px/1.45 Georgia,serif;
+}
+.roomShell dialog[open]{display:flex;flex-direction:column}
+.roomShell dialog::before,.roomShell dialog::after,
+.roomShell :is(dialog,.toolbelt) :is(a,button)::before{
+  content:"";position:absolute;inset:3px;clip-path:var(--steps);z-index:-1;
+  background:linear-gradient(#ffedac,#bd6731 7%,#ffd795 50%,#944323);
+}
+.roomShell dialog::after{
+  inset:7px;background:linear-gradient(110deg,#ffedbe,#fff0cd 40%,#ffdfaa);
+  box-shadow:inset 0 0 0 2px #813d23,inset 0 0 0 5px #fff5cc;
+}
+.roomShell dialog header {
+  display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:4px double #af6335;
+}
+.roomShell dialog h2,.roomShell dialog h3{font:30px/1.2 Balcony,monospace;margin:0}
+.roomShell dialog h2::before{content:"◆";color:#be5a20;font:22px Georgia;margin-right:10px}
+.roomShell dialog h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.roomShell dialog h3 span{background:#8d3f24;color:#ffebaa;padding:6px 9px;font:16px Balcony,monospace}
+.roomShell article{
+  padding:0 18px;overflow:auto;overscroll-behavior:contain;
+  scrollbar-color:#a24c27 #f5ce8d;scrollbar-width:thin;
+}
+.roomShell article>div{padding:18px 0}
+.roomShell article>div+div{border-top:2px dashed #c38850}
+.roomShell article p{margin:9px 0 12px}
+.roomShell :is(dialog,.toolbelt) :is(a,button){
+  display:inline-block;position:relative;isolation:isolate;clip-path:var(--steps);
+  padding:12px 17px 14px;border:0;color:#3d1c15;background:#572417;
+  font:17px/1.1 Balcony,monospace;text-decoration:none;cursor:pointer;
+}
+.roomShell :is(dialog,.toolbelt) :is(a,button)::before{
+  background:linear-gradient(#fff6bf 8%,#ffdb84 9%,#ffb947 84%,#cd6c28 85%,#98421c);
+}
+.roomShell dialog a+a{margin-left:8px}
+.roomShell dialog a+a::before,.roomShell dialog .close::before{
+  background:linear-gradient(#fff7da 8%,#ffeac1 10%,#f5c68c 84%,#b9693a 86%);
+}
+.roomShell :is(dialog,.toolbelt) :is(a,button):is(:hover,:focus-visible)::before{background:#fff6b8;box-shadow:inset 0 0 0 4px #de772e}
+.roomShell :is(dialog,.toolbelt) :is(a,button):active{translate:0 2px}
+.roomShell .looks button{flex:1;min-width:115px;text-transform:capitalize}
+.roomShell .looks [aria-pressed=true]::before{background:#ffebbe;box-shadow:inset 0 0 0 5px #bf5122}
+.roomShell .toolbelt .smallOnly{display:none}
+@media(max-width:700px){
+  .roomShell .toolbelt .smallOnly{display:block}
+  .roomShell dialog h2{font-size:23px}
+  .roomShell dialog h2::before{display:none}
+  .roomShell dialog header{padding:8px}
+  .roomShell article{padding:0 10px}
+  .roomShell :is(dialog,.toolbelt) :is(a,button){font-size:15px;padding-inline:12px}
+}
+.roomShell {
+  height:100vh;height:100dvh;min-height:0;width:100%;
+  grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:radial-gradient(ellipse at center,#68363b,#271520 85%);
+}
+.roomShell .stageFit{container-type:size;width:100%;height:100%;display:grid;place-items:center;grid-template-columns:100%}
+.roomShell .cozy{width:min(100cqw,159.87cqh);max-height:100cqh}
+.roomShell .toolbelt{max-width:100%;max-height:43dvh;overflow:auto;align-items:stretch}
+.roomShell .toolbelt>*{margin:0}
+.roomShell dialog{max-height:90dvh}
+@media(max-width:900px){
+  .roomShell .toolbelt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,690px)}
+  .roomShell .toolbelt>:first-child{grid-column:auto}
+  .roomShell .toolbelt :is(button,a){padding:12px 5px;font-size:14px}
+}
+@media(max-width:700px){
+  .roomShell .toolbelt{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .roomShell{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) min(26vw,150px)}
+  .roomShell .toolbelt{display:flex;flex-direction:column;flex-wrap:nowrap;max-height:100%;width:100%;gap:3px;padding:4px;justify-content:flex-start;align-self:center}
+  .roomShell .toolbelt :is(button,a){font-size:13px;min-height:0;padding:8px 4px;flex:none}
 }
