@@ -32,3 +32,16 @@
 .roomShell .meal{background-image:url(objects.png);aspect-ratio:310/275;background-size:404.51612903225805% auto;background-position:7.944915254237288% 91.52196118488253%}
 .roomShell .market{background-image:url(objects.png);aspect-ratio:350/300;background-size:358.2857142857143% auto;background-position:50.442477876106196% 92.13836477987421%}
 .roomShell .folder{background-image:url(objects.png);aspect-ratio:286/232;background-size:438.46153846153845% auto;background-position:93.38842975206612% 89.04109589041096%}
+
+.cozy .monitor,.cozy .books,.cozy .light{position:absolute;background:transparent}
+.cozy .monitor{inset:52% 34% 35% 57%}
+.cozy .books{inset:36% 8% 38% 79%}
+.cozy :is(button,a){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='28'%3E%3Cpath fill='wheat' stroke='black' stroke-width='2' d='M5 2h4v9h4v2h6v2h3v8h-3v3H9v-3H6v-3H2v-5h3Z'/%3E%3C/svg%3E") 6 3,pointer}
+.cozy :is(button,a):hover{filter:brightness(1.15);box-shadow:inset 0 0 1rem #ffe99888}
+.cozy :focus-visible{outline:3px dashed white;box-shadow:0 0 0 5px #492619}
+.cozy :is(button,a):active{translate:0 2px}
+.roomShell dialog{margin:auto;width:min(92vw,490px);max-height:85svh;padding:0;background:#ffebc6;color:#341922;border:5px double #703720;font:16px/1.5 monospace}
+.roomShell dialog::backdrop{background:#20132999}
+.roomShell article{padding:20px}
+.roomShell .close{float:right}
+.roomShell dialog :is(a,button){display:inline-block;padding:9px;color:#401924;background:#ffd07b;border:2px solid #773520;margin:3px;cursor:pointer;font:inherit}
