@@ -1,0 +1,588 @@
+.roomShell {
+  --drawing:url("./approved.png");
+  --empty:url("./evening.png");
+  height:100vh;
+  height:100dvh;
+  position:relative;
+  color:#432017;
+  background:#ffa998;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.bootScreen {
+  position:fixed;bottom:2%;left:50%;translate:-50% 0;
+  padding:8px 12px;background:#142659;color:#fff8e6;font:16px Balcony,monospace;
+  animation:bootDelay .35s step-end;
+}
+@keyframes bootDelay {from{opacity:0}}
+.roomShell[inert] {overflow:clip;background:#211328}
+.roomShell[inert] .stageFit {background:#ffa998}
+.roomShell[inert] * {animation-play-state:paused}
+.stageFit {
+  height:100%;
+  width:100%;
+  position:relative;
+  container-type:size;
+  overflow:clip;
+  isolation:isolate;
+}
+.cozy {
+  position:absolute;
+  bottom:0;
+  right:0;
+  width:min(100cqw,177.778cqh);
+  aspect-ratio:1670/941;
+}
+.scenery,.scenery::before,.roomIntro {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.scenery {background:var(--drawing) center / 100% 100% no-repeat}
+.scenery::before {
+  content:"";
+  background:var(--empty) center / 100% 100% no-repeat;
+  mask-image:url("./underlay.svg"),var(--sky-patch,none),var(--seat-patch,none),var(--bed-patch,none);
+  mask-size:100% 100%, 100% 100%, 100% 100%, 12.6% 15%;
+  mask-repeat:no-repeat;
+  mask-position:0 0,0 0,0 0,91.3% 71.5%;
+}
+.cozy:has(.player:not(.forest)) .scenery {
+  --seat-patch:url("./seat.svg");
+  --sky-patch:linear-gradient(90deg,black 34%,transparent 38%);
+}
+.cozy:has(.asleep) .scenery {--bed-patch:linear-gradient(#000,#000)}
+@container (aspect-ratio >= 1670/941) {
+  .cozy {max-height:100cqh}
+  .roomIntro {height:100%}
+}
+.roomIntro {
+  inset:auto;
+  width:100%;
+  aspect-ratio:1670/941;
+  top:0;
+  left:0;
+  z-index:2;
+}
+.roomIntro > * {pointer-events:auto}
+.cozy :is(h1,nav,button,a):not(.buchiTalk button) {
+  position:absolute;
+  display:block;
+  margin:0;
+  padding:0;
+  border:none;
+  font-size:0;
+}
+.cozy :is(button,a) {
+  -webkit-tap-highlight-color:transparent;
+  cursor:pointer;
+}
+.cozy .print, .cozy .forestPortrait, .cozy .forest, .cozy .hands {
+  background:var(--drawing) var(--origin) / var(--size) no-repeat;
+}
+.cozy .title,.cozy .quick {
+  background:none;
+}
+.cozy :is(.title,.quick)::before,.cozy :is(.title,.quick)::after {
+  content:"";
+  position:absolute;inset:0;
+  background:var(--drawing) var(--origin) / var(--size) no-repeat;
+}
+.cozy .title::before {clip-path:inset(0 0 49%);filter:url(#room-ink)}
+.cozy .title::after {clip-path:polygon(1% 66%,6% 55%,94% 55%,98% 66%,98% 86%,94% 96%,6% 96%,1% 86%)}
+.cozy .quick::before {filter:url(#room-ink)}
+.cozy .quick::after {clip-path:polygon(10% 27%,15% 2%,85% 2%,90% 27%,90% 72%,85% 97%,15% 97%,10% 72%)}
+/* Keep the painted frame and hit area intact. Scale just the lettering. */
+.quick span,.quick span::after {position:absolute;inset:0}
+.quick span {
+  z-index:1;
+  clip-path:inset(20% 16% 31% 19%);
+  background:linear-gradient(#fdb640 20%,#feb947 45%,#feba46 69%);
+  mask-image:linear-gradient(90deg,transparent 19%,black 21% 81%,transparent 84%);
+}
+.quick span::after {
+  content:"";
+  background:var(--drawing) var(--origin) / var(--size) no-repeat;
+  clip-path:inset(20% 16% 31% 19%);
+  transform-origin:51% 44%;
+  filter:url(#room-ink);
+  scale:.86;
+}
+.cozy .face {transform-origin:bottom;background-repeat:no-repeat}
+.cozy .forestPortrait {
+  clip-path:polygon(2% 99%,8% 84%,13% 78%,34% 70%,36% 64%,21% 59%,22% 55%,16% 50%,12% 47%,16% 41%,13% 36%,20% 32%,14% 29%,21% 26%,30% 12%,42% 6%,62% 1%,72% 6%,81% 15%,84% 25%,91% 29%,86% 36%,89% 41%,83% 42%,82% 51%,69% 58%,67% 65%,88% 77%,95% 85%,99% 99%);
+}
+.cozy nav {
+  clip-path:polygon(.5% 10%,2.5% 8%,2.5% 5%,5% 4%,5.8% .8%,94.4% .8%,95.1% 4%,97.6% 5%,97.6% 8%,99.6% 9%,99.6% 91%,97.6% 92%,97.6% 95%,95.1% 96%,94.4% 99.2%,5.8% 99.2%,5% 96%,2.5% 95%,2.5% 92%,.5% 90%);
+  isolation:isolate;
+}
+.cozy nav a {z-index:1;isolation:isolate}
+.cozy nav :is(.itemIcon,.itemName,.glove) {position:absolute;pointer-events:none;visibility:hidden}
+.cozy nav .glove {
+  z-index:3;
+  clip-path:polygon(5% 65%,18% 53%,6% 29%,16% 19%,28% 23%,32% 0,100% 0,100% 43%,78% 47%,82% 87%,44% 99%,12% 82%);
+}
+.cozy nav:has(a.selected)::before {
+  content:"";
+  position:absolute;
+  inset:26% 5% 6%;
+  background:linear-gradient(110deg,#ffe7bc,#ffe2b1);
+  mask-image:linear-gradient(transparent,black 2% 96%,transparent);
+}
+.cozy nav:has(a.selected) :is(.itemIcon,.itemName,.glove) {visibility:visible}
+.cozy nav:has(a:nth-of-type(2).selected) .glove {translate:0 86.67%}
+.cozy nav:has(a:nth-of-type(3).selected) .glove {translate:0 173.33%}
+.cozy nav a.selected::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  clip-path:var(--steps);
+  background:linear-gradient(105deg,#ffce65,#ffd879 67%,#ffc453);
+  box-shadow:inset 0 0 0 3px #d9893e,inset 0 0 0 5px #ffecae;
+}
+.cozy nav a.selected::after {
+  content:"";
+  position:absolute;
+  width:4.4%;height:34%;left:5%;top:33%;
+  background:#37160b;
+  clip-path:polygon(0 0,20% 0,100% 50%,20% 100%,0 100%);
+}
+.cozy .itemName {
+  filter:url(#room-ink);
+}
+.cozy nav a:first-of-type .itemIcon {clip-path:polygon(6% 50%,18% 38%,40% 14%,62% 14%,89% 42%,90% 66%,72% 97%,29% 96%,10% 77%)}
+.cozy nav a:nth-of-type(2) .itemIcon {clip-path:polygon(19% 0,80% 0,98% 39%,88% 52%,88% 97%,11% 97%,11% 53%,1% 45%,1% 34%)}
+.cozy nav a:nth-of-type(3) .itemIcon {clip-path:polygon(0 56%,35% 14%,38% 1%,60% 2%,69% 16%,86% 7%,100% 59%,90% 63%,90% 98%,9% 98%,9% 64%)}
+
+.cozy .bubble {z-index:1}
+.bubble span {
+  position:absolute;pointer-events:none;
+  scale:.92;
+  transform-origin:40% bottom;
+  inset:0;
+  clip-path:polygon(1% 18%,9% 2%,91% 2%,99% 16%,99% 54%,93% 69%,54% 70%,40% 98%,40% 70%,8% 70%,1% 54%);
+}
+.skills span {transform-origin:20% bottom;clip-path:polygon(1% 17%,10% 2%,91% 2%,99% 19%,99% 57%,91% 73%,38% 73%,20% 99%,20% 73%,8% 73%,1% 58%)}
+.tag span::after {
+  content:"";position:absolute;inset:17% 1% auto;height:10%;
+  background:linear-gradient(90deg,#28130f 2%,transparent 2% 97%,#28130f 97%);
+}
+.roofSigns {
+  position:absolute;z-index:3;transform-origin:top right;scale:.9;
+}
+.roofSigns svg {display:block;width:100%;height:100%}
+.roofSigns .print {
+  transform-origin:top;
+  clip-path:polygon(2% 22%,8% 18%,8% 2%,14% 2%,14% 23%,85% 23%,85% 2%,91% 2%,91% 18%,98% 22%,98% 97%,86% 97%,86% 85%,57% 90%,55% 98%,44% 98%,42% 89%,15% 86%,15% 97%,2% 97%);
+}
+.cozy .light {clip-path:polygon(30% 0,68% 0,96% 24%,98% 73%,81% 96%,23% 98%,4% 78%,3% 29%)}
+.cozy .menuToggle {
+  z-index:3;
+  transform-origin:85% 65%;
+  clip-path:polygon(2% 26%,10% 12%,17% 9%,21% 1%,36% 1%,40% 13%,94% 13%,100% 32%,100% 70%,93% 87%,45% 87%,39% 96%,17% 96%,2% 83%);
+}
+
+/* The approved pose uses the same anchor as the two alternate outfits. */
+.roomShell .charcoal{background-image:url(characters.png);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:5.6415929203539825% 2.9484029484029484%}
+.roomShell .charcoalPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:5.9734513274336285% 55.208333333333336%}
+.dusk .cozy .forestPortrait,.looks .forestPortrait,.aboutCard .forestPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:49.889380530973455% 55.208333333333336%}
+.roomShell .burgundy{background-image:url(characters.png);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:91.92477876106194% 2.9484029484029484%}
+.roomShell .burgundyPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:93.80530973451327% 55.208333333333336%}
+.roomShell .asleep{background-image:url(characters.png);aspect-ratio:342/275;background-size:366.6666666666667% auto;background-position:50.219298245614034% 93.76915219611848%}
+
+.cozy .player,.cozy .pet {transform-origin:bottom}
+.cozy .forest {
+  clip-path:polygon(44% 0,91% 0,100% 25%,89% 28%,100% 52%,97% 72%,45% 74%,39% 99%,1% 100%,7% 69%,21% 57%,20% 40%,56% 36%);
+}
+.cozy .hands {display:none}
+.cozy .forest .hands {
+  display:block;position:absolute;inset:0;
+  clip-path:polygon(23% 40%,34% 39%,46% 42%,42% 48%,32% 52%,27% 50%,31% 47%,22% 46%);
+}
+.cozy :is(.burgundy,.charcoal) {
+  background-repeat:no-repeat;
+  background-size:358.286% 285%;
+  scale:1.36 1.095;
+  translate:10.5% 5.5%;
+}
+.cozy .asleep {background-size:366.667% 456%;background-repeat:no-repeat;scale:1.1 1.16;translate:0 9%}
+.cozy .pet span {
+  position:absolute;
+  width:15%;height:21.74%;
+  top:-20%;left:36.8%;
+  background:var(--drawing) 85.915% 59.934% / 5566.6667% 3136.6667% no-repeat;
+  clip-path:polygon(10% 10%,40% 10%,50% 19%,63% 8%,91% 12%,95% 46%,51% 96%,7% 48%);
+}
+.cozy .pet.awake:before {
+  position:absolute;inset:0;content:"";background:var(--drawing) var(--origin) / var(--size) no-repeat;
+  clip-path:polygon(6% 18%,20% 3%,38% 2%,57% 17%,47% 29%,51% 39%,78% 37%,92% 48%,100% 73%,92% 86%,46% 89%,16% 99%,0 97%,2% 82%,15% 68%,19% 50%,14% 42%,14% 23%);
+}
+.cozy .pet.awake {background:none}
+.cozy :is(button,a):focus-visible {
+  outline:0;box-shadow:none;
+  filter:drop-shadow(0 0 3px white) drop-shadow(0 0 8px #ffd242) brightness(1.2);
+}
+.cozy:has(.books:focus-visible) .skills {
+  filter:brightness(1.3) drop-shadow(0 0 5px #fff);
+}
+.cozy :is(button,a),.roomShell :is(dialog,.toolbelt) :is(button,a) {
+  transition:transform .16s ease;
+}
+/* Lift only the painted monitor, leaving its hit area and the Projects button still. */
+.cozy .tag {clip-path:polygon(0 0,100% 0,100% 74%,56% 74%,42% 100%,0 100%)}
+.cozy .monitor {background:none;transition:filter .16s ease}
+.cozy .monitor::before {
+  content:"";position:absolute;inset:0;
+  background:var(--drawing) var(--origin) / var(--size) no-repeat;
+  clip-path:polygon(0 26%,2% 24%,92% 0,98% 1%,100% 72%,6% 100%,2% 98%);
+  opacity:var(--lit,0);transform:scale(var(--lift,1));
+  transition:transform .16s ease, opacity .16s ease;
+}
+.monitor svg {
+  position:absolute;width:max(15%,10px);right:10%;top:48%;
+  pointer-events:none;translate:var(--nudge,0);transition:translate .16s ease;
+}
+.dusk .monitor::before {filter:hue-rotate(-24deg) saturate(.85)}
+.cozy .monitor:is(:focus-visible,:active) {
+  --lit:1;--lift:1.055;--nudge:-12% -12%;
+  filter:brightness(1.25) drop-shadow(0 0 5px #ffd268);
+}
+@media (hover:hover) {
+  .cozy .monitor:hover {
+    --lit:1;--lift:1.055;--nudge:-12% -12%;
+    filter:brightness(1.25) drop-shadow(0 0 5px #ffd268);
+  }
+  .cozy .menuToggle:hover:not(:focus-visible) {filter:brightness(1.1)}
+  .cozy :is(button,a):not(.monitor,.books,.menuToggle,nav a):hover,
+  .cozy:has(.books:hover) .skills,
+  .roomShell :is(dialog,.toolbelt) :is(button,a):hover {transform:scale(1.055)}
+  .cozy nav a.selected :is(.itemName,.itemIcon) {transform:scale(1.04)}
+}
+.stageFit.dusk::after {
+  content:"";inset:0;position:absolute;pointer-events:none;
+  background:radial-gradient(circle at calc(100% - 52cqh) 24%,#ffc57108,transparent 5%,#2f195453 18%,#14123b99 70%);
+}
+.dusk .scenery,.dusk.stageFit::before,.dusk .player,.dusk .pet {filter:hue-rotate(-24deg) saturate(.85)}
+.dusk .title::before {filter:url(#room-ink) brightness(0) invert(95%) sepia(25%)}
+.dusk .title {filter:drop-shadow(0 2px 2px #43122a)}
+.dusk .cozy .forestPortrait {clip-path:none;background-repeat:no-repeat}
+.dusk .scenery {--sky-patch:linear-gradient(90deg,black 34%,transparent 38%)}
+.dusk :is(.light,.bubble,.menuToggle,.buchiTalk) {z-index:3}
+.dusk .light {filter:drop-shadow(0 0 18px #ffab43)}
+.breeze {position:absolute;inset:0 61% 0 0;overflow:hidden}
+.breeze::before,.breeze::after{
+  content:"";position:absolute;left:5%;top:24%;width:16%;height:.7%;background:#ffe2a950;
+  clip-path:polygon(0 60%,20% 60%,20% 30%,31% 30%,31% 0,51% 0,51% 34%,79% 34%,79% 62%,100% 62%,100% 100%,0 100%);
+  animation:drift 36s linear infinite alternate;
+}
+.breeze::after{top:66%;animation-delay:-23s;width:23%}
+.breeze i{position:absolute;top:7%;left:7%;width:1.5%;aspect-ratio:.7;background:#b0513a;clip-path:polygon(20% 0,80% 24%,100% 80%,52% 100%,10% 62%);animation:fall 13s linear infinite}
+.breeze i:nth-child(2){left:26%;background:#dc596e;animation-delay:-5s}
+.breeze i:nth-child(3){left:1%;background:#ac712e;animation-delay:-9s}
+@keyframes drift{to{translate:235% 0}}
+@keyframes fall{0%{opacity:0}12%{opacity:.9}45%{translate:2vw 17vh;rotate:140deg}85%,100%{opacity:0;translate:1vw 36vh;rotate:330deg}}
+
+.village i {position:absolute;left:6.9%;bottom:9.8%;width:1.6%;height:2.6%;background:radial-gradient(#fff8bd,transparent 75%);filter:drop-shadow(0 0 7px #ffa044)}
+.village i:nth-child(2){left:9.5%;animation-delay:-2s}
+.village i:last-child{left:15.8%;bottom:8%;animation-delay:-1s}
+@media (prefers-reduced-motion:no-preference) {
+  .cozy .pet {animation:breathe 3s ease-in-out infinite}
+  .cozy .pet .happy {animation:petHeart .9s both}
+  .cozy .hands {animation:typeKeys .46s steps(2) infinite alternate}
+  .cozy .face {animation:breathe 4.5s ease-in-out infinite}
+  .village i {animation:twinkle 4s steps(6) infinite alternate}
+}
+@keyframes breathe {50%{scale:1 1.012}}
+@keyframes petHeart {50%{scale:1.8;translate:0 -65%}}
+@keyframes typeKeys {to{translate:0 .7%}}
+@keyframes twinkle {from{opacity:.05}to{opacity:.6}}
+@media (prefers-reduced-motion:reduce){
+  .breeze,.village {display:none}
+  .roomShell * {transition:none!important}
+}
+
+.roomShell dialog::backdrop{background:#20132999}
+.looks{display:flex;flex-wrap:wrap}
+.looks i{display:block;width:100%;background-repeat:no-repeat}
+
+
+@font-face {
+  font-family: Balcony;
+  src: url("./balcony.ttf") format("truetype");
+  font-display: swap;
+}
+.roomShell {
+  --steps:polygon(0 12px,4px 12px,4px 6px,8px 6px,8px 3px,13px 3px,13px 0,
+    calc(100% - 13px) 0,calc(100% - 13px) 3px,calc(100% - 8px) 3px,calc(100% - 8px) 6px,calc(100% - 4px) 6px,calc(100% - 4px) 12px,100% 12px,
+    100% calc(100% - 12px),calc(100% - 4px) calc(100% - 12px),calc(100% - 4px) calc(100% - 6px),calc(100% - 8px) calc(100% - 6px),calc(100% - 8px) calc(100% - 3px),calc(100% - 13px) calc(100% - 3px),calc(100% - 13px) 100%,
+    13px 100%,13px calc(100% - 3px),8px calc(100% - 3px),8px calc(100% - 6px),4px calc(100% - 6px),4px calc(100% - 12px),0 calc(100% - 12px));
+}
+.roomShell dialog {
+  margin:auto;width:min(94vw,570px);max-width:96vw;max-height:90svh;
+  border:0;padding:12px;overflow:hidden;clip-path:var(--steps);
+  background:#482118;color:#411d17;font:17px/1.45 Georgia,serif;
+}
+.roomShell dialog[open]{display:flex;flex-direction:column}
+.roomShell dialog::before,.roomShell dialog::after,
+.roomShell :is(dialog,.toolbelt) :is(a,button)::before{
+  content:"";position:absolute;inset:3px;clip-path:var(--steps);z-index:-1;
+  background:linear-gradient(#ffedac,#bd6731 7%,#ffd795 50%,#944323);
+}
+.roomShell dialog::after{
+  inset:7px;background:linear-gradient(110deg,#ffedbe,#fff0cd 40%,#ffdfaa);
+  box-shadow:inset 0 0 0 2px #813d23,inset 0 0 0 5px #fff5cc;
+}
+.roomShell dialog header {
+  display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:4px double #af6335;
+}
+.roomShell dialog h2,.roomShell dialog h3{font:30px/1.2 Balcony,monospace;margin:0}
+.roomShell dialog h2::before{content:"\25C6";color:#be5a20;font:22px Georgia;margin-right:10px}
+.roomShell dialog h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.roomShell dialog h3 span{background:#8d3f24;color:#ffebaa;padding:6px 9px;font:16px Balcony,monospace}
+.roomShell article{
+  padding:0 18px;overflow:auto;overscroll-behavior:contain;
+  scrollbar-color:#a24c27 #f5ce8d;scrollbar-width:thin;
+}
+.roomShell article>div{padding:18px 0}
+.roomShell article>div+div{border-top:2px dashed #c38850}
+.roomShell article p{margin:9px 0 12px}
+.roomShell :is(dialog,.toolbelt) :is(a,button){
+  display:inline-block;position:relative;isolation:isolate;clip-path:var(--steps);
+  padding:12px 17px 14px;border:0;color:#3d1c15;background:#572417;
+  font:17px/1.1 Balcony,monospace;text-decoration:none;cursor:pointer;
+}
+.roomShell :is(dialog,.toolbelt) :is(a,button)::before{
+  background:linear-gradient(#fff6bf 8%,#ffdb84 9%,#ffb947 84%,#cd6c28 85%,#98421c);
+}
+.roomShell dialog a+a{margin-left:8px}
+.roomShell dialog a+a::before,.roomShell dialog .close::before{
+  background:linear-gradient(#fff7da 8%,#ffeac1 10%,#f5c68c 84%,#b9693a 86%);
+}
+.roomShell :is(dialog,.toolbelt) :is(a,button):focus-visible::before{background:#fff6b8;box-shadow:inset 0 0 0 4px #de772e}
+.roomShell :is(dialog,.toolbelt) :is(a,button):active{translate:0 2px}
+.roomShell .looks button{flex:1;min-width:115px;text-transform:capitalize}
+.roomShell .looks [aria-pressed=true]::before{background:#ffebbe;box-shadow:inset 0 0 0 5px #bf5122}
+
+@media(max-width:700px){
+
+  .roomShell dialog h2{font-size:23px}
+  .roomShell dialog h2::before{display:none}
+  .roomShell dialog header{padding:8px}
+  .roomShell article{padding:0 10px}
+  .roomShell :is(dialog,.toolbelt) :is(a,button){font-size:15px;padding-inline:12px}
+}
+
+.roomShell .toolbelt{
+  position:fixed;inset:auto max(14px,env(safe-area-inset-right)) min(15dvh,17vw) auto;
+  margin:0;padding:14px;max-height:80dvh;overflow:auto;
+  width:min(340px,92vw);border:3px double #692916;background:#ffe5b9;
+  clip-path:var(--steps);
+}
+.roomShell .toolbelt:popover-open{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.roomShell .toolbelt :is(button,a){padding-inline:5px;font-size:15px;text-decoration:none;text-align:center}
+/* Keep the bag clickable beside the open menu. Small displays retain the grid. */
+@media (min-width:1000px) and (min-aspect-ratio:1/1) {
+  .cozy .menuToggle {anchor-name:--bag}
+  .roomShell .toolbelt:popover-open {
+    display:flex;align-items:center;gap:.45vw;
+    inset:auto 16.6vw 7.9dvh auto;
+    translate:0 50%;
+    width:max-content;max-width:81vw;
+    border:0;padding:0;clip-path:none;overflow:visible;
+    background:none;filter:drop-shadow(0 3px 0 #471c1a);
+  }
+  @supports (position-anchor:--bag) {
+    .roomShell .toolbelt:popover-open {
+      position-anchor:--bag;
+      right:calc(anchor(left) + .65vw);
+      bottom:anchor(center);
+    }
+  }
+  .roomShell .toolbelt :is(button,a) {
+    white-space:nowrap;
+    font-size:clamp(13px,1.12vw,18px);
+    padding:clamp(12px,.9vw,18px) clamp(10px,1vw,20px);
+    min-height:44px;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .roomShell .toolbelt:popover-open {animation:unpack .2s ease-out}
+    @keyframes unpack {from {opacity:0}}
+  }
+}
+/* Anchor the pointer to Buchi's head, independently of the panel width. */
+.cozy .buchiTalk {
+  position:absolute;bottom:44%;left:83%;translate:-38% 0;
+  width:clamp(176px,13.4%,236px);z-index:5;
+  padding:20px 12px 10px;text-align:center;
+  color:#412013;font:bold clamp(15px,1.05vw,19px)/1.12 Georgia,serif;
+  filter:drop-shadow(0 3px 0 #682e21);
+  transform-origin:38% bottom;
+}
+.buchiTalk::before,.buchiTalk button::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  clip-path:var(--steps);background:#421c16;
+}
+.buchiTalk span::before {
+  content:"";position:absolute;inset:3px;z-index:-1;clip-path:var(--steps);
+  background:linear-gradient(#fff3ce,#ffdfae);
+  box-shadow:inset 0 0 0 2px #cf8554,inset 0 0 0 4px #ffefbf;
+}
+.buchiTalk::after,.buchiTalk span::after {
+  content:"";position:absolute;top:calc(100% - 6px);left:38%;translate:-50% 0;
+  width:var(--tail,24px);height:calc(var(--tail,24px) * .8);background:#421c16;
+  clip-path:polygon(0 0,100% 0,100% 45%,75% 45%,75% 72%,50% 72%,50% 100%,25% 100%,25% 45%,0 45%);
+}
+.buchiTalk span::after {
+  z-index:1;background:#ffdfae;
+  clip-path:polygon(10% 0,90% 0,90% 32%,65% 32%,65% 59%,43% 59%,43% 80%,35% 80%,35% 32%,10% 32%);
+}
+.buchiTalk strong {
+  position:absolute;top:-12px;left:10px;clip-path:var(--steps);
+  padding:6px 15px;background:#6e311e;color:#fff0bc;
+  font:15px/1.1 Balcony,monospace;
+}
+.cozy .buchiTalk button {
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  gap:6px;margin:7px auto 0;padding:8px 15px 10px;clip-path:var(--steps);
+  color:#492013;font:14px/1 Balcony,monospace;background:#542114;
+}
+.buchiTalk button::before {
+  inset:2px;background:linear-gradient(#fff3bb 9%,#ffdd83 10%,#ffb849 83%,#b25b26 84%);
+}
+.cozy .buchiTalk button:focus-visible::before {background:#fff6bb}
+@media (prefers-reduced-motion:no-preference) {
+  .buchiTalk {animation:buchiPop .16s ease-out}
+  @keyframes buchiPop {from {opacity:0;transform:scale(.91)}}
+}
+
+/* Keep the eave at 39% on wide desktops. Trim the outer roof and lower
+   storey equally across the artwork, without stretching people or controls. */
+@container (aspect-ratio > 16/9) {
+  .stageFit::before {
+    content:"";position:absolute;inset:0;
+    background:var(--empty) left bottom / max(90cqw,calc((100cqw - 134cqh) * 2.4)) 100% no-repeat;
+  }
+  .cozy {
+    --scene-width:min(100cqw,216cqh);
+    --crop:calc(var(--scene-width) * 941 / 1670 - 100cqh);
+    width:var(--scene-width);max-height:none;
+    bottom:calc(-.44 * var(--crop));
+  }
+  .roomIntro {
+    width:min(100%,194cqh);height:auto;
+    top:50%;transform:translateY(-50%);
+    left:calc(.19 * (var(--scene-width) - min(100cqw,194cqh)) - .5 * (100cqw - var(--scene-width)));
+  }
+  .roofSigns {translate:0 calc(.56 * var(--crop))}
+  .cozy .menuToggle {translate:0 calc(-.44 * var(--crop))}
+  .scenery {
+    mask-image:linear-gradient(90deg,transparent 31%,black 35%),linear-gradient(135deg,transparent 31.8%,black 32.6%);
+    mask-composite:intersect;
+    --sky-patch:linear-gradient(90deg,black 34%,transparent 38%);
+  }
+}
+/* Leave the lamp visible when the top of the roof is cropped. */
+@container (aspect-ratio >= 2.06) {
+  .roofSigns {scale:.84}
+}
+@container (aspect-ratio >= 2.13) {
+  .roofSigns {scale:.78}
+}
+/* Keep the hanging signs within reach. Extend only the sky and top roof tiles. */
+@container (0.94 <= aspect-ratio < 1670/941) {
+  .stageFit::before {
+    content:"";position:absolute;inset:0;
+    --w:min(107cqw,177.47cqh);
+    --gap:calc(100cqh - var(--w) * .56347);
+    background:var(--empty) right top / var(--w) calc(100cqh + var(--gap) * 5.25) no-repeat;
+  }
+  .cozy {width:min(107cqw,177.47cqh)}
+  .roomIntro {
+    left:calc(100% - 100cqw);width:calc(100% - (100% - 100cqw) * 2.65);
+    top:50%;transform:translateY(-50%);
+  }
+  .scenery {
+    --sky-patch:linear-gradient(90deg,black 34%,transparent 38%);
+    mask-image:linear-gradient(transparent 15%,black 17%);
+  }
+  .roofSigns {translate:0 calc((100% * 7.8417) - 100cqh)}
+}
+@container (0.94 <= aspect-ratio < 1.48) {
+  .cozy {
+    height:85cqh;max-height:72cqw;
+  }
+  .roomIntro {top:calc(100% - 47cqh)}
+  .stageFit::before {background-size:var(--w) calc(100cqh + (100cqh - min(85cqh,72cqw)) * 3)}
+  .scenery {mask-image:linear-gradient(transparent 23%,black 26%)}
+  .cozy .light {z-index:1}
+}
+@container (aspect-ratio < 0.94) {
+  .stageFit::before {
+    content:"";position:absolute;inset:0;
+    background:var(--empty) left -9cqh / 260% 78cqh no-repeat;
+    mask-image:linear-gradient(black 35%,transparent 46%);
+  }
+  .cozy {width:min(162cqw,94cqh)}
+  /* On portrait screens the roof ends inside the viewport. Finish the
+     topmost tiles and blend the two skies at the actual roof height. */
+  .cozy::before {
+    content:"";
+    position:absolute;
+    inset:-22cqh 0 48%;
+    background:linear-gradient(transparent,#f57da8 22cqh,#ff8ca0 calc(22cqh + 18%),#ff9e97);
+  }
+  .cozy::after {
+    content:"";
+    position:absolute;
+    right:0;
+    bottom:99.9%;
+    width:35.5%;
+    height:2.1%;
+    clip-path:polygon(0 100%,0 71%,2% 71%,2% 44%,4% 44%,4% 23%,6% 23%,6% 0,100% 0,100% 100%);
+    background:
+      repeating-linear-gradient(118deg,transparent 0 9%,#410f20 9% 9.7%,#ff9771 9.7% 10%),
+      linear-gradient(#330f1c 18%,#f88454 18% 29%,#bd4242 29% 56%,#832438 56% 76%,#3a101f 76%);
+  }
+  .scenery {
+    --sky-patch:linear-gradient(90deg,black 34%,transparent 38%);
+    mask-image:linear-gradient(126deg,transparent 34.4%,black 35.3%),linear-gradient(transparent 18%,black 34%);
+  }
+  .roomIntro {
+    width:min(294cqw,116cqh);
+    top:calc(50% - 50cqh + 1.8cqh);
+    left:calc(100% - 50cqw);
+    transform:translate(-18.9%,-50%);
+  }
+  .cozy .menuToggle {transform-origin:bottom right;scale:1.2}
+}
+@container (width < 1080px) or (height < 580px) {
+  .cozy .buchiTalk {width:156px;padding:20px 8px 8px;font-size:14px;bottom:43%}
+  .buchiTalk strong {font-size:12px;left:4px;padding:6px 11px}
+  .cozy .buchiTalk button {position:absolute;right:3px;top:-15px;margin:0;padding:7px 11px;font-size:12px;gap:3px}
+  .buchiTalk button svg {width:14px;height:13px}
+  .buchiTalk {--tail:16px}
+}
+@container (width < 440px) or (height < 380px) {
+  .cozy .buchiTalk {width:clamp(122px,34vw,142px);padding:15px 5px 6px;font: bold 13px/1 Georgia,serif}
+  .buchiTalk strong {left:1px;top:-10px;padding:5px 8px;font-size:11px}
+  .cozy .buchiTalk button {right:1px;top:-11px;padding:6px 8px;font-size:11px}
+  .buchiTalk button svg {width:11px;height:12px}
+}
+
+.aboutCard {padding:12px 0 18px}
+.aboutCard .profileHead {display:flex;align-items:center;gap:14px;font-weight:bold;color:#803b23}
+.aboutCard .profileHead i {display:block;width:76px;background-repeat:no-repeat;flex-shrink:0}
+.aboutCard strong {display:block;font:clamp(18px,5vw,24px)/1.25 Balcony,monospace;color:#412013;text-wrap:balance}
+.aboutCard .chapters {display:flex;gap:5px;margin:10px 0 18px}
+.roomShell .aboutCard .chapters button {flex:1;padding-inline:3px;font-size:clamp(12px,3vw,16px)}
+.roomShell .aboutCard button[aria-pressed=true] {color:#fff4ce}
+.roomShell .aboutCard button[aria-pressed=true]::before {background:linear-gradient(#bb6031,#752e1c)}
+.roomShell .aboutCard h3 {font-size:17px;line-height:1.4;color:#7d321b}
+.aboutCard footer {border-top:3px double #be754a;padding-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.roomShell .aboutCard footer a {margin:0;padding-inline:10px;font-size:clamp(12px,3vw,16px)}
+@media(max-width:480px) {
+  .roomShell dialog[aria-label="About Me"] article {padding-inline:9px;font-size:16px}
+  .aboutCard .profileHead i {width:58px}
+}

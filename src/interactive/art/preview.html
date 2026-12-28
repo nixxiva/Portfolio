@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Nica & Buchi | Outfit preview</title>
+<link rel="stylesheet" href="sprites.css">
+<style>
+body{background:#281b28;color:#ffebca;font:16px monospace;margin:2% auto;max-width:1150px;padding:0 2%}label{display:inline-block;cursor:pointer;padding:.6em}
+section{position:relative;aspect-ratio:1586/992;background:center/cover url(sunset.png);overflow:hidden}
+i{display:block;position:absolute;background-repeat:no-repeat}
+#night:checked~section{filter:brightness(.72) hue-rotate(-27deg)}
+#night:checked~section .lamp{filter:brightness(1.55)}
+#sleep:checked~section .awake,#sleep:not(:checked)~section .asleep{display:none}
+.player,.face{display:none}
+#charcoal:checked~:is(section,aside) :is(.charcoal,.charcoalPortrait){display:block}
+#forest:checked~:is(section,aside) :is(.forest,.forestPortrait){display:block}
+#burgundy:checked~:is(section,aside) :is(.burgundy,.burgundyPortrait){display:block}
+.player{left:41%;top:39%;width:23%}.face{left:2%;top:3%;width:14%;background-color:#ffdfac;border:4px solid #492a31;border-radius:15%}
+aside{display:flex;align-items:center;justify-content:space-evenly;background:center/cover url(mountains.png);padding:5% 0}aside i{position:static;width:14%}
+
+input{position:absolute;opacity:0}
+label{background:#493449;border:2px solid #79546b;border-radius:6px;margin:0 5px 10px 0}
+input:focus-visible+label{outline:3px solid white}
+input:checked+label{background:#ffca78;color:#301b26;border-color:#ffecd1}
+aside .face{position:static;width:20%}
+#night:checked~aside{filter:brightness(.65)}
+#sleep:checked~aside .sitting,#sleep:not(:checked)~aside .asleep{display:none}
+@media(max-width:600px){body{font-size:13px}label{padding:10px 7px}}
+
+body{max-width:1586px;margin:0 auto;padding:0}
+
+section{container-type:inline-size;}
+section .player{left:60.4%;top:47%;width:19.8%}
+section .face{left:2%;top:18%;width:9.8%;border:none;background-color:transparent;border-radius:0}
+section a,summary,.title,nav{font-size:0;color:transparent;cursor:pointer;list-style:none}
+section a:hover,summary:hover,section a:focus-visible,summary:focus-visible{filter:brightness(1.13);outline:2px dashed #672c14;outline-offset:1px}
+section a:active,summary:active{translate:0 2px}
+section .title{position:absolute;inset:21.975806451612904% auto auto 11.916771752837327%;width:21.37452711223203%;height:13.004032258064516%;background:15.156375300721733% 25.26071842410197% / 467.8466076696165% auto no-repeat}
+section nav{position:absolute;inset:38.608870967741936% auto auto 1.5132408575031526%;width:30.517023959646913%;height:26.713709677419356%;background:2.1778584392014517% 52.68225584594223% / 327.68595041322317% auto no-repeat}
+section .quick{position:absolute;inset:66.83467741935483% auto auto 7.124842370744011%;width:21.941992433795715%;height:7.661290322580645%;background:9.12762520193861% 72.37991266375546% / 455.7471264367816% auto no-repeat}
+section .tag{position:absolute;inset:43.649193548387096% auto auto 56.179066834804544%;width:12.35813366960908%;height:9.778225806451612%;background:64.10071942446044% 48.37988826815643% / 809.1836734693877% auto no-repeat}
+section summary{position:absolute;inset:25.100806451612904% auto auto 84.30012610340479%;width:13.240857503152586%;height:11.290322580645162%;background:97.16569767441861% 28.295454545454547% / 755.2380952380952% auto no-repeat}
+section .contact{position:absolute;inset:0% auto auto 72.00504413619169%;width:13.177805800756621%;height:12.5%;background:82.93391430646332% 0% / 758.8516746411483% auto no-repeat}
+section .resume{position:absolute;inset:0% auto auto 86.2547288776797%;width:12.736443883984869%;height:12.5%;background:98.84393063583815% 0% / 785.1485148514852% auto no-repeat}
+section :is(.title,nav,.quick,.tag,summary,.contact,.resume){background-image:url(ui.png)}section .title{mask-image:linear-gradient(transparent,#000 7% 93%,transparent),linear-gradient(90deg,transparent,#000 3% 97%,transparent);mask-composite:intersect}section .face{width:10.7%}nav i{display:none}nav a{position:absolute;left:6%;width:88%;height:29%;top:33%}nav a+a{top:63%}
+nav a:hover,nav a:focus-visible{background:#ffbc4244}
+details span{position:absolute;top:37%;right:3%;background:#ffeaca;border:3px solid #542719;padding:1%;font-size:1.4cqw;color:#392015}
+section .awake:after{content:"♥";position:absolute;left:37%;top:-12%;color:#ff5368;font: bold 2cqw Georgia;-webkit-text-stroke:1px #582015;animation:pulse 1.4s infinite alternate}
+@keyframes pulse{to{transform:translateY(-20%)}}
+@media(prefers-reduced-motion:reduce){section .awake:after{animation:none}}
+h2,label{margin-left:1rem}h2{font-size:16px}
+</style>
+<input id="charcoal" type="radio" name="look" checked><label for="charcoal">charcoal</label><input id="forest" type="radio" name="look" ><label for="forest">forest</label><input id="burgundy" type="radio" name="look" ><label for="burgundy">burgundy</label><input id="sleep" type="checkbox" ><label for="sleep">Buchi asleep</label><input id="night" type="checkbox" ><label for="night">Night mode</label>
+<section>
+<i class="awake" style="left:80%;top:65%;width:17%"></i>
+<i class="asleep" style="left:80%;top:65%;width:17%"></i>
+<div class="title">Hi, I'm Nica!<small>&lt;/&gt; Full-Stack Developer</small></div>
+<nav id="projects">Which project do you want to see?
+<a href="https://mealiably.pages.dev/"><i class="meal"></i>Mealiably</a>
+<a href="https://kanto-finds.vercel.app/"><i class="market"></i>Kanto Finds</a></nav>
+<a class="quick" href="#desktop">Quick View &#187;</a>
+<a class="tag" href="#desktop">Projects</a>
+<details><summary>Skills</summary><span>React, Next.js, Rails, PostgreSQL</span></details>
+<a class="contact" href="mailto:sarahbustinera24@gmail.com">Contact</a>
+<a class="resume" download="Sarah_Bustinera_CV.pdf" href="../../../public/resume/Sarah_Bustinera_CV.pdf">Resume</a>
+<i class="player charcoal"></i><i class="face charcoalPortrait"></i><i class="player forest"></i><i class="face forestPortrait"></i><i class="player burgundy"></i><i class="face burgundyPortrait"></i>
+</section><h2>Retro Desktop · Outfit preview</h2><aside id="desktop"><i class="face charcoalPortrait"></i><i class="face forestPortrait"></i><i class="face burgundyPortrait"></i><i class="asleep"></i><i class="meal"></i><i class="market"></i><i class="folder"></i><i class="sitting"></i></aside></html>
+
+
+

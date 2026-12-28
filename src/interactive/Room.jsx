@@ -1,0 +1,151 @@
+import { projects } from "../components/projects"
+import { groups } from "../components/groups"
+import { about } from "../components/about"
+import { lazy, Suspense, useEffect, useRef, useState } from "react"
+import { useLocation, useNavigate } from "react-router-dom"
+import { Scene } from "./Scene"
+import "./art/room.css"
+
+const looks = ["charcoal", "forest", "burgundy"]
+const contact = "mailto:sarahbustinera24@gmail.com"
+const resume = "/resume/Sarah_Bustinera_CV.pdf"
+const Desktop = lazy(() => import("./Desktop"))
+
+const chapters = {
+  Profile: about.slice(0, 1),
+  Journey: about.slice(1, 2),
+  Focus: about.slice(2)
+}
+
+function AboutCard({ outfit }) {
+  const [page, turn] = useState("Profile")
+  return <section className="aboutCard">
+    <div className="profileHead">
+      <i aria-hidden="true" className={outfit + "Portrait"}/>
+      <div><strong>Sarah Angelica Bustinera</strong>Full-Stack Developer</div>
+    </div>
+    <div className="chapters" role="group" aria-label="About Me sections">
+      {Object.keys(chapters).map(name =>
+        <button key={name} aria-pressed={page === name} onClick={() => turn(name)}>{name}</button>)}
+    </div>
+    <div aria-live="polite">
+      {chapters[page].map(({title, paragraphs}) => <section key={title}>
+        <h3>{title}</h3>
+        {paragraphs.map(text => <p key={text}>{text}</p>)}
+      </section>)}
+    </div>
+    {page === "Profile" && <footer>
+      <a href={contact}>Get in touch</a>
+      <a href={resume} download>Download CV</a>
+    </footer>}
+  </section>
+}
+
+export default function Room() {
+  const navigate = useNavigate()
+  const { pathname, state } = useLocation()
+  const desktop = pathname.replace(/\/$/, "") === "/desktop"
+  const monitor = useRef(null)
+  // Keep the desktop mounted until the return animation has finished.
+  const [present, setPresent] = useState(false)
+  const showingDesktop = desktop || present
+  const returning = useRef(showingDesktop)
+  useEffect(() => {
+    if (!showingDesktop && returning.current) monitor.current?.focus({preventScroll:true})
+    returning.current = showingDesktop
+  }, [showingDesktop])
+  const [night, setNight] = useState(false)
+  const [outfit, wear] = useState("charcoal")
+  const [sleep, setSleep] = useState(false)
+  const [pets, pet] = useState(0)
+  const [greeting, showGreeting] = useState(false)
+  const [greetingFocused, setGreetingFocused] = useState(false)
+  const [panel, setPanel] = useState("")
+  const buchi = useRef(null)
+  const controls = useRef(null)
+  const dialog = useRef(null)
+
+  useEffect(() => {
+    if (!greeting || greetingFocused) return
+    const timeout = setTimeout(() => showGreeting(false), 6000)
+    return () => clearTimeout(timeout)
+  }, [greeting, pets, greetingFocused])
+
+  function rest() {
+    if (greetingFocused) buchi.current?.focus()
+    setGreetingFocused(false)
+    setSleep(true)
+    showGreeting(false)
+  }
+
+  function pat() {
+    showGreeting(true)
+    setSleep(false)
+    pet(n => n + 1)
+  }
+
+  function change(look) {
+    wear(look)
+    dialog.current.close()
+  }
+
+  function open(name) {
+    controls.current?.hidePopover()
+    setPanel(name)
+    dialog.current.showModal()
+  }
+
+  const toggleLight = () => setNight(value => !value)
+  return <>
+  <main className="roomShell" inert={showingDesktop}>
+    <Scene {...{night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor}}
+      enterDesktop={() => navigate("/desktop", {state:{fromRoom:true}})}>
+      {greeting && <div className="buchiTalk">
+        <strong>Buchi</strong>
+        <span role="status">Woof! I'm Nica's coding buddy!</span>
+        <button aria-label="Let Buchi sleep" onFocus={() => setGreetingFocused(true)} onBlur={() => setGreetingFocused(false)} onClick={rest}>
+          <svg aria-hidden="true" width="18" height="16" viewBox="0 0 18 16" fill="currentColor" shapeRendering="crispEdges">
+            <path d="M1 7h7v2H6v2H4v2h4v2H0v-2h2v-2h2V9H1zM9 0h9v2h-2v2h-2v2h-2v2h6v2H9V8h1V6h2V4h2V2H9z"/>
+          </svg>
+          Sleep
+        </button>
+      </div>}
+    </Scene>
+    <div id="overview" className="toolbelt" popover="auto" ref={controls}
+      onClick={e=>{if(e.target.closest("button,a") && controls.current.matches(":popover-open")) controls.current.hidePopover()}}>
+      <button onClick={()=>open("Projects")}>Projects</button>
+      <button onClick={()=>open("Skills")}>Skills</button>
+      <button onClick={toggleLight}>{night?"Sunset":"Night"}</button>
+      <button onClick={()=>open("Wardrobe")}>Outfits</button>
+      <button onClick={pat}>Pet Buchi</button>
+      <button onClick={sleep?pat:rest}>{sleep?"Wake Buchi":"Let Buchi sleep"}</button>
+      <a href={contact}>Contact</a>
+      <a href={resume} download>Resume</a>
+    </div>
+    <dialog ref={dialog} aria-label={panel} onClose={() => { if (!dialog.current.open) setPanel("") }}
+      onClick={e=>{if(e.target===dialog.current) dialog.current.close()}}>
+      <header><button className="close" onClick={()=>dialog.current.close()}>Close</button>
+        <h2>{panel}</h2></header>
+      <article key={panel}>
+        {panel==="About Me" && <AboutCard outfit={outfit}/>}
+        {panel==="Wardrobe" && <div className="looks">{looks.map(look=>
+          <button key={look} aria-pressed={look===outfit} onClick={()=>change(look)}>
+            <i className={look+"Portrait"}/>{look}
+          </button>)}</div>}
+        {panel==="Projects" && projects.map((p,index)=><div className="quest" key={p.id}>
+          <h3><span aria-hidden="true">0{index+1}</span>{p.title}</h3><p>{p.description}</p>
+          <a href={p.demoUrl} target="_blank" rel="noreferrer">Live demo</a>
+          {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noreferrer">Code</a>}
+        </div>)}
+        {panel==="Skills" && Object.entries(groups).map(([name,items])=><div key={name}>
+          <h3>{name}</h3><p>{items.map(item=>item.name).join("  /  ")}</p>
+        </div>)}
+      </article>
+    </dialog>
+  </main>
+  {showingDesktop && <Suspense fallback={<div className="bootScreen" role="status">Starting desktop…</div>}>
+    <Desktop {...{night, contact, resume, monitor, setPresent}} visible={desktop}
+      leave={() => state?.fromRoom ? navigate(-1) : navigate("/", {replace:true})}/>
+  </Suspense>}
+  </>
+}
