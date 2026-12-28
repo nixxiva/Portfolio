@@ -15,7 +15,7 @@ export default function Room() {
       const saved = localStorage.getItem("cozy.outfit")
       if (looks.includes(saved)) return saved
     } catch { /* Private storage may be unavailable. */ }
-    return "forest"
+    return "charcoal"
   })
   const [sleep, setSleep] = useState(false)
   const [pets, pet] = useState(0)

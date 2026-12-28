@@ -49,7 +49,6 @@ function FeaturedProjects() {
 function Bubble({ name, rect, className, open }) {
   return <button className={className + " bubble"} style={region(rect)} onClick={() => open(name)}>
     <span className="print">{name}</span>
-    <i aria-hidden="true"/><i aria-hidden="true"/>
   </button>
 }
 

@@ -18,9 +18,6 @@
   isolation:isolate;
 }
 .cozy {
-  /* The house has one fixed perspective. Only the landscape can extend to the left. */
-  --extra:max(0px,100cqw - 177.778cqh);
-  --growth:min(17cqh,calc(.4 * var(--extra)));
   position:absolute;
   bottom:0;
   right:0;
@@ -37,12 +34,12 @@
   content:"";
   background:var(--empty) center / 100% 100% no-repeat;
   mask-image:url("./underlay.svg"),var(--sky-patch,none),var(--seat-patch,none),var(--bed-patch,none);
-  mask-size:100% 100%, 100% 100%, 14% 33%, 12.6% 15%;
+  mask-size:100% 100%, 100% 100%, 100% 100%, 12.6% 15%;
   mask-repeat:no-repeat;
-  mask-position:0 0,0 0,75% 66.3%,91.3% 71.5%;
+  mask-position:0 0,0 0,0 0,91.3% 71.5%;
 }
 .cozy:has(.player:not(.forest)) .scenery {
-  --seat-patch:linear-gradient(#000,#000);
+  --seat-patch:url("./seat.svg");
   --sky-patch:linear-gradient(90deg,black 34%,transparent 38%);
 }
 .cozy:has(.asleep) .scenery {--bed-patch:linear-gradient(#000,#000)}
@@ -52,10 +49,10 @@
 }
 .roomIntro {
   inset:auto;
-  width:calc(100% + var(--growth));
+  width:100%;
   aspect-ratio:1670/941;
   top:0;
-  left:calc(-.20 * var(--extra) - .19 * var(--growth));
+  left:0;
   z-index:2;
 }
 .roomIntro > * {pointer-events:auto}
@@ -136,21 +133,20 @@
 .cozy nav a:nth-of-type(3) .itemIcon {clip-path:polygon(0 56%,35% 14%,38% 1%,60% 2%,69% 16%,86% 7%,100% 59%,90% 63%,90% 98%,9% 98%,9% 64%)}
 
 .cozy .bubble {z-index:1}
-.bubble span,.bubble i {position:absolute;pointer-events:none}
 .bubble span {
+  position:absolute;pointer-events:none;
   inset:0;
   clip-path:polygon(1% 18%,9% 2%,91% 2%,99% 16%,99% 54%,93% 69%,54% 70%,40% 98%,40% 70%,8% 70%,1% 54%);
 }
 .skills span {clip-path:polygon(1% 17%,10% 2%,91% 2%,99% 19%,99% 57%,91% 73%,38% 73%,20% 99%,20% 73%,8% 73%,1% 58%)}
-.bubble i {
-  width:19%;height:48%;left:-14%;top:-4%;
-  background:var(--drawing) 59% 41.2% / 5060.606% 2412.82% no-repeat;
-  clip-path:polygon(50% 0,72% 32%,100% 50%,74% 65%,50% 100%,28% 66%,0 51%,26% 34%);
+.tag span::after {
+  content:"";position:absolute;inset:17% 1% auto;height:10%;
+  background:linear-gradient(90deg,#28130f 2%,transparent 2% 97%,#28130f 97%);
 }
-.bubble i:last-child {left:auto;right:-13%;animation-delay:-1.35s}
-.skills i {top:0}
-.skills i:last-child {right:-17.5%}
-.cozy .contact,.cozy .resume {transform-origin:top;clip-path:polygon(2% 0,98% 0,98% 100%,86% 100%,86% 85%,57% 90%,55% 98%,44% 98%,42% 89%,15% 86%,15% 99%,2% 100%)}
+.cozy .contact,.cozy .resume {
+  transform-origin:top;
+  clip-path:polygon(2% 22%,8% 18%,8% 2%,14% 2%,14% 23%,85% 23%,85% 2%,91% 2%,91% 18%,98% 22%,98% 97%,86% 97%,86% 85%,57% 90%,55% 98%,44% 98%,42% 89%,15% 86%,15% 97%,2% 97%);
+}
 .cozy .light {clip-path:polygon(30% 0,68% 0,96% 24%,98% 73%,81% 96%,23% 98%,4% 78%,3% 29%)}
 .cozy .menuToggle {
   z-index:3;
@@ -238,17 +234,12 @@
 .village i:nth-child(2){left:9.5%;animation-delay:-2s}
 .village i:last-child{left:15.8%;bottom:8%;animation-delay:-1s}
 @media (prefers-reduced-motion:no-preference) {
-  .cozy .bubble {animation:floatSign 3.6s ease-in-out infinite}
-  .cozy .skills {animation-delay:.9s}
-  .bubble i {animation:glint 2.7s ease-in-out infinite}
   .cozy .pet {animation:breathe 3s ease-in-out infinite}
   .cozy .pet .happy {animation:petHeart .9s both}
   .cozy .hands {animation:typeKeys .46s steps(2) infinite alternate}
   .cozy .face {animation:breathe 4.5s ease-in-out infinite}
   .village i {animation:twinkle 4s steps(6) infinite alternate}
 }
-@keyframes floatSign {50%{translate:0 -6%}}
-@keyframes glint {50%{scale:.76;filter:brightness(1.45)}}
 @keyframes breathe {50%{scale:1 1.012}}
 @keyframes petHeart {50%{scale:1.8;translate:0 -65%}}
 @keyframes typeKeys {to{translate:0 .7%}}
@@ -338,6 +329,35 @@
 }
 .roomShell .toolbelt:popover-open{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .roomShell .toolbelt :is(button,a){padding-inline:5px;font-size:15px;text-decoration:none;text-align:center}
+/* Keep the bag clickable beside the open menu. Small displays retain the grid. */
+@media (min-width:1000px) and (min-aspect-ratio:1/1) {
+  .cozy .menuToggle {anchor-name:--bag}
+  .roomShell .toolbelt:popover-open {
+    display:flex;align-items:center;gap:.45vw;
+    inset:auto 16.6vw 7.9dvh auto;
+    translate:0 50%;
+    width:max-content;max-width:81vw;
+    border:0;padding:0;clip-path:none;overflow:visible;
+    background:none;filter:drop-shadow(0 3px 0 #471c1a);
+  }
+  @supports (position-anchor:--bag) {
+    .roomShell .toolbelt:popover-open {
+      position-anchor:--bag;
+      right:calc(anchor(left) + .65vw);
+      bottom:anchor(center);
+    }
+  }
+  .roomShell .toolbelt :is(button,a) {
+    white-space:nowrap;
+    font-size:clamp(13px,1.12vw,18px);
+    padding:clamp(12px,.9vw,18px) clamp(10px,1vw,20px);
+    min-height:44px;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .roomShell .toolbelt:popover-open {animation:unpack .2s ease-out}
+    @keyframes unpack {from {opacity:0;transform:translateX(2.5vw)}}
+  }
+}
 .cozy .buchiTalk{
   position:absolute;bottom:35%;right:2%;width:clamp(185px,17%,265px);
   z-index:5;color:#412013;font:bold clamp(14px,1.2vw,21px)/1.2 Georgia,serif;
@@ -347,18 +367,28 @@
 .buchiTalk::after{content:"";position:absolute;top:100%;left:30%;border:10px solid transparent;border-top-color:#ffebbd}
 .cozy .buchiTalk button{font:14px Balcony,monospace;color:#5d2414;margin:8px auto 0;padding:7px;background:#ffd074;clip-path:var(--steps)}
 
-/* Wider screens extend the landscape to the left. Fade across empty sky. */
+/* Keep the eave at 39% on wide desktops. Trim the outer roof and lower
+   storey equally across the artwork, without stretching people or controls. */
 @container (aspect-ratio > 16/9) {
   .stageFit::before {
     content:"";position:absolute;inset:0;
-    background:var(--empty) left bottom / calc((100cqw - 110cqh) * 2.63) 100% no-repeat;
+    background:var(--empty) left bottom / max(90cqw,calc((100cqw - 134cqh) * 2.4)) 100% no-repeat;
+  }
+  .cozy {
+    --scene-width:min(100cqw,216cqh);
+    --crop:calc(var(--scene-width) * 941 / 1670 - 100cqh);
+    width:var(--scene-width);max-height:none;
+    bottom:calc(-.44 * var(--crop));
   }
   .roomIntro {
-    height:auto;
-    top:calc(-.2817 * var(--growth));
+    width:min(100%,194cqh);height:auto;
+    top:50%;transform:translateY(-50%);
+    left:calc(.19 * (var(--scene-width) - min(100cqw,194cqh)) - .5 * (100cqw - var(--scene-width)));
   }
+  .cozy :is(.contact,.resume) {translate:0 calc(.56 * var(--crop))}
+  .cozy .menuToggle {translate:0 calc(-.44 * var(--crop))}
   .scenery {
-    mask-image:linear-gradient(90deg,transparent 30%,black 37%),linear-gradient(123deg,transparent 35.2%,black 36%);
+    mask-image:linear-gradient(90deg,transparent 31%,black 35%),linear-gradient(135deg,transparent 31.8%,black 32.6%);
     mask-composite:intersect;
     --sky-patch:linear-gradient(90deg,black 34%,transparent 38%);
   }
