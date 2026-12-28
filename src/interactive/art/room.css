@@ -159,7 +159,11 @@
   content:"";position:absolute;inset:17% 1% auto;height:10%;
   background:linear-gradient(90deg,#28130f 2%,transparent 2% 97%,#28130f 97%);
 }
-.cozy .contact,.cozy .resume {
+.roofSigns {
+  position:absolute;z-index:3;transform-origin:top right;scale:.9;
+}
+.roofSigns svg {display:block;width:100%;height:100%}
+.roofSigns .print {
   transform-origin:top;
   clip-path:polygon(2% 22%,8% 18%,8% 2%,14% 2%,14% 23%,85% 23%,85% 2%,91% 2%,91% 18%,98% 22%,98% 97%,86% 97%,86% 85%,57% 90%,55% 98%,44% 98%,42% 89%,15% 86%,15% 97%,2% 97%);
 }
@@ -173,7 +177,7 @@
 /* The approved pose uses the same anchor as the two alternate outfits. */
 .roomShell .charcoal{background-image:url(characters.png);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:5.6415929203539825% 2.9484029484029484%}
 .roomShell .charcoalPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:5.9734513274336285% 55.208333333333336%}
-.dusk .cozy .forestPortrait,.looks .forestPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:49.889380530973455% 55.208333333333336%}
+.dusk .cozy .forestPortrait,.looks .forestPortrait,.aboutCard .forestPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:49.889380530973455% 55.208333333333336%}
 .roomShell .burgundy{background-image:url(characters.png);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:91.92477876106194% 2.9484029484029484%}
 .roomShell .burgundyPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:93.80530973451327% 55.208333333333336%}
 .roomShell .asleep{background-image:url(characters.png);aspect-ratio:342/275;background-size:366.6666666666667% auto;background-position:50.219298245614034% 93.76915219611848%}
@@ -232,7 +236,7 @@
 .dusk .title {filter:drop-shadow(0 2px 2px #43122a)}
 .dusk .cozy .forestPortrait {clip-path:none;background-repeat:no-repeat}
 .dusk .scenery {--sky-patch:linear-gradient(90deg,black 34%,transparent 38%)}
-.dusk :is(.light,.bubble,.contact,.resume,.menuToggle,.buchiTalk) {z-index:3}
+.dusk :is(.light,.bubble,.menuToggle,.buchiTalk) {z-index:3}
 .dusk .light {filter:drop-shadow(0 0 18px #ffab43)}
 .breeze {position:absolute;inset:0 61% 0 0;overflow:hidden}
 .breeze::before,.breeze::after{
@@ -439,13 +443,20 @@
     top:50%;transform:translateY(-50%);
     left:calc(.19 * (var(--scene-width) - min(100cqw,194cqh)) - .5 * (100cqw - var(--scene-width)));
   }
-  .cozy :is(.contact,.resume) {translate:0 calc(.56 * var(--crop))}
+  .roofSigns {translate:0 calc(.56 * var(--crop))}
   .cozy .menuToggle {translate:0 calc(-.44 * var(--crop))}
   .scenery {
     mask-image:linear-gradient(90deg,transparent 31%,black 35%),linear-gradient(135deg,transparent 31.8%,black 32.6%);
     mask-composite:intersect;
     --sky-patch:linear-gradient(90deg,black 34%,transparent 38%);
   }
+}
+/* Leave the lamp visible when the top of the roof is cropped. */
+@container (aspect-ratio >= 2.06) {
+  .roofSigns {scale:.84}
+}
+@container (aspect-ratio >= 2.13) {
+  .roofSigns {scale:.78}
 }
 /* Keep the hanging signs within reach. Extend only the sky and top roof tiles. */
 @container (0.94 <= aspect-ratio < 1670/941) {
@@ -464,7 +475,7 @@
     --sky-patch:linear-gradient(90deg,black 34%,transparent 38%);
     mask-image:linear-gradient(transparent 15%,black 17%);
   }
-  .cozy :is(.contact,.resume) {translate:0 calc((100% * 7.8417) - 100cqh)}
+  .roofSigns {translate:0 calc((100% * 7.8417) - 100cqh)}
 }
 @container (0.94 <= aspect-ratio < 1.48) {
   .cozy {
@@ -526,4 +537,20 @@
   .buchiTalk strong {left:1px;top:-10px;padding:5px 8px;font-size:11px}
   .cozy .buchiTalk button {right:1px;top:-11px;padding:6px 8px;font-size:11px}
   .buchiTalk button svg {width:11px;height:12px}
+}
+
+.aboutCard {padding:12px 0 18px}
+.aboutCard .profileHead {display:flex;align-items:center;gap:14px;font-weight:bold;color:#803b23}
+.aboutCard .profileHead i {display:block;width:76px;background-repeat:no-repeat;flex-shrink:0}
+.aboutCard strong {display:block;font:26px/1.25 Balcony,monospace;color:#412013}
+.aboutCard .chapters {display:flex;gap:5px;margin:10px 0 18px}
+.roomShell .aboutCard .chapters button {flex:1;padding-inline:3px;font-size:clamp(12px,3vw,16px)}
+.roomShell .aboutCard button[aria-pressed=true] {color:#fff4ce}
+.roomShell .aboutCard button[aria-pressed=true]::before {background:linear-gradient(#bb6031,#752e1c)}
+.roomShell .aboutCard h3 {font-size:17px;line-height:1.4;color:#7d321b}
+.aboutCard footer {border-top:3px double #be754a;padding-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.roomShell .aboutCard footer a {margin:0;padding-inline:10px;font-size:clamp(12px,3vw,16px)}
+@media(max-width:480px) {
+  .roomShell dialog[aria-label="About Me"] article {padding-inline:9px;font-size:16px}
+  .aboutCard .profileHead i {width:58px}
 }

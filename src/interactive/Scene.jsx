@@ -5,6 +5,7 @@ import { projects } from "../components/projects"
 // One coordinate system keeps the artwork, pointer targets and keyboard focus aligned.
 const frame = [0, 0, 1670, 941]
 const panel = [72, 365, 486, 301]
+const signs = [1037, 0, 622, 120]
 const percent = (value, total) => (value / total * 100) + "%"
 
 function region([x, y, w, h], [left, top, width, height] = frame) {
@@ -16,6 +17,7 @@ function region([x, y, w, h], [left, top, width, height] = frame) {
   }
 }
 
+const contactSign = region([1247, 0, 200, 120], signs)
 const featured = [
   { id: 1, icon: [157, 455, 67, 54], label: [244, 464, 151, 36] },
   { id: 2, icon: [153, 524, 67, 54], label: [244, 529, 190, 36] },
@@ -125,8 +127,23 @@ export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep
       <button className="monitor" style={region([1003, 454, 126, 108])} onClick={() => open("Projects")}>Computer</button>
       <Bubble className="skills" name="Skills" rect={[1373, 246, 159, 81]} open={open}/>
       <button className="books" style={region([1303, 324, 160, 220])} onClick={() => open("Skills")}>Bookshelf</button>
-      <a className="contact print" style={region([1247, 0, 200, 120])} href={contact}>Contact</a>
-      <a className="resume print" style={region([1457, 0, 202, 120])} href={resume} download>Resume</a>
+      <div className="roofSigns" style={region(signs)}>
+        <button className="print" style={{...contactSign, left:"0%"}} aria-label="About Me" onClick={() => open("About Me")}>
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <rect x="14" y="40" width="172" height="41" fill="#ffebc6"/>
+            <g transform="translate(23 45) scale(2)" shapeRendering="crispEdges">
+              <path fill="#38160e" d="M4 0h7v1h2v2h1v5h-2v2h-1v1h2v1h2v4H0v-4h2v-1h2v-1H3V8H1V3h1V1h2z"/>
+              <path fill="#a44824" d="M4 2h7v1H8v1H4v2H3V3h1z"/>
+              <path fill="#ffb463" d="M4 5h4V3h1v1h2v1h1v3h-2v2H5V8H4zM6 11h3v2H6z"/>
+              <path fill="#38160e" d="M5 6h1v2H5zM9 6h1v2H9z"/>
+              <path fill="#d67833" d="M2 13h3v1h5v-1h3v2H2z"/>
+            </g>
+            <text x="59" y="72" textLength="123" lengthAdjust="spacingAndGlyphs" fontFamily="Georgia,serif" fontSize="28" fontWeight="bold" fill="#2b100b" stroke="#2b100b" strokeWidth=".8">About Me</text>
+          </svg>
+        </button>
+        <a className="contact print" style={contactSign} href={contact}>Contact</a>
+        <a className="resume print" style={region([1457, 0, 202, 120], signs)} href={resume} download>Resume</a>
+      </div>
       <button className="menuToggle print" style={region([1407, 815, 216, 100])}
         popoverTarget="overview" aria-label="Room menu">Menu</button>
     </div>

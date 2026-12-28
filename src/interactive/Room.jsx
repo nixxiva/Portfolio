@@ -1,5 +1,6 @@
 import { projects } from "../components/projects"
 import { groups } from "../components/groups"
+import { about } from "../components/about"
 import { useEffect, useRef, useState } from "react"
 import { Scene } from "./Scene"
 import "./art/room.css"
@@ -7,6 +8,33 @@ import "./art/room.css"
 const looks = ["charcoal", "forest", "burgundy"]
 const contact = "mailto:sarahbustinera24@gmail.com"
 const resume = "/resume/Sarah_Bustinera_CV.pdf"
+
+const chapters = {
+  Profile: about.slice(0, 1),
+  Journey: about.slice(1, 2),
+  Focus: about.slice(2)
+}
+
+function AboutCard({ outfit }) {
+  const [page, turn] = useState("Profile")
+  return <section className="aboutCard">
+    <div className="profileHead">
+      <i aria-hidden="true" className={outfit + "Portrait"}/>
+      <div><strong>Nica</strong>Full-Stack Developer</div>
+    </div>
+    <div className="chapters" role="group" aria-label="About Me sections">
+      {Object.keys(chapters).map(name =>
+        <button key={name} aria-pressed={page === name} onClick={() => turn(name)}>{name}</button>)}
+    </div>
+    <div aria-live="polite">
+      {chapters[page].map(({title, paragraphs}) => <section key={title}>
+        <h3>{title}</h3>
+        {paragraphs.map(text => <p key={text}>{text}</p>)}
+      </section>)}
+    </div>
+    <footer><a href={contact}>Get in touch</a><a href={resume} download>Download CV</a></footer>
+  </section>
+}
 
 export default function Room() {
   const [night, setNight] = useState(false)
@@ -82,10 +110,12 @@ export default function Room() {
       <a href={contact}>Contact</a>
       <a href={resume} download>Resume</a>
     </div>
-    <dialog ref={dialog} aria-label={panel} onClick={e=>{if(e.target===dialog.current) dialog.current.close()}}>
+    <dialog ref={dialog} aria-label={panel} onClose={() => { if (!dialog.current.open) setPanel("") }}
+      onClick={e=>{if(e.target===dialog.current) dialog.current.close()}}>
       <header><button className="close" onClick={()=>dialog.current.close()}>Close</button>
         <h2>{panel}</h2></header>
       <article key={panel}>
+        {panel==="About Me" && <AboutCard outfit={outfit}/>}
         {panel==="Wardrobe" && <div className="looks">{looks.map(look=>
           <button key={look} aria-pressed={look===outfit} onClick={()=>change(look)}>
             <i className={look+"Portrait"}/>{look}
