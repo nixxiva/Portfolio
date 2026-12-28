@@ -32,7 +32,10 @@ function AboutCard({ outfit }) {
         {paragraphs.map(text => <p key={text}>{text}</p>)}
       </section>)}
     </div>
-    <footer><a href={contact}>Get in touch</a><a href={resume} download>Download CV</a></footer>
+    {page === "Profile" && <footer>
+      <a href={contact}>Get in touch</a>
+      <a href={resume} download>Download CV</a>
+    </footer>}
   </section>
 }
 
