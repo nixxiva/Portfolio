@@ -60,7 +60,7 @@ function FeaturedProjects() {
       const row = [101, 448 + 65 * index, 427, 65]
       return <a key={id} href={project.demoUrl} target="_blank" rel="noreferrer"
         className={active === id ? "selected" : undefined}
-        onPointerEnter={e => { if (e.pointerType === "mouse") select(id, 110) }}
+        onPointerEnter={e => { if (e.pointerType === "mouse") select(id, 55) }}
         onPointerLeave={leaveRow}
         onPointerDown={() => select(id)}
         onFocus={() => select(id)}
