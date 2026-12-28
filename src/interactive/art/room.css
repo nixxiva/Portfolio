@@ -1,5 +1,5 @@
 .roomShell{min-height:100svh;background:#281b28;color:#ffe9c3;display:grid;align-content:center;justify-items:center}
-.cozy{width:min(100%,1586px);position:relative;aspect-ratio:1586/992;background:center/cover url(sunset.png);overflow:hidden;container-type:inline-size}
+.cozy{position:relative;aspect-ratio:1586/992;background:center/cover url(sunset.png);overflow:hidden}
 .cozy :is(button,a,h1){padding:0;border:0;font-size:0;display:block}
 .cozy .player,.cozy .face,.cozy .pet{position:absolute;background-repeat:no-repeat}
 .cozy .player{left:60.4%;top:47%;width:19.8%}
@@ -25,14 +25,6 @@
 .roomShell .asleep{background-image:url(characters.png);aspect-ratio:342/275;background-size:366.6666666666667% auto;background-position:50.219298245614034% 93.76915219611848%}
 .roomShell .sitting{background-image:url(characters.png);aspect-ratio:240/320;background-size:522.5% auto;background-position:88.75739644970415% 94.86081370449679%}
 
-
-
-
-
-
-
-
-
 .cozy .monitor,.cozy .books,.cozy .light{position:absolute;background:transparent}
 .cozy .monitor{inset:52% 34% 35% 57%}
 .cozy .books{inset:36% 8% 38% 79%}
@@ -42,9 +34,6 @@
 .cozy :is(button,a):active{translate:0 2px}
 
 .roomShell dialog::backdrop{background:#20132999}
-
-
-
 
 .cozy .hands{position:absolute;inset:0;clip-path:polygon(24% 40%,42% 43%,38% 52%,23% 49%);animation:typeKeys .46s steps(2) infinite alternate}
 .cozy .face:after,.cozy .face:before{content:"";position:absolute;background:#c87648;border-bottom:2px solid #431e17;top:33%;left:42%;width:11%;height:5%;animation:blinkEyes 5s steps(1) infinite}
@@ -70,8 +59,6 @@
 
 .looks{display:flex;flex-wrap:wrap}
 .looks i{display:block;width:100%;background-repeat:no-repeat}
-
-
 
 .roomShell .smallOnly{display:none}
 
@@ -158,8 +145,27 @@
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   background:radial-gradient(ellipse at center,#68363b,#271520 85%);
 }
-.roomShell .stageFit{container-type:size;width:100%;height:100%;display:grid;place-items:center;grid-template-columns:100%}
-.roomShell .cozy{width:min(100cqw,159.87cqh);max-height:100cqh}
+
+.roomShell .stageFit {
+  container-type:size;
+  position:relative;
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  grid-template:100% / 100%;
+  overflow:clip;
+}
+.roomShell .cozy {
+  width:min(100cqw,180cqh);
+}
+.roomIntro {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.roomIntro > * {pointer-events:auto}
+
 .roomShell .toolbelt{max-width:100%;max-height:43dvh;overflow:auto;align-items:stretch}
 .roomShell .toolbelt>*{margin:0}
 .roomShell dialog{max-height:90dvh}
@@ -176,33 +182,72 @@
   .roomShell .toolbelt{display:flex;flex-direction:column;flex-wrap:nowrap;max-height:100%;width:100%;gap:3px;padding:4px;justify-content:flex-start;align-self:center}
   .roomShell .toolbelt :is(button,a){font-size:13px;min-height:0;padding:8px 4px;flex:none}
 }
-/* Keep the room coordinates fixed. Center the menu in the expanded sky. */
-@container (aspect-ratio > 1586/992){
-  .roomShell .cozy{
-    justify-self:end;overflow:visible;isolation:isolate;background:none;
-  }
-  .roomShell .cozy::after{
-    content:"";position:absolute;inset:0;z-index:-1;
-    background:url(sunset.png) center/100% 100%;
-    mask-image:linear-gradient(to right,transparent 18%,#000 25%),radial-gradient(ellipse 39% 23% at 0 0,transparent 96%,#000);mask-composite:intersect;
-  }
-  .roomShell .cozy :is(.face,.title,nav,.quick){
-    margin-left:calc(50% - 50vw);
-  }
-  .roomShell .cozy.dusk::before{
-    left:calc(100% - 100vw);
-    background:radial-gradient(circle at calc(100% - 30cqw) 25%,#ffbe4822,transparent 7%,#17154891 33%,#13113cb5);
+
+/* Grow the full scene together. Trim only the outer scenery on wide screens. */
+@container (aspect-ratio > 1586/992) {
+  .roomShell .cozy {
+    justify-self:end;
+    align-self:start;
+    top:max(-1cqh,calc(50cqh - 31.274cqw));
   }
 }
 
-.roomShell .stageFit{overflow:clip;position:relative}
-@container (aspect-ratio > 1586/992){
-  .stageFit::before{
-    content:"";position:absolute;inset:0;
-    background:url(horizon.png) left center/max(100cqh,calc(100% - 114cqh)) 100% no-repeat;
+/* Keep the project menu close to the roof even on ultrawide displays. */
+@container (aspect-ratio > 9/5) {
+  .roomShell .cozy {
+    --extra:calc(100cqw - 180cqh);
+    --gap:min(9cqh,calc(var(--extra) * .28));
+    --growth:min(34cqh,calc(var(--extra) * 1.35));
+    isolation:isolate;
+    overflow:visible;
+    background:none;
   }
-}
-@media(max-height:500px) and (orientation:landscape){
-  .roomShell .cozy :is(.face,.title,nav,.quick){margin-left:min(0px,calc(50% - 50vw + min(13vw,75px)))}
+  .cozy::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background:url(sunset.png) center/cover;
+    mask-image:linear-gradient(to right,transparent 17%,black 25%),
+      linear-gradient(to bottom right,transparent 27.7%,black 28.4%);
+    mask-composite:intersect;
+  }
+  .stageFit::before {
+    content:"";
+    position:absolute;
+    inset:-1cqh 0 auto;
+    height:112.59cqh;
+    background:url(horizon.png) left center / max(112.59cqh,calc(100cqw - 73cqh)) 100% no-repeat;
+  }
+  .cozy .roomIntro {
+    inset:auto;
+    top:46%;
+    left:calc(-1 * var(--gap) - var(--growth) * .32);
+    width:calc(100% + var(--growth));
+    aspect-ratio:1586/992;
+    transform:translateY(-45%);
+  }
+  .cozy.dusk::before {
+    left:calc(-1 * var(--extra));
+    background:radial-gradient(circle at calc(100% - 54cqh) 25%,#ffbe4822,transparent 7%,#17154891 33%,#13113cb5);
+  }
+  .cozy .pet span {font-size:3.96cqh}
 }
 
+
+/* Keep the actions directly under the picture on tall screens. */
+@media (orientation:portrait) {
+  .roomShell {
+    grid-template-rows:minmax(0,62.55vw) auto;
+    align-content:center;
+  }
+
+}
+/* Follow the stepped corners of the sprite instead of showing its sky-colored margins. */
+.cozy nav {
+  clip-path:polygon(5% 0.6%,95% 0.6%,95% 4.8%,97.5% 4.8%,97.5% 8.5%,99.6% 8.5%,99.6% 91%,97.5% 91%,97.5% 95%,95% 95%,95% 99%,5% 99%,5% 95%,2.4% 95%,2.4% 91%,.4% 91%,.4% 8.5%,2.4% 8.5%,2.4% 4.8%,5% 4.8%);
+}
+.cozy .quick {
+  mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 6% 93%,transparent);
+  mask-composite:intersect;
+}

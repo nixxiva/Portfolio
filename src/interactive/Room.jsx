@@ -33,16 +33,18 @@ export default function Room(){
   return <main className="roomShell">
     <div className="stageFit"><div className={night?"cozy dusk":"cozy"}>
       <button className="light" aria-label="Toggle lamp" aria-pressed={night} onClick={()=>setNight(!night)}/>
-      <h1 className="title">Hi, I'm Nica! Full-Stack Developer</h1>
-      <button aria-label="Change outfit" onClick={()=>open("Wardrobe")} className={"face "+outfit+"Portrait"}/>
+      <div className="roomIntro">
+        <h1 className="title">Hi, I'm Nica! Full-Stack Developer</h1>
+        <button aria-label="Change outfit" onClick={()=>open("Wardrobe")} className={"face "+outfit+"Portrait"}/>
+        <nav aria-label="Featured projects">
+          {projects.slice(0,2).map(p=><a key={p.id} href={p.demoUrl} target="_blank" rel="noreferrer">{p.title}</a>)}
+        </nav>
+        <a className="quick" href="/" onClick={e=>{if(location.protocol==="file:"){e.preventDefault();open("Projects")}}}>Quick View</a>
+      </div>
       <button aria-label="Change outfit" onClick={()=>open("Wardrobe")} className={"player "+outfit}><i className={"hands "+outfit}/></button>
       <button className={"pet "+(sleep?"asleep":"awake")} onClick={pat} aria-label={sleep?"Wake Buchi":"Pet Buchi"}>
         {!sleep && <span key={pets} className={pets?"happy":""}>♥</span>}
       </button>
-      <nav aria-label="Featured projects">
-        {projects.slice(0,2).map(p=><a key={p.id} href={p.demoUrl} target="_blank" rel="noreferrer">{p.title}</a>)}
-      </nav>
-      <a className="quick" href="/" onClick={e=>{if(location.protocol==="file:"){e.preventDefault();open("Projects")}}}>Quick View</a>
       <button className="tag" onClick={()=>open("Projects")}>Projects</button>
       <button className="monitor" onClick={()=>open("Projects")}>Computer</button>
       <button className="skills" onClick={()=>open("Skills")}>Skills</button>
