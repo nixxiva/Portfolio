@@ -63,3 +63,7 @@
 @keyframes wagTail{0%{rotate:-12deg;opacity:0}10%{opacity:1}90%{opacity:1}90%{rotate:-58deg}100%{rotate:-60deg;opacity:0}}
 @keyframes petHeart{50%{scale:1.8;translate:0 -60%}}
 @keyframes petBreath{to{scale:1 1.018}}
+
+.cozy .light{inset:18% 26% 68% 66%}
+.cozy.dusk:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,#ffbe4822,transparent 7%,#17154891 33%,#13113cb5)}
+.dusk :is(.player,.pet){filter:brightness(.77)}

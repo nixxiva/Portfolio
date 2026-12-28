@@ -8,6 +8,7 @@ export default function Room(){
     setSleep(false)
     pet(n=>n+1)
   }
+  const [night,setNight] = useState(false)
   const outfit = "charcoal"
   const dialog = useRef(null)
   const [panel,setPanel] = useState("")
@@ -16,7 +17,8 @@ export default function Room(){
     dialog.current.showModal()
   }
   return <main className="roomShell">
-    <div className="cozy">
+    <div className={night?"cozy dusk":"cozy"}>
+      <button className="light" aria-label="Toggle lamp" aria-pressed={night} onClick={()=>setNight(!night)}/>
       <h1 className="title">Hi, I'm Nica! Full-Stack Developer</h1>
       <i className={"face "+outfit+"Portrait"}/>
       <i className={"player "+outfit}><i className={"hands "+outfit}/></i>
@@ -36,6 +38,7 @@ export default function Room(){
       <a className="resume" href="/resume/Sarah_Bustinera_CV.pdf" download>Resume</a>
     </div>
   <div className="toolbelt">
+      <button onClick={()=>setNight(!night)}>{night?"Sunset":"Night"}</button>
       <button onClick={pat}>Pet Buchi</button>
       <button onClick={()=>setSleep(!sleep)}>{sleep?"Wake Buchi":"Let Buchi sleep"}</button>
     </div>
