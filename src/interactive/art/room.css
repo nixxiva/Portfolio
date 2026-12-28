@@ -67,3 +67,8 @@
 .cozy .light{inset:18% 26% 68% 66%}
 .cozy.dusk:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,#ffbe4822,transparent 7%,#17154891 33%,#13113cb5)}
 .dusk :is(.player,.pet){filter:brightness(.77)}
+
+.looks{display:flex;flex-wrap:wrap}
+.looks i{display:block;width:100%;background-repeat:no-repeat}
+.roomShell .looks button{flex:1;min-width:100px;font-size:14px}
+.roomShell .looks [aria-pressed=true]{background:#a63c23;color:white}
