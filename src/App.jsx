@@ -13,10 +13,17 @@ function App() {
     {/* <Toaster /> */}
     <BrowserRouter>
       <Routes>
-        <Route path="/play/desktop?" element={<Suspense fallback="Loading room..."><Room /></Suspense>} />
-        <Route index element={<Home />}/>
-        <Route path="*" element={<NotFound />}/>
-      </Routes>
+        <Route
+          path="/desktop?"
+          element={
+        <Suspense fallback="Loading room...">
+          <Room />
+        </Suspense>
+      }
+    />
+  <Route path="/classic" element={<Home />} />
+  <Route path="*" element={<NotFound />} />
+</Routes>
     </BrowserRouter>
   </>
   );

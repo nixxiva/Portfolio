@@ -44,7 +44,7 @@ function AboutCard({ outfit }) {
 export default function Room() {
   const navigate = useNavigate()
   const { pathname, state } = useLocation()
-  const desktop = pathname.replace(/\/$/, "") === "/play/desktop"
+  const desktop = pathname.replace(/\/$/, "") === "/desktop"
   const monitor = useRef(null)
   // Keep the desktop mounted until the return animation has finished.
   const [present, setPresent] = useState(false)
@@ -99,7 +99,7 @@ export default function Room() {
   return <>
   <main className="roomShell" inert={showingDesktop}>
     <Scene {...{night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor}}
-      enterDesktop={() => navigate("/play/desktop", {state:{fromRoom:true}})}>
+      enterDesktop={() => navigate("/desktop", {state:{fromRoom:true}})}>
       {greeting && <div className="buchiTalk">
         <strong>Buchi</strong>
         <span role="status">Woof! I'm Nica's coding buddy!</span>
@@ -145,7 +145,7 @@ export default function Room() {
   </main>
   {showingDesktop && <Suspense fallback={<div className="bootScreen" role="status">Starting desktop…</div>}>
     <Desktop {...{night, contact, resume, monitor, setPresent}} visible={desktop}
-      leave={() => state?.fromRoom ? navigate(-1) : navigate("/play", {replace:true})}/>
+      leave={() => state?.fromRoom ? navigate(-1) : navigate("/", {replace:true})}/>
   </Suspense>}
   </>
 }
