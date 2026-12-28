@@ -81,7 +81,7 @@ function Bubble({ name, rect, className, open }) {
   </button>
 }
 
-export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, children }) {
+export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor, enterDesktop, children }) {
   function quickView(event) {
     if (location.protocol === "file:") {
       event.preventDefault()
@@ -124,7 +124,12 @@ export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep
       </button>
       {children}
       <Bubble className="tag" name="Projects" rect={[990, 375, 179, 82]} open={open}/>
-      <button className="monitor" style={region([1003, 454, 126, 108])} onClick={() => open("Projects")}>Computer</button>
+      <button className="monitor" ref={monitor} style={region([1003, 437, 126, 127])} onClick={enterDesktop} aria-label="Open retro desktop">
+        <svg aria-hidden="true" viewBox="0 0 13 17" shapeRendering="crispEdges">
+          <path fill="#291423" d="M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2H8v1h1v2h1v2H6v-2H5v-2H4v-1H3v1H2v1H0z"/>
+          <path fill="#fff5ce" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v2h1v2h1v1H7v-1H6v-2H5v-2H3v1H2v1H1z"/>
+        </svg>
+      </button>
       <Bubble className="skills" name="Skills" rect={[1373, 246, 159, 81]} open={open}/>
       <button className="books" style={region([1303, 324, 160, 220])} onClick={() => open("Skills")}>Bookshelf</button>
       <div className="roofSigns" style={region(signs)}>

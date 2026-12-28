@@ -1,13 +1,15 @@
 import { projects } from "../components/projects"
 import { groups } from "../components/groups"
 import { about } from "../components/about"
-import { useEffect, useRef, useState } from "react"
+import { lazy, Suspense, useEffect, useRef, useState } from "react"
+import { useLocation, useNavigate } from "react-router-dom"
 import { Scene } from "./Scene"
 import "./art/room.css"
 
 const looks = ["charcoal", "forest", "burgundy"]
 const contact = "mailto:sarahbustinera24@gmail.com"
 const resume = "/resume/Sarah_Bustinera_CV.pdf"
+const Desktop = lazy(() => import("./Desktop"))
 
 const chapters = {
   Profile: about.slice(0, 1),
@@ -40,6 +42,18 @@ function AboutCard({ outfit }) {
 }
 
 export default function Room() {
+  const navigate = useNavigate()
+  const { pathname, state } = useLocation()
+  const desktop = pathname.replace(/\/$/, "") === "/play/desktop"
+  const monitor = useRef(null)
+  // Keep the desktop mounted until the return animation has finished.
+  const [present, setPresent] = useState(false)
+  const showingDesktop = desktop || present
+  const returning = useRef(showingDesktop)
+  useEffect(() => {
+    if (!showingDesktop && returning.current) monitor.current?.focus({preventScroll:true})
+    returning.current = showingDesktop
+  }, [showingDesktop])
   const [night, setNight] = useState(false)
   const [outfit, wear] = useState("charcoal")
   const [sleep, setSleep] = useState(false)
@@ -82,8 +96,10 @@ export default function Room() {
   }
 
   const toggleLight = () => setNight(value => !value)
-  return <main className="roomShell">
-    <Scene {...{night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi}}>
+  return <>
+  <main className="roomShell" inert={showingDesktop}>
+    <Scene {...{night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor}}
+      enterDesktop={() => navigate("/play/desktop", {state:{fromRoom:true}})}>
       {greeting && <div className="buchiTalk">
         <strong>Buchi</strong>
         <span role="status">Woof! I'm Nica's coding buddy!</span>
@@ -127,4 +143,9 @@ export default function Room() {
       </article>
     </dialog>
   </main>
+  {showingDesktop && <Suspense fallback={<div className="bootScreen" role="status">Starting desktop…</div>}>
+    <Desktop {...{night, contact, resume, monitor, setPresent}} visible={desktop}
+      leave={() => state?.fromRoom ? navigate(-1) : navigate("/play", {replace:true})}/>
+  </Suspense>}
+  </>
 }

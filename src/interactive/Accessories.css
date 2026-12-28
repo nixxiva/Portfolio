@@ -1,0 +1,78 @@
+.deskAccessory {
+  --edge:#181a32;
+  --gap:clamp(10px,2.4cqw,22px);
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
+  min-height:100%;
+  padding:var(--gap);
+  color:var(--edge);
+  font:clamp(14px,2.5cqw,20px)/1.3 Balcony,monospace;
+  overflow-wrap:anywhere;
+}
+.deskAccessory .deskActions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+}
+.deskAccessory .deskActions :is(button,a),.deskAccessory .skillSlots button {
+  display:grid;
+  place-content:center;
+  justify-items:center;
+  text-align:center;
+  gap:7px;
+  min-height:38px;
+  border:2px solid var(--edge);
+  background:#ebdfc7;
+  color:var(--edge);
+  box-shadow:inset 3px 3px #fffbed,inset -3px -3px #998874;
+  padding:.44em .65em;
+  text-decoration:none;
+  font:inherit;
+  cursor:pointer;
+}
+.deskAccessory .deskActions :is(button,a):hover,.deskAccessory .skillSlots button:hover {background:#ffda79}
+.deskAccessory :is(.deskActions,.skillSlots) :is(button[aria-pressed="true"],button:active,a:active) {
+  color:#fff7dd;
+  background:#223575;
+  box-shadow:inset 3px 3px #101c48,inset -2px -2px #6f80af;
+}
+.deskAccessory .skillSlots {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,clamp(87px,19cqw,144px)),1fr));
+  gap:7px;
+  font-size:.92em;
+}
+.deskAccessory .skillSlots svg {
+  font-size:1.75em;
+  background:#fffbed;
+  padding:4px;
+  box-sizing:content-box;
+  color:var(--edge);
+}
+.deskAccessory .skillInfo,.deskAccessory.mailDraft :is(input,textarea),.deskAccessory.cvViewer iframe {
+  background:#fffdf5;
+  border:2px solid #716558;
+  box-shadow:inset 2px 2px #cbc0ae,2px 2px #fff;
+  padding:10px;
+  width:100%;
+  color:var(--edge);
+}
+.deskAccessory p,.deskAccessory.mailDraft :is(input,textarea) {
+  font:clamp(15px,2.2cqw,18px)/1.45 ui-monospace,monospace;
+  margin:5px 0 0;
+}
+.deskAccessory .skillInfo {margin-top:auto}
+.deskAccessory.mailDraft label {display:block}
+.deskAccessory.mailDraft textarea {display:block;resize:vertical}
+.deskAccessory.mailDraft a {color:#223575;text-decoration:underline}
+.deskAccessory.cvViewer {height:100%;min-height:220px}
+.deskAccessory.cvViewer iframe {flex:1;min-height:100px;padding:0}
+.deskAccessory.wastebasket {
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:5cqw;
+}
+.deskAccessory.wastebasket strong {font-size:1.17em}

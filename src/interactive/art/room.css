@@ -9,6 +9,15 @@
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
+.bootScreen {
+  position:fixed;bottom:2%;left:50%;translate:-50% 0;
+  padding:8px 12px;background:#142659;color:#fff8e6;font:16px Balcony,monospace;
+  animation:bootDelay .35s step-end;
+}
+@keyframes bootDelay {from{opacity:0}}
+.roomShell[inert] {overflow:clip;background:#211328}
+.roomShell[inert] .stageFit {background:#ffa998}
+.roomShell[inert] * {animation-play-state:paused}
 .stageFit {
   height:100%;
   width:100%;
@@ -214,16 +223,39 @@
   outline:0;box-shadow:none;
   filter:drop-shadow(0 0 3px white) drop-shadow(0 0 8px #ffd242) brightness(1.2);
 }
-.cozy:has(.monitor:focus-visible) .tag,.cozy:has(.books:focus-visible) .skills {
+.cozy:has(.books:focus-visible) .skills {
   filter:brightness(1.3) drop-shadow(0 0 5px #fff);
 }
 .cozy :is(button,a),.roomShell :is(dialog,.toolbelt) :is(button,a) {
   transition:transform .16s ease;
 }
+/* Lift only the painted monitor, leaving its hit area and the Projects button still. */
+.cozy .tag {clip-path:polygon(0 0,100% 0,100% 74%,56% 74%,42% 100%,0 100%)}
+.cozy .monitor {background:none;transition:filter .16s ease}
+.cozy .monitor::before {
+  content:"";position:absolute;inset:0;
+  background:var(--drawing) var(--origin) / var(--size) no-repeat;
+  clip-path:polygon(0 26%,2% 24%,92% 0,98% 1%,100% 72%,6% 100%,2% 98%);
+  opacity:var(--lit,0);transform:scale(var(--lift,1));
+  transition:transform .16s ease, opacity .16s ease;
+}
+.monitor svg {
+  position:absolute;width:max(15%,10px);right:10%;top:48%;
+  pointer-events:none;translate:var(--nudge,0);transition:translate .16s ease;
+}
+.dusk .monitor::before {filter:hue-rotate(-24deg) saturate(.85)}
+.cozy .monitor:is(:focus-visible,:active) {
+  --lit:1;--lift:1.055;--nudge:-12% -12%;
+  filter:brightness(1.25) drop-shadow(0 0 5px #ffd268);
+}
 @media (hover:hover) {
+  .cozy .monitor:hover {
+    --lit:1;--lift:1.055;--nudge:-12% -12%;
+    filter:brightness(1.25) drop-shadow(0 0 5px #ffd268);
+  }
   .cozy .menuToggle:hover:not(:focus-visible) {filter:brightness(1.1)}
   .cozy :is(button,a):not(.monitor,.books,.menuToggle,nav a):hover,
-  .cozy:has(.monitor:hover) .tag,.cozy:has(.books:hover) .skills,
+  .cozy:has(.books:hover) .skills,
   .roomShell :is(dialog,.toolbelt) :is(button,a):hover {transform:scale(1.055)}
   .cozy nav a.selected :is(.itemName,.itemIcon) {transform:scale(1.04)}
 }
