@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Wardrobe · Art review</title>
+<link rel="stylesheet" href="sprites.css">
+<style>
+body{background:#281b28;color:#ffebca;font:16px monospace;margin:2% auto;max-width:1150px;padding:0 2%}label{display:inline-block;cursor:pointer;padding:.6em}
+section{position:relative;aspect-ratio:1586/992;background:center/cover url(sunset.png);overflow:hidden}
+i{display:block;position:absolute;background-repeat:no-repeat}
+#night:checked~section{filter:brightness(.72) hue-rotate(-27deg)}
+#night:checked~section .lamp{filter:brightness(1.55)}
+#sleep:checked~section .awake,#sleep:not(:checked)~section .asleep{display:none}
+.player,.face{display:none}
+#charcoal:checked~section :is(.charcoal,.charcoalPortrait){display:block}
+#forest:checked~section :is(.forest,.forestPortrait){display:block}
+#burgundy:checked~section :is(.burgundy,.burgundyPortrait){display:block}
+.player{left:45%;top:41%;width:23%}.face{left:3%;bottom:5%;width:14%;background-color:#ffdfac;border:4px solid #492a31;border-radius:15%}
+aside{display:flex;align-items:center;justify-content:space-evenly;background:center/cover url(mountains.png);padding:5% 0}aside i{position:static;width:14%}
+</style>
+<h2>01 / Room studies</h2>
+<input id="charcoal" type="radio" name="look" checked><label for="charcoal">charcoal</label><input id="forest" type="radio" name="look" ><label for="forest">forest</label><input id="burgundy" type="radio" name="look" ><label for="burgundy">burgundy</label><input id="sleep" type="checkbox" ><label for="sleep">sleep</label><input id="night" type="checkbox" ><label for="night">night</label>
+<section>
+<i class="shelf" style="left:66%;top:28%;width:16%"></i><i class="lamp" style="left:49%;top:0%;width:9%"></i><i class="wardrobe" style="left:8%;top:29%;width:19%"></i><i class="frame" style="left:84%;top:27%;width:12%"></i><i class="phone" style="left:33%;top:55%;width:5%"></i><i class="awake" style="left:73%;top:55%;width:16%"></i><i class="asleep" style="left:73%;top:55%;width:16%"></i>
+<img alt="" src="computer.png" style="position:absolute;left:29%;top:36%;width:29%">
+<i class="player charcoal"></i><i class="face charcoalPortrait"></i><i class="player forest"></i><i class="face forestPortrait"></i><i class="player burgundy"></i><i class="face burgundyPortrait"></i>
+</section><h2>02 / Desktop studies</h2><aside><i class="meal"></i><i class="market"></i><i class="folder"></i><i class="sitting"></i></aside></html>

@@ -1,0 +1,17 @@
+.charcoal{background-image:url(characters.png);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:5.6415929203539825% 2.9484029484029484%}
+.charcoalPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:5.9734513274336285% 55.208333333333336%}
+.forest{background-image:url(characters.png);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:48.783185840707965% 2.9484029484029484%}
+.forestPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:49.889380530973455% 55.208333333333336%}
+.burgundy{background-image:url(characters.png);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:91.92477876106194% 2.9484029484029484%}
+.burgundyPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:93.80530973451327% 55.208333333333336%}
+.awake{background-image:url(characters.png);aspect-ratio:342/275;background-size:366.6666666666667% auto;background-position:5.921052631578948% 93.76915219611848%}
+.asleep{background-image:url(characters.png);aspect-ratio:342/275;background-size:366.6666666666667% auto;background-position:50.219298245614034% 93.76915219611848%}
+.sitting{background-image:url(characters.png);aspect-ratio:240/320;background-size:522.5% auto;background-position:88.75739644970415% 94.86081370449679%}
+.shelf{background-image:url(objects.png);aspect-ratio:272/360;background-size:461.02941176470586% auto;background-position:50.509164969450104% 2.460850111856823%}
+.lamp{background-image:url(objects.png);aspect-ratio:240/321;background-size:522.5% auto;background-position:92.20907297830375% 3.6441586280814575%}
+.wardrobe{background-image:url(objects.png);aspect-ratio:280/370;background-size:447.85714285714283% auto;background-position:8.213552361396303% 49.09502262443439%}
+.frame{background-image:url(objects.png);aspect-ratio:322/278;background-size:389.44099378881987% auto;background-position:50.21459227467811% 48.15573770491803%}
+.phone{background-image:url(objects.png);aspect-ratio:344/260;background-size:364.5348837209302% auto;background-position:94.50549450549451% 49.19517102615694%}
+.meal{background-image:url(objects.png);aspect-ratio:310/275;background-size:404.51612903225805% auto;background-position:7.944915254237288% 91.52196118488253%}
+.market{background-image:url(objects.png);aspect-ratio:350/300;background-size:358.2857142857143% auto;background-position:50.442477876106196% 92.13836477987421%}
+.folder{background-image:url(objects.png);aspect-ratio:286/232;background-size:438.46153846153845% auto;background-position:93.38842975206612% 89.04109589041096%}
