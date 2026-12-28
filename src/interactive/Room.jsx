@@ -41,13 +41,7 @@ function AboutCard({ outfit }) {
 
 export default function Room() {
   const [night, setNight] = useState(false)
-  const [outfit, wear] = useState(() => {
-    try {
-      const saved = localStorage.getItem("cozy.outfit")
-      if (looks.includes(saved)) return saved
-    } catch { /* Private storage may be unavailable. */ }
-    return "charcoal"
-  })
+  const [outfit, wear] = useState("charcoal")
   const [sleep, setSleep] = useState(false)
   const [pets, pet] = useState(0)
   const [greeting, showGreeting] = useState(false)
@@ -78,7 +72,6 @@ export default function Room() {
 
   function change(look) {
     wear(look)
-    try { localStorage.setItem("cozy.outfit", look) } catch { /* Session only. */ }
     dialog.current.close()
   }
 
