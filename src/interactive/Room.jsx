@@ -32,6 +32,7 @@ export default function Room(){
   }
   return <main className="roomShell">
     <div className="stageFit"><div className={night?"cozy dusk":"cozy"}>
+      <div className="village" aria-hidden="true"/>
       <button className="light" aria-label="Toggle lamp" aria-pressed={night} onClick={()=>setNight(!night)}/>
       <div className="roomIntro">
         <h1 className="title">Hi, I'm Nica! Full-Stack Developer</h1>
