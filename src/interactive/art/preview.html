@@ -22,11 +22,39 @@ aside .face{position:static;width:20%}
 #night:checked~aside{filter:brightness(.65)}
 #sleep:checked~aside .sitting,#sleep:not(:checked)~aside .asleep{display:none}
 @media(max-width:600px){body{font-size:13px}label{padding:10px 7px}}
+
+body{max-width:1586px;margin:0 auto;padding:0}
+section{container-type:inline-size;color:#371614;font:bold 1.6vw Georgia,serif}
+section .player{left:60.4%;top:47.8%;width:19.8%}
+section .player{clip-path:polygon(0 0,100% 0,100% 82%,84% 86%,76% 100%,0 100%)}section .face{left:1.5%;top:17%;width:10.8%;background-color:transparent;border:0;border-radius:0}
+section a,summary{color:inherit;text-decoration:none;cursor:pointer}
+.title,nav,.quick,.tag,details,.contact,.resume{position:absolute;font-size:1.62cqw}
+.title{left:12%;top:21%;font-size:3.34cqw}
+small,nav,.quick,.tag,details,.contact,.resume{background:#ffe4b4;border:.23cqw solid #4c211b;border-radius:.7cqw;padding:.62cqw 1cqw;box-shadow:0 .26cqw #803e2c}
+small{font-size:1.55cqw;text-align:center;margin-top:.6cqw;display:block}
+nav{left:2%;top:39%;width:26.5%;padding:1.6cqw;font-size:1.36cqw}
+nav a{display:flex;align-items:center;gap:1.5cqw;padding:.35cqw 1cqw;font-size:2cqw;margin-top:.7cqw}
+nav i{position:static;width:4cqw}
+nav a:first-child,.quick,section a:hover,summary:hover{background:#ffc467;border-radius:.65cqw}
+.quick{top:68%;left:9%;font-size:2cqw;padding:.6cqw 2cqw}
+.tag{left:57%;top:44%}details{right:5%;top:28%;max-width:15%}
+.contact{right:15%;top:3%}.resume{right:2%;top:3%}
+h2,label{margin-left:1rem}h2{font-size:16px}
 </style>
 <h2>Nica &amp; Buchi · Cozy Room</h2>
 <input id="charcoal" type="radio" name="look" checked><label for="charcoal">charcoal</label><input id="forest" type="radio" name="look" ><label for="forest">forest</label><input id="burgundy" type="radio" name="look" ><label for="burgundy">burgundy</label><input id="sleep" type="checkbox" ><label for="sleep">Buchi asleep</label><input id="night" type="checkbox" ><label for="night">Night mode</label>
 <section>
-<i class="shelf" style="left:66%;top:28%;width:16%"></i><i class="lamp" style="left:49%;top:0%;width:9%"></i><i class="wardrobe" style="left:10%;top:38%;width:23%"></i><i class="frame" style="left:84%;top:27%;width:12%"></i><i class="phone" style="left:33%;top:57%;width:5%"></i><i class="awake" style="left:73%;top:55%;width:16%"></i><i class="asleep" style="left:73%;top:55%;width:16%"></i>
-<img alt="" src="computer.png" style="position:absolute;left:29%;top:36%;width:29%">
+<i class="awake" style="left:80%;top:65%;width:17%"></i>
+<i class="asleep" style="left:80%;top:65%;width:17%"></i>
+<div class="title">Hi, I'm Nica!<small>&lt;/&gt; Full-Stack Developer</small></div>
+<nav id="projects">Which project do you want to see?
+<a href="https://mealiably.pages.dev/"><i class="meal"></i>Mealiably</a>
+<a href="https://kanto-finds.vercel.app/"><i class="market"></i>Kanto Finds</a></nav>
+<a class="quick" href="#desktop">Quick View &#187;</a>
+<a class="tag" href="#projects">Projects</a>
+<details><summary>Skills</summary>React, Next.js, Rails, PostgreSQL</details>
+<a class="contact" href="mailto:sarahbustinera24@gmail.com">Contact</a>
+<a class="resume" download="Sarah_Bustinera_CV.pdf" href="../../../public/resume/Sarah_Bustinera_CV.pdf">Resume</a>
 <i class="player charcoal"></i><i class="face charcoalPortrait"></i><i class="player forest"></i><i class="face forestPortrait"></i><i class="player burgundy"></i><i class="face burgundyPortrait"></i>
-</section><h2>Retro Desktop · Outfit preview</h2><aside><i class="face charcoalPortrait"></i><i class="face forestPortrait"></i><i class="face burgundyPortrait"></i><i class="asleep"></i><i class="meal"></i><i class="market"></i><i class="folder"></i><i class="sitting"></i></aside></html>
+</section><h2>Retro Desktop · Outfit preview</h2><aside id="desktop"><i class="face charcoalPortrait"></i><i class="face forestPortrait"></i><i class="face burgundyPortrait"></i><i class="asleep"></i><i class="meal"></i><i class="market"></i><i class="folder"></i><i class="sitting"></i></aside></html>
+
