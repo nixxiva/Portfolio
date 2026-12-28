@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react"
 import { projects } from "../components/projects"
 
 // All source rectangles use the coordinates of the approved 1670 × 941 drawing.
@@ -22,6 +23,26 @@ const featured = [
 ]
 
 function FeaturedProjects() {
+  const [active, setActive] = useState(null)
+  const timer = useRef()
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  function select(id, delay = 0) {
+    clearTimeout(timer.current)
+    if (delay) timer.current = setTimeout(() => setActive(id), delay)
+    else setActive(id)
+  }
+
+  function leaveRow(event) {
+    clearTimeout(timer.current)
+    const nav = event.currentTarget.parentElement
+    const next = event.relatedTarget
+    if (next instanceof Element && nav.contains(next) && next.closest("a")) return
+    const links = [...nav.querySelectorAll("a")]
+    const focused = links.findIndex(link => link.matches(":focus-visible"))
+    select(featured[focused]?.id ?? null)
+  }
+
   function navigate(event) {
     if (!["ArrowDown", "ArrowUp"].includes(event.key)) return
     const links = [...event.currentTarget.querySelectorAll("a")]
@@ -31,12 +52,18 @@ function FeaturedProjects() {
     const step = event.key === "ArrowDown" ? 1 : -1
     links[(current + step + links.length) % links.length].focus()
   }
-  return <nav aria-label="Featured projects" className="print" style={region(panel)} onKeyDown={navigate}>
+  return <nav aria-label="Featured projects" className="print" style={region(panel)} onKeyDown={navigate}
+    onBlur={() => select(null)}>
     <strong>Which project do you want to see?</strong>
     {featured.map(({ id, icon, label }, index) => {
       const project = projects.find(p => p.id === id)
       const row = [101, 448 + 65 * index, 427, 65]
       return <a key={id} href={project.demoUrl} target="_blank" rel="noreferrer"
+        className={active === id ? "selected" : undefined}
+        onPointerEnter={e => { if (e.pointerType === "mouse") select(id, 110) }}
+        onPointerLeave={leaveRow}
+        onPointerDown={() => select(id)}
+        onFocus={() => select(id)}
         style={region(row, panel)} aria-label={project.title}>
         <i aria-hidden="true" className="print itemIcon" style={region(icon, row)}/>
         <span className="print itemName" style={region(label, row)}>{project.title}</span>
@@ -83,7 +110,7 @@ export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep
         <button aria-label="Change outfit" onClick={() => open("Wardrobe")}
           className={"face " + outfit + "Portrait"} style={region([100, 187, 147, 171])}/>
         <FeaturedProjects/>
-        <a className="quick print" style={region([129, 673, 376, 82])} href="/" onClick={quickView}>Quick View</a>
+        <a className="quick print" style={region([129, 673, 376, 82])} href="/" onClick={quickView}><span>Quick View</span></a>
       </div>
       <button aria-label="Change outfit" onClick={() => open("Wardrobe")}
         className={"player " + outfit} style={region([1083, 422, 190, 299])}>
