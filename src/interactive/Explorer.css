@@ -1,0 +1,126 @@
+.projectExplorer {
+  display: grid;
+  grid-template-rows: clamp(36px, 13cqh, 60px) minmax(0, 1fr);
+  height: 100%;
+  color: #10152d;
+  font: clamp(15px, min(4cqw, 8cqh), 40px)/1.16 Balcony, monospace;
+}
+.projectExplorer :is(button, a) {color: inherit; font: inherit; cursor: pointer; text-decoration: none}
+.projectExplorer button {border: 0; padding: 0; background: transparent}
+.projectExplorer :focus-visible {outline: 2px dashed #344b89; outline-offset: -4px; box-shadow: none}
+.peBar {
+  display: grid;
+  grid-template-columns: repeat(3, max(12%, 34px)) 1fr repeat(2, max(12%, 34px));
+  background: linear-gradient(110deg, #fff6e5, #eee0ca);
+  border-block: clamp(2px, .42cqw, 4px) solid #796a60;
+  box-shadow: inset 0 2px #fffef8;
+  text-align: center;
+}
+@container (min-width: 420px) {
+  .peBar {grid-template-columns: repeat(3, 8.65%) 1fr repeat(2, 8.65%)}
+}
+.peBar button {
+  display: grid;
+  place-items: center;
+  box-shadow: inset 2px 2px #fffdf3, inset -2px -1px #7d7167;
+}
+.peBar button:hover {background: #fff8ed}
+.peBar button[aria-pressed=true], .peBar button:active {
+  background: #e5d4c3;
+  box-shadow: inset 2px 2px #706666, inset -2px -2px #fff;
+}
+.peBar span {align-self: center; font-size: max(13px, .69em)}
+.peBar svg {width: clamp(18px, min(4.5cqw, 9cqh), 36px); aspect-ratio: 1}
+.peBody {overflow: auto; min-height: 0; scrollbar-color: #bfb29c #fff5df}
+.peBody:focus {outline: none; box-shadow: none}
+.peGrid {
+  display: grid;
+  height: 100%;
+  min-height: 88px;
+  padding-inline: 5%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.peGrid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1.5cqh;
+  min-width: 0;
+  font-weight: bold;
+}
+.peGrid :is(i, svg) {height: min(51cqh, 28cqw); width: auto; max-width: 92%}
+.peGrid span, .peList span {
+  display: block;
+  max-width: 100%;
+  position: relative;
+  padding: .08em .7em;
+  overflow-wrap: anywhere;
+}
+.peGrid button:is(:hover, :focus-visible) span,
+.peGrid:not(:has(button:hover, button:focus-visible)) button:first-child span,
+.peList button:is(:hover, :focus-visible) span {
+  color: #fffdf2;
+  background: #243781;
+}
+.peGrid:not(:has(button:hover, button:focus-visible)) button:first-child span::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  right: -.95em;
+  bottom: -1.4em;
+  width: 1.64em;
+  aspect-ratio: 54 / 65;
+  background: var(--atlas) 64.82% 85.33% / 2937.04% 1526.15% no-repeat;
+  clip-path: polygon(29% 5%, 46% 1%, 60% 9%, 60% 21%, 100% 33%, 100% 73%, 85% 100%, 22% 100%, 0 56%, 0 37%, 29% 37%);
+}
+.projectExplorer .mealArt {
+  aspect-ratio: 285 / 218;
+  background: var(--atlas) 57.42% 69.25% / 556.49% 455.05% no-repeat;
+  transform: translateX(-7%);
+  clip-path: polygon(0 13%, 11% 10%, 17% 2%, 22% 2%, 23% 15%, 34% 15%, 39% 2%, 77% 2%, 82% 16%, 92% 16%, 100% 26%, 100% 48%, 96% 50%, 96% 89%, 87% 99%, 24% 99%, 16% 91%, 16% 50%, 14% 46%, 14% 33%, 0 33%);
+}
+.projectExplorer .marketArt {
+  aspect-ratio: 312 / 221;
+  background: var(--atlas) 89.17% 69.39% / 508.33% 448.87% no-repeat;
+  transform: translateX(5%);
+  clip-path: polygon(0 28%, 15% 0, 73% 0, 81% 13%, 86% 2%, 100% 2%, 100% 36%, 85% 36%, 85% 44%, 82% 47%, 82% 90%, 88% 90%, 88% 100%, 0 100%, 0 77%, 5% 77%, 5% 45%, 0 43%);
+}
+.peList {display: grid; height: 100%; grid-auto-rows: minmax(76px, 1fr)}
+.peList button {
+  display: grid;
+  align-content: center;
+  align-items: center;
+  justify-items: start;
+  grid-template-columns: 25% 1fr;
+  border-bottom: 2px solid #ad9c86;
+}
+.peList :is(i, svg) {height: min(27cqh, 15cqw); width: auto; grid-row: span 2; justify-self: center}
+.peList small {padding-left: .65em; font-size: max(12px, .65em)}
+.peDetails {padding: 3cqw 5cqw; font-size: clamp(14px, 2.65cqw, 24px)}
+.peDetails h3 {margin: .6em 0 .4em; font: bold 1.28em/1.12 Balcony, monospace; letter-spacing: normal}
+.peDetails p {font: 1em/1.4 Georgia, serif; margin: 0 0 .8em}
+.peDetails div {font-size: .9em; color: #254675}
+.peDetails a, .peDetails button {
+  display: inline-block;
+  padding: .43em .7em;
+  background: #eee1ca;
+  border: 2px outset #fff9ec;
+  box-shadow: 1px 1px #312e31;
+}
+.peDetails a {margin: 1em .5em 0 0}
+.peDetails :is(a, button):hover {color: white; background: #243781}
+@container (max-width: 460px) {
+  .peGrid {padding-inline: 2%}
+  .peGrid span {padding-inline: .4em; font-size: max(13px, 3.65cqw)}
+}
+@container (max-height: 200px) {
+  .peGrid button span::after {display: none}
+  .peGrid :is(i, svg) {height: min(40cqh, 22cqw)}
+}
+@container (max-aspect-ratio: 1/1) {
+  .peGrid {grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .peGrid :is(i,svg) {height:min(26cqh,48cqw)}
+  .peGrid button span {font-size:clamp(16px,5.3cqw,25px)}
+  .peGrid button span::after {display:none}
+}

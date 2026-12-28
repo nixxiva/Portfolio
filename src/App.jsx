@@ -13,7 +13,7 @@ function App() {
     {/* <Toaster /> */}
     <BrowserRouter>
       <Routes>
-        <Route path="/play" element={<Suspense fallback="Loading room..."><Room /></Suspense>} />
+        <Route path="/play/desktop?" element={<Suspense fallback="Loading room..."><Room /></Suspense>} />
         <Route index element={<Home />}/>
         <Route path="*" element={<NotFound />}/>
       </Routes>

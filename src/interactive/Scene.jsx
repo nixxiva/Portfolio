@@ -81,7 +81,7 @@ function Bubble({ name, rect, className, open }) {
   </button>
 }
 
-export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, children }) {
+export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor, enterDesktop, children }) {
   function quickView(event) {
     if (location.protocol === "file:") {
       event.preventDefault()
@@ -124,7 +124,7 @@ export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep
       </button>
       {children}
       <Bubble className="tag" name="Projects" rect={[990, 375, 179, 82]} open={open}/>
-      <button className="monitor" style={region([1003, 454, 126, 108])} onClick={() => open("Projects")}>Computer</button>
+      <button className="monitor" ref={monitor} style={region([1003, 454, 126, 108])} onClick={enterDesktop} aria-label="Open retro desktop">Computer</button>
       <Bubble className="skills" name="Skills" rect={[1373, 246, 159, 81]} open={open}/>
       <button className="books" style={region([1303, 324, 160, 220])} onClick={() => open("Skills")}>Bookshelf</button>
       <div className="roofSigns" style={region(signs)}>

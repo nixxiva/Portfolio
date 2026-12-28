@@ -25,3 +25,20 @@ ProjectsSection.jsx owns four records (Mealiably, Kanto Finds, Real Estate Web S
 9. Review a private preview after permission. Recheck remote base before integration. No push, merge or release without approval.
 
 Rollback before release is simply to keep serving master. After integration, revert the feature merge and redeploy the previous verified build.
+
+## Phase 4 — Retro Desktop
+
+- [x] Confirm the Phase 3 base and the approved 1586 × 992 screenshot. Keep the room and the archive isolated.
+- [x] Build the desktop shell and the project explorer independently. Use the existing project, bio and skills data.
+- [x] Keep room state in Room across navigation. Desktop owns the window stack. Each app owns its own content state.
+- [x] Check the integrated build and standalone preview on desktop, touch, keyboard and reduced motion.
+
+The monitor opens /play/desktop. Keep the room in memory, including its sunset or night setting. The desktop starts with a red jacket, About Me behind Projects, a Manila clock and muted click sounds. Use a taskbar for restoring windows and Start for Skills and Back to Room. Include Resume, Contact, a Trash surprise and occasional Buchi visits. Show two project icons per page with arrows, list view, and detail links. Returning restores the existing room.
+
+### Regression checks
+
+1. Enter through the monitor. Drag the background title bar on the first press. Close a background window. Reopen it from Start and tab to its controls.
+2. Browse both pages in grid and list views. Open a project and cycle through all four records. Minimize and restore Projects and confirm the page is preserved.
+3. Change the outfit and lamp in the room. Enter the desktop and return via Start or browser Back. Check focus returns to the monitor and the room still shows the selected outfit and lighting.
+4. Check a direct load at /play/desktop, including Back to Room. On mobile, use the taskbar to switch between single foreground windows.
+5. Compare / against the previous build and confirm it requests no new interactive artwork. Verify the deployed host's deep-link fallback before release.
