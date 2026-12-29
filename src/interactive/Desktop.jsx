@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { about } from "../components/about"
 import Explorer from "./Explorer"
 import Accessories from "./Accessories"
+import { Clock, Sprite } from "./RetroUI"
+import TouchDesktop from "./TouchDesktop"
 import "./desktop.css"
 
 const icons = {
@@ -17,24 +19,6 @@ const compactIcons = {
 }
 const apps = ["About Me","Projects","Skills","Resume","Contact","Trash","My PC"]
 const initial = ["About Me","Projects"].map(name => ({name}))
-const mono = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",hour:"numeric",minute:"2-digit"})
-
-function Sprite({rect:[x,y,w,h], className=""}) {
-  return <i aria-hidden="true" className={"osSprite "+className} style={{
-    aspectRatio:w+"/"+h, backgroundSize:1586/w*100+"% "+992/h*100+"%",
-    backgroundPosition:x/(1586-w)*100+"% "+y/(992-h)*100+"%"
-  }}/>
-}
-
-function Clock(){
-  const [time, setTime] = useState(()=>mono.format(new Date()))
-  useEffect(()=>{
-    const id = setInterval(()=>setTime(mono.format(new Date())),1000)
-    return ()=>clearInterval(id)
-  },[])
-  return <time title="Philippine time">{time}</time>
-}
-
 function Biography({open}) {
   return <div className="osBio">
     <div className="osPortrait">
@@ -185,7 +169,7 @@ function useMonitorZoom(root, monitor, visible, setPresent) {
   }, [root, monitor, visible, setPresent])
 }
 
-export default function Desktop({night,leave,contact,resume,monitor,visible,setPresent}){
+export default function Desktop({night,leave,contact,resume,monitor,visible,setPresent,layout,touchPage,setTouchPage}){
   const [stack,setStack]=useState(initial)
   const [menu,setMenu]=useState(false)
   const [sound,setSound]=useState(false)
@@ -198,7 +182,7 @@ export default function Desktop({night,leave,contact,resume,monitor,visible,setP
     if(type==="close" || type==="minimize") {
       requestAnimationFrame(()=>{
         const desk=root.current
-        if(desk) (desk.querySelector('.osTasks [aria-pressed=true]') || desk.querySelector('.osStart')).focus()
+        if(desk) (desk.querySelector('.osTasks [aria-pressed=true]') || desk.querySelector('.osStart'))?.focus()
       })
     }
   }
@@ -211,8 +195,8 @@ export default function Desktop({night,leave,contact,resume,monitor,visible,setP
     return ()=>{audio.current?.close()}
   },[])
   useEffect(()=>{
-    if(menu) root.current.querySelector(".osMenu button").focus()
-  },[menu])
+    if(menu) root.current.querySelector(".osMenu button")?.focus()
+  },[menu,layout])
   function tick(){
     if(!window.AudioContext)return
     const ctx=audio.current??=new AudioContext()
@@ -225,8 +209,22 @@ export default function Desktop({night,leave,contact,resume,monitor,visible,setP
     oscillator.start()
     oscillator.stop(ctx.currentTime+.06)
   }
+  function toggleSound(){
+    if(!sound)tick()
+    setSound(!sound)
+  }
+  function click(e){
+    if(menu && !e.target.closest(".osStart,.osMenu"))setMenu(false)
+    if(sound && e.target.closest("a,button") && !e.target.closest(".osSound"))tick()
+  }
   function keys(e){
     if(e.key!=="Escape")return
+    if(layout!=="desktop"){
+      if(typeof touchPage==="number") setTouchPage("Projects")
+      else if(touchPage==="Home" || (layout==="tablet" && touchPage==="Projects")) leave()
+      else setTouchPage("Home")
+      return
+    }
     if(menu) {
       setMenu(false)
       root.current.querySelector(".osStart").focus()
@@ -246,10 +244,9 @@ export default function Desktop({night,leave,contact,resume,monitor,visible,setP
     }
   }
   return <main className={"retroOS"+(night?" osNight":"")} tabIndex={-1} ref={root} inert={!visible} aria-label="Nica’s desktop"
-    onKeyDown={keys} onClickCapture={e=>{
-      if(!e.target.closest(".osStart,.osMenu"))setMenu(false)
-      if(sound && e.target.closest("a,button") && !e.target.closest(".osSound"))tick()
-    }}>
+    onKeyDown={keys} onClickCapture={click}>
+    {layout!=="desktop" ? <TouchDesktop {...{layout,leave,contact,resume,sound,toggleSound}}
+      page={touchPage} open={setTouchPage}/> : <>
     <div className="osSpace">
       <div className="osShortcuts">{entries(shortcuts,true)}</div>
       {/* Keep nodes stable during pointer capture. Only the stacking order changes. */}
@@ -273,10 +270,11 @@ export default function Desktop({night,leave,contact,resume,monitor,visible,setP
             <Sprite className={"icon"+name.split(" ")[0]} rect={compactIcons[name]||icons[name]}/><span>{name}</span>
           </button>)}
       </div>
-      <button className="osSound" aria-label="Click sounds" aria-pressed={sound} onClick={()=>{if(!sound)tick();setSound(!sound)}}>
+      <button className="osSound" aria-label="Click sounds" aria-pressed={sound} onClick={toggleSound}>
         <Sprite rect={[1348,941,48,37]}/>
       </button>
       <Clock/>
     </div>
+    </>}
   </main>
 }

@@ -159,7 +159,10 @@
   transform-origin:top;
   clip-path:polygon(2% 22%,8% 18%,8% 2%,14% 2%,14% 23%,85% 23%,85% 2%,91% 2%,91% 18%,98% 22%,98% 97%,86% 97%,86% 85%,57% 90%,55% 98%,44% 98%,42% 89%,15% 86%,15% 97%,2% 97%);
 }
-.cozy .light {clip-path:polygon(30% 0,68% 0,96% 24%,98% 73%,81% 96%,23% 98%,4% 78%,3% 29%)}
+.cozy .light {
+  --lamp-shape:polygon(30% 0,68% 0,96% 24%,98% 73%,81% 96%,23% 98%,4% 78%,3% 29%);
+  clip-path:var(--lamp-shape)
+}
 .cozy .menuToggle {
   z-index:3;
   transform-origin:85% 65%;

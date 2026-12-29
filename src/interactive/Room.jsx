@@ -4,7 +4,9 @@ import { about } from "../components/about"
 import { lazy, Suspense, useEffect, useRef, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { Scene } from "./Scene"
+import { useDeviceLayout } from "./useDeviceLayout"
 import "./art/room.css"
+import "./art/room-touch.css"
 
 const looks = ["charcoal", "forest", "burgundy"]
 const contact = "mailto:sarahbustinera24@gmail.com"
@@ -46,6 +48,9 @@ export default function Room() {
   const { pathname, state } = useLocation()
   const desktop = pathname.replace(/\/$/, "") === "/desktop"
   const monitor = useRef(null)
+  const layout = useDeviceLayout()
+  // Restore the open app or project when the visitor returns to the monitor.
+  const [touchPage, setTouchPage] = useState("Home")
   // Keep the desktop mounted until the return animation has finished.
   const [present, setPresent] = useState(false)
   const showingDesktop = desktop || present
@@ -97,7 +102,7 @@ export default function Room() {
 
   const toggleLight = () => setNight(value => !value)
   return <>
-  <main className="roomShell" inert={showingDesktop}>
+  <main className="roomShell" data-touch={layout === "desktop" ? undefined : layout} inert={showingDesktop}>
     <Scene {...{night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor}}
       enterDesktop={() => navigate("/desktop", {state:{fromRoom:true}})}>
       {greeting && <div className="buchiTalk">
@@ -144,7 +149,7 @@ export default function Room() {
     </dialog>
   </main>
   {showingDesktop && <Suspense fallback={<div className="bootScreen" role="status">Starting desktop…</div>}>
-    <Desktop {...{night, contact, resume, monitor, setPresent}} visible={desktop}
+    <Desktop {...{night, contact, resume, monitor, setPresent, layout, touchPage, setTouchPage}} visible={desktop}
       leave={() => state?.fromRoom ? navigate(-1) : navigate("/", {replace:true})}/>
   </Suspense>}
   </>

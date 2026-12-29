@@ -21,7 +21,7 @@ function Tool({ icon, label, onClick, pressed }) {
   </button>
 }
 
-function ProjectArt({ id }) {
+export function ProjectArt({ id }) {
   if (id === 1 || id === 2) return <i aria-hidden="true" className={id === 1 ? "mealArt" : "marketArt"}/>
   return <svg aria-hidden="true" viewBox="0 0 48 36" shapeRendering="crispEdges">
     {id === 3 ? <>
