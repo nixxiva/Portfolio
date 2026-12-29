@@ -38,9 +38,10 @@ body, h1, h2, h3, p { margin: 0; }
 body {
   background: radial-gradient(ellipse at 55% 10%, #ffffff05, transparent 75%), var(--surface);
   color: var(--text);
-  font: 500 1rem/1.5 var(--mono);
+  font: 500 1rem/1.5 monospace;
 }
-body::before {
+body:has(#hero) { font-family: var(--mono); }
+body:has(#hero)::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -94,7 +95,7 @@ nav {
   margin-right: auto;
 }
 .brand svg { width: 1.35em; height: 1.35em; }
-.menu-toggle, .switch, .close {
+.menu-toggle, .switch, .case-dialog .close {
   width: 44px;
   height: 44px;
   display: grid;
@@ -246,7 +247,7 @@ html:has(dialog[open]) { overflow: hidden; }
   padding: clamp(20px, 4vw, 42px);
   font: 400 clamp(1.05rem, 1.6vw, 1.25rem)/1.5 var(--body);
 }
-.close {
+.case-dialog .close {
   position: sticky;
   top: 8px;
   float: right;

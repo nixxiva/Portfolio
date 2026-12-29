@@ -28,7 +28,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("./art/peaks.png") center bottom / cover no-repeat;
+  background: url("./art/peaks.webp") center bottom / cover no-repeat;
 }
 .osNight .touchScreen::before { filter: hue-rotate(47deg) saturate(1.35) brightness(.53); }
 

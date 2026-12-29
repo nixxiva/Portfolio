@@ -1,5 +1,5 @@
 .retroOS {
-  --atlas:url("./art/desktop.png");
+  --atlas:url("./art/desktop.webp");
   --ink:#10132b;
   --beige:#e7dac3;
   --blue:#142659;
@@ -16,7 +16,7 @@
 .retroOS :where(button){background:none;padding:0;border:0;font:inherit;color:inherit}
 .retroOS :focus-visible{outline:3px dashed #e98222;outline-offset:-3px;box-shadow:none}
 .retroOS::before {
-  content:"";position:absolute;inset:0 0 var(--bar);background:url("./art/peaks.png") center / 100% 100%;
+  content:"";position:absolute;inset:0 0 var(--bar);background:url("./art/peaks.webp") center / 100% 100%;
 }
 .retroOS.osNight::before {filter:hue-rotate(47deg) saturate(1.35) brightness(.53)}
 .osSpace {position:absolute;inset:0 0 var(--bar);overflow:hidden}
@@ -134,7 +134,7 @@
 :is(.osDog,.touchPet) .dogName {position:absolute;right:77%;width:68%;top:32%;clip-path:polygon(8% 2%,92% 2%,99% 21%,99% 77%,90% 97%,8% 97%,1% 74%,1% 22%)}
 .osDog b {position:absolute;top:10%;right:-8%;color:#ff6977;text-shadow:2px 2px #380e25}
 .osDog.peek {bottom:-14%;left:15%}
-.osDog .asleep {display:block;background:url("./art/characters.png") 50.22% 93.77%/366.67% auto;aspect-ratio:342/275;clip-path:none!important}
+.osDog .asleep {display:block;background:url("./art/characters.webp") 50.22% 93.77%/366.67% auto;aspect-ratio:342/275;clip-path:none!important}
 .osDog.nap .dogName {top:-18%}
 @container (max-width:560px) or (max-aspect-ratio: 1/1) {
   .osBio {display:block;padding:5%}

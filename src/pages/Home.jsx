@@ -4,8 +4,9 @@ import { SkillsSection } from "../components/SkillsSection";
 import { ProjectsSection } from "../components/ProjectsSection";
 import { ContactSection } from "../components/ContactSection";
 
-export const Home = () => (
+const Home = () => (
   <>
+    <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
     <Navbar />
     <main>
       <HeroSection />
@@ -15,3 +16,5 @@ export const Home = () => (
     <ContactSection />
   </>
 );
+
+export default Home;

@@ -1,6 +1,6 @@
 .roomShell {
-  --drawing:url("./approved.png");
-  --empty:url("./evening.png");
+  --drawing:url("./approved.webp");
+  --empty:url("./evening.webp");
   height:100vh;
   height:100dvh;
   position:relative;
@@ -83,6 +83,7 @@
 .cozy .title,.cozy .quick {
   background:none;
 }
+.cozy .title { font-family: inherit; }
 .cozy :is(.title,.quick)::before,.cozy :is(.title,.quick)::after {
   content:"";
   position:absolute;inset:0;
@@ -170,12 +171,12 @@
 }
 
 /* The approved pose uses the same anchor as the two alternate outfits. */
-.roomShell .charcoal{background-image:url(characters.png);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:5.6415929203539825% 2.9484029484029484%}
-.roomShell .charcoalPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:5.9734513274336285% 55.208333333333336%}
-.dusk .cozy .forestPortrait,.looks .forestPortrait,.aboutCard .forestPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:49.889380530973455% 55.208333333333336%}
-.roomShell .burgundy{background-image:url(characters.png);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:91.92477876106194% 2.9484029484029484%}
-.roomShell .burgundyPortrait{background-image:url(characters.png);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:93.80530973451327% 55.208333333333336%}
-.roomShell .asleep{background-image:url(characters.png);aspect-ratio:342/275;background-size:366.6666666666667% auto;background-position:50.219298245614034% 93.76915219611848%}
+.roomShell .charcoal{background-image:url(characters.webp);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:5.6415929203539825% 2.9484029484029484%}
+.roomShell .charcoalPortrait{background-image:url(characters.webp);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:5.9734513274336285% 55.208333333333336%}
+.dusk .cozy .forestPortrait,.looks .forestPortrait,.aboutCard .forestPortrait{background-image:url(characters.webp);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:49.889380530973455% 55.208333333333336%}
+.roomShell .burgundy{background-image:url(characters.webp);aspect-ratio:350/440;background-size:358.2857142857143% auto;background-position:91.92477876106194% 2.9484029484029484%}
+.roomShell .burgundyPortrait{background-image:url(characters.webp);aspect-ratio:350/390;background-size:358.2857142857143% auto;background-position:93.80530973451327% 55.208333333333336%}
+.roomShell .asleep{background-image:url(characters.webp);aspect-ratio:342/275;background-size:366.6666666666667% auto;background-position:50.219298245614034% 93.76915219611848%}
 
 .cozy .player,.cozy .pet {transform-origin:bottom}
 .cozy .forest {
@@ -343,6 +344,7 @@
   background:linear-gradient(#fff6bf 8%,#ffdb84 9%,#ffb947 84%,#cd6c28 85%,#98421c);
 }
 .roomShell dialog a+a{margin-left:8px}
+.roomShell dialog .close {min-height:44px}
 .roomShell dialog a+a::before,.roomShell dialog .close::before{
   background:linear-gradient(#fff7da 8%,#ffeac1 10%,#f5c68c 84%,#b9693a 86%);
 }

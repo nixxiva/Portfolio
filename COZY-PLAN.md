@@ -42,3 +42,25 @@ The monitor opens /play/desktop. Keep the room in memory, including its sunset o
 3. Change the outfit and lamp in the room. Enter the desktop and return via Start or browser Back. Check focus returns to the monitor and the room still shows the selected outfit and lighting.
 4. Check a direct load at /play/desktop, including Back to Room. On mobile, use the taskbar to switch between single foreground windows.
 5. Compare / against the previous build and confirm it requests no new interactive artwork. Verify the deployed host's deep-link fallback before release.
+
+## Phase 8 — Performance and regression checks
+
+The current routes are `/` for Cozy Village, `/desktop` for Retro and `/classic` for the archive. These supersede the original preview paths. View All Projects opens the Village dialog.
+
+### Local production builds
+
+The figures below sum the uncompressed sizes of distinct files requested on a fresh visit, before any interaction. Chromium requested the same totals at 390×844 and 1440×900. These are file sizes, not measured Vercel transfer times.
+
+| Entry route | Baseline 34439df | Phase 8 |
+| --- | ---: | ---: |
+| Village | 6,913,507 B | 5,576,449 B |
+| Direct Retro | 10,780,759 B | 3,283,775 B |
+| Classic | 717,713 B | 720,043 B |
+
+### Repeat before release
+
+1. Run `npm run lint` and `npm run build`. Start `npm run preview`. With browser caching disabled, open each route separately. Check that Village skips Retro artwork and Classic fonts, direct Retro skips the Village backgrounds, and Classic skips both scenes.
+2. On a phone, open a project in Retro and rotate. Verify that the project stays open and both actions are visible. Press Home from the detail screen using the keyboard and check that focus returns to Projects.
+3. On desktop, open View All Projects and verify that Close is fully readable. Open Skills from the bag, tab into the scrollable content and use End. Escape returns focus to the bag. Check the monitor transition in both directions with and without reduced motion.
+4. Open all four Classic project details. Verify that thumbnails and full-size screenshots load, and that demo and code destinations match Village.
+5. Check the public deployment after release. All three routes share the Village card. Verify the absolute URLs in `index.html` and confirm that `/village-preview.jpg` returns the 1200×630 JPEG. Update the URLs if the public domain changes.

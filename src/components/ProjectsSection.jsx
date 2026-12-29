@@ -6,12 +6,11 @@ import "./projects.css";
 import { projects } from "./projects"
 
 function ProjectFolder({ project, onOpen }) {
-  const thumbnail = project.image.replace(/\.[^.]+$/, ".webp");
   return (
     <button className="project-folder" aria-haspopup="dialog" onClick={() => onOpen(project)}>
       <span className="tab-label">File No.<b>{String(project.id).padStart(2, "0")}</b></span>
       <span className="folder-face paper">
-        <img src={thumbnail} alt="" loading="lazy" />
+        <img src={project.thumbnail} alt="" loading="lazy" />
         <strong>{project.title}</strong>
         <span className="summary">
           {project.tags.slice(0, 2).join(" · ")}

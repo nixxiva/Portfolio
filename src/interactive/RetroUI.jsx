@@ -12,8 +12,15 @@ export function Sprite({rect:[x,y,w,h], className=""}) {
 export function Clock(){
   const [time, setTime] = useState(()=>mono.format(new Date()))
   useEffect(()=>{
-    const id = setInterval(()=>setTime(mono.format(new Date())),1000)
-    return ()=>clearInterval(id)
+    let timer
+    function scheduleMinute() {
+      timer = setTimeout(() => {
+        setTime(mono.format(new Date()))
+        scheduleMinute()
+      }, 60000 - Date.now() % 60000)
+    }
+    scheduleMinute()
+    return () => clearTimeout(timer)
   },[])
   return <time title="Philippine time">{time}</time>
 }

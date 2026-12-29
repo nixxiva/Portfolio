@@ -1,7 +1,7 @@
 import { projects } from "../components/projects"
 import { groups } from "../components/groups"
 import { about } from "../components/about"
-import { lazy, Suspense, useEffect, useRef, useState } from "react"
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { Scene } from "./Scene"
 import { useDeviceLayout } from "./useDeviceLayout"
@@ -49,6 +49,12 @@ export default function Room() {
   const desktop = pathname.replace(/\/$/, "") === "/desktop"
   const monitor = useRef(null)
   const layout = useDeviceLayout()
+  // A direct visit to /desktop doesn't need to download the village behind it.
+  const [enteredFromRoom, setEnteredFromRoom] = useState(false)
+  function enterDesktop() {
+    setEnteredFromRoom(true)
+    navigate("/desktop", {state:{fromRoom:true}})
+  }
   // Restore the open app or project when the visitor returns to the monitor.
   const [touchPage, setTouchPage] = useState("Home")
   // Keep the desktop mounted until the return animation has finished.
@@ -97,14 +103,17 @@ export default function Room() {
   function open(name) {
     controls.current?.hidePopover()
     setPanel(name)
-    dialog.current.showModal()
   }
+
+  // Render the dialog name and contents before focus enters it.
+  useLayoutEffect(() => {
+    if (panel) dialog.current.showModal()
+  }, [panel])
 
   const toggleLight = () => setNight(value => !value)
   return <>
-  <main className="roomShell" data-touch={layout === "desktop" ? undefined : layout} inert={showingDesktop}>
-    <Scene {...{night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor}}
-      enterDesktop={() => navigate("/desktop", {state:{fromRoom:true}})}>
+  {(!desktop || enteredFromRoom) && <main className="roomShell" data-touch={layout === "desktop" ? undefined : layout} inert={showingDesktop}>
+    <Scene {...{night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor, enterDesktop}}>
       {greeting && <div className="buchiTalk">
         <strong>Buchi</strong>
         <span role="status">Woof! I'm Nica's coding buddy!</span>
@@ -131,7 +140,7 @@ export default function Room() {
       onClick={e=>{if(e.target===dialog.current) dialog.current.close()}}>
       <header><button className="close" onClick={()=>dialog.current.close()}>Close</button>
         <h2>{panel}</h2></header>
-      <article key={panel}>
+      <article key={panel} tabIndex={panel === "Skills" ? 0 : undefined}>
         {panel==="About Me" && <AboutCard outfit={outfit}/>}
         {panel==="Wardrobe" && <div className="looks">{looks.map(look=>
           <button key={look} aria-pressed={look===outfit} onClick={()=>change(look)}>
@@ -139,15 +148,15 @@ export default function Room() {
           </button>)}</div>}
         {panel==="Projects" && projects.map((p,index)=><div className="quest" key={p.id}>
           <h3><span aria-hidden="true">0{index+1}</span>{p.title}</h3><p>{p.description}</p>
-          <a href={p.demoUrl} target="_blank" rel="noreferrer">Live demo</a>
-          {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noreferrer">Code</a>}
+          <a aria-label={"Live demo for " + p.title} href={p.demoUrl} target="_blank" rel="noreferrer">Live demo</a>
+          {p.githubUrl && <a aria-label={"Code for " + p.title} href={p.githubUrl} target="_blank" rel="noreferrer">Code</a>}
         </div>)}
         {panel==="Skills" && Object.entries(groups).map(([name,items])=><div key={name}>
           <h3>{name}</h3><p>{items.map(item=>item.name).join("  /  ")}</p>
         </div>)}
       </article>
     </dialog>
-  </main>
+  </main>}
   {showingDesktop && <Suspense fallback={<div className="bootScreen" role="status">Starting desktop…</div>}>
     <Desktop {...{night, contact, resume, monitor, setPresent, layout, touchPage, setTouchPage}} visible={desktop}
       leave={() => state?.fromRoom ? navigate(-1) : navigate("/", {replace:true})}/>

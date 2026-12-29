@@ -55,11 +55,10 @@ function ProjectFiles({ open }) {
 }
 
 function ProjectDetails({ project }) {
-  const preview = project.image.replace(/\.[^.]+$/, ".webp")
   return <>
     <div className="touchContent" tabIndex={0}>
       <h1>{project.title}</h1>
-      <img className="touchShot" src={preview} alt={project.title + " preview"}/>
+      <img className="touchShot" src={project.thumbnail} alt={project.title + " preview"}/>
       <p>{project.description}</p>
       <p className="touchTech">{project.tags.join(" · ")}</p>
     </div>
@@ -128,7 +127,8 @@ export default function TouchDesktop({ layout, page, open, leave, contact, resum
     // Paging replaces the contents, but leaves the active arrow in place.
     if (typeof last === "number" && typeof current === "number") return
     const root = area.current
-    const target = current === "Home" ? root.querySelector('[aria-label="' + last + '"]') :
+    const shortcut = typeof last === "number" ? "Projects" : last
+    const target = current === "Home" ? root.querySelector('[aria-label="' + shortcut + '"]') :
       current === "Projects" ? root.querySelectorAll(".touchFiles button")[Number(last) || 0] :
       root.querySelector(".touchBar button")
     target?.focus({ preventScroll: true })

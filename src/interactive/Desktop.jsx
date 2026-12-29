@@ -128,10 +128,11 @@ function update(stack,name,type,data) {
 function useMonitorZoom(root, monitor, visible, setPresent) {
   useLayoutEffect(() => {
     const desktop = root.current
-    const stage = monitor.current.closest(".stageFit")
+    const stage = monitor.current?.closest(".stageFit")
     if (visible) {
-      setPresent(true)
       desktop.focus({preventScroll:true})
+      if (!stage) return
+      setPresent(true)
     }
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       if (!visible) setPresent(false)

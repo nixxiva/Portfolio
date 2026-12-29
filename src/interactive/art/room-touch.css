@@ -7,16 +7,6 @@
     background: linear-gradient(#f777ab, #fe909e 27%, #ff9e95 65%, #ffb090);
   }
 
-  /* The classic portfolio shares the page stylesheet and uses a round,
-     icon-only close button. The village dialog has a full text label. */
-  dialog .close {
-    width: auto;
-    height: auto;
-    min-height: 44px;
-    margin: 0;
-    top: auto;
-    border-radius: 0;
-  }
   dialog :is(h2, h3) { letter-spacing: normal; }
   .aboutCard footer { padding-bottom: 0; }
 
