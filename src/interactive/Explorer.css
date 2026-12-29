@@ -74,13 +74,13 @@
   background: var(--atlas) 64.82% 85.33% / 2937.04% 1526.15% no-repeat;
   clip-path: polygon(29% 5%, 46% 1%, 60% 9%, 60% 21%, 100% 33%, 100% 73%, 85% 100%, 22% 100%, 0 56%, 0 37%, 29% 37%);
 }
-.projectExplorer .mealArt {
+:is(.projectExplorer, .touchFiles) .mealArt {
   aspect-ratio: 285 / 218;
   background: var(--atlas) 57.42% 69.25% / 556.49% 455.05% no-repeat;
   transform: translateX(-7%);
   clip-path: polygon(0 13%, 11% 10%, 17% 2%, 22% 2%, 23% 15%, 34% 15%, 39% 2%, 77% 2%, 82% 16%, 92% 16%, 100% 26%, 100% 48%, 96% 50%, 96% 89%, 87% 99%, 24% 99%, 16% 91%, 16% 50%, 14% 46%, 14% 33%, 0 33%);
 }
-.projectExplorer .marketArt {
+:is(.projectExplorer, .touchFiles) .marketArt {
   aspect-ratio: 312 / 221;
   background: var(--atlas) 89.17% 69.39% / 508.33% 448.87% no-repeat;
   transform: translateX(5%);

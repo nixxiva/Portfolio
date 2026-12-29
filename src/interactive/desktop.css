@@ -88,7 +88,7 @@
 .osBio {display:grid;grid-template-columns:49% 49%;gap:2%;height:100%;padding:4.5cqh 2%;overflow:auto}
 .osPortrait {display:grid;grid-template-columns:1fr 1fr;gap:3%;align-content:start;position:relative;align-self:start;width:min(100%,78cqh);justify-self:center}
 .osPortrait>i {grid-column:span 2;width:100%;position:relative;isolation:isolate}
-.osPortrait>i::after {
+.osPortrait>i::after, .touchPortrait::after {
   content:"";position:absolute;inset:0;background:#bd322a;mix-blend-mode:color;
   clip-path:polygon(13% 98%,15% 90%,22% 82%,34% 74%,37% 74%,39% 83%,42% 88%,47% 90%,47% 99%,58% 99%,59% 89%,66% 88%,70% 83%,70% 74%,81% 80%,90% 88%,96% 99%);
 }
@@ -130,8 +130,8 @@
 .osDog.walk svg {display:block;width:100%}
 .osDog.walk .dogName {display:none}
 .osDog.walk:is(:hover,:focus-visible) {animation-play-state:paused}
-.osDog>i:first-child {width:100%;clip-path:polygon(5% 11%,30% 2%,43% 0,74% 2%,99% 13%,98% 16%,81% 18%,77% 25%,77% 57%,81% 62%,79% 74%,72% 82%,72% 98%,22% 100%,15% 94%,3% 92%,0 85%,6% 76%,18% 67%,17% 60%,26% 48%,36% 40%,31% 31%,34% 17%,23% 19%)}
-.osDog .dogName {position:absolute;right:77%;width:68%;top:32%;clip-path:polygon(8% 2%,92% 2%,99% 21%,99% 77%,90% 97%,8% 97%,1% 74%,1% 22%)}
+:is(.osDog,.touchPet)>i:first-child {width:100%;clip-path:polygon(5% 11%,30% 2%,43% 0,74% 2%,99% 13%,98% 16%,81% 18%,77% 25%,77% 57%,81% 62%,79% 74%,72% 82%,72% 98%,22% 100%,15% 94%,3% 92%,0 85%,6% 76%,18% 67%,17% 60%,26% 48%,36% 40%,31% 31%,34% 17%,23% 19%)}
+:is(.osDog,.touchPet) .dogName {position:absolute;right:77%;width:68%;top:32%;clip-path:polygon(8% 2%,92% 2%,99% 21%,99% 77%,90% 97%,8% 97%,1% 74%,1% 22%)}
 .osDog b {position:absolute;top:10%;right:-8%;color:#ff6977;text-shadow:2px 2px #380e25}
 .osDog.peek {bottom:-14%;left:15%}
 .osDog .asleep {display:block;background:url("./art/characters.png") 50.22% 93.77%/366.67% auto;aspect-ratio:342/275;clip-path:none!important}
