@@ -75,24 +75,33 @@ function FeaturedProjects() {
   </nav>
 }
 
-function Bubble({ name, rect, className, open }) {
-  return <button className={className + " bubble"} style={region(rect)} onClick={() => open(name)}>
-    <span className="print">{name}</span>
+function SceneBubble({ className, label, rect, tip, textWidth, onClick, children }) {
+  const width = rect[2]
+  const inset = (width - textWidth - 38) / 2
+  return <button className={className + " bubble"} style={region(rect)} onClick={onClick} aria-label={label}>
+    <svg aria-hidden="true" viewBox={`0 0 ${width} 82`} preserveAspectRatio="none"
+      style={{transformOrigin:percent(tip,width) + " " + percent(77,82)}}>
+      <g shapeRendering="crispEdges">
+        <path fill="url(#bubble-paper)" stroke="#241411" strokeWidth="3.5"
+          d={`M14 6H${width-14}v4h6v6h4v28h-4v6h-6v4H${tip+23}L${tip} 77V54H14V50H8V44H4V16H8V10H14Z`}/>
+        <g transform={`translate(${inset} 16)`}>{children}</g>
+      </g>
+      <text x={inset+38} y="39" textLength={textWidth} lengthAdjust="spacingAndGlyphs"
+        fontFamily="Georgia,serif" fontSize="25" fontWeight="bold"
+        fill="#28130f" stroke="#28130f" strokeWidth=".95">{label}</text>
+    </svg>
   </button>
 }
 
 export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor, enterDesktop, children }) {
-  function quickView(event) {
-    if (location.protocol === "file:") {
-      event.preventDefault()
-      open("Projects")
-    }
-  }
-
   return <div className={"stageFit" + (night ? " dusk" : "")}>
     {/* Keep the illustrated letters and strokes transparent over the changing sky. */}
     <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
       <defs>
+        <linearGradient id="bubble-paper" x2="0" y2="1">
+          <stop stopColor="#fff5d9"/>
+          <stop offset="1" stopColor="#f8d59b"/>
+        </linearGradient>
         <filter id="room-ink" colorInterpolationFilters="sRGB">
           <feColorMatrix values="1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   -1.55 0 0 1.34 0"/>
         </filter>
@@ -112,7 +121,14 @@ export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep
         <button aria-label="Change outfit" onClick={() => open("Wardrobe")}
           className={"face " + outfit + "Portrait"} style={region([100, 187, 147, 171])}/>
         <FeaturedProjects/>
-        <a className="quick print" style={region([129, 673, 376, 82])} href="/classic" onClick={quickView}><span>Quick View</span></a>
+        <button className="quick print" style={region([129, 673, 376, 82])}
+          aria-label="View All Projects" aria-haspopup="dialog" onClick={() => open("Projects")}>
+          <svg aria-hidden="true" viewBox="0 0 376 82" preserveAspectRatio="none">
+            <text x="63" y="45" textLength="210" lengthAdjust="spacingAndGlyphs"
+              fontFamily="Georgia,serif" fontSize="29" fontWeight="bold"
+              fill="#2b100b" stroke="#2b100b" strokeWidth=".8">View All Projects</text>
+          </svg>
+        </button>
       </div>
       <button aria-label="Change outfit" onClick={() => open("Wardrobe")}
         className={"player " + outfit} style={region([1083, 422, 190, 299])}>
@@ -123,14 +139,26 @@ export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep
         {!sleep && <span key={pets} aria-hidden="true" className={pets ? "happy" : ""}/>}
       </button>
       {children}
-      <Bubble className="tag" name="Projects" rect={[990, 375, 179, 82]} open={open}/>
+      <SceneBubble className="tag" label="Explore Desktop" rect={[965, 375, 232, 82]}
+        tip={99} textWidth={160} onClick={enterDesktop}>
+        <path fill="#301b1b" d="M2 0H28V2H30V21H28V23H20V25H25V29H5V25H10V23H2V21H0V2H2Z"/>
+        <path fill="#edaf66" d="M2 2H28V21H2ZM12 23H18V25H12ZM7 25H23V27H7Z"/>
+        <path fill="#30233d" d="M4 4H26V18H4Z"/>
+        <path fill="#71cfc0" d="M6 6H24V16H6Z"/>
+        <path fill="#fff7da" d="M7 7H15V9H9V12H7Z"/>
+      </SceneBubble>
       <button className="monitor" ref={monitor} style={region([1003, 437, 126, 127])} onClick={enterDesktop} aria-label="Open retro desktop">
         <svg aria-hidden="true" viewBox="0 0 13 17" shapeRendering="crispEdges">
           <path fill="#291423" d="M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2H8v1h1v2h1v2H6v-2H5v-2H4v-1H3v1H2v1H0z"/>
           <path fill="#fff5ce" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H6v2h1v2h1v1H7v-1H6v-2H5v-2H3v1H2v1H1z"/>
         </svg>
       </button>
-      <Bubble className="skills" name="Skills" rect={[1373, 246, 159, 81]} open={open}/>
+      <SceneBubble className="skills" label="Skills" rect={[1373, 246, 159, 82]}
+        tip={35} textWidth={67} onClick={() => open("Skills")}>
+        <path fill="#ef9970" stroke="#301b1b" strokeWidth="2.5" strokeLinejoin="round"
+          d="M2 23L14 11V6L19 1H25L20 6L24 10L29 5V11L24 16H19L7 28H4L2 26Z"/>
+        <path fill="none" stroke="#fff6d6" strokeWidth="2" d="M5 23L16 12V7L19 4"/>
+      </SceneBubble>
       <button className="books" style={region([1303, 324, 160, 220])} onClick={() => open("Skills")}>Bookshelf</button>
       <div className="roofSigns" style={region(signs)}>
         <button className="print" style={{...contactSign, left:"0%"}} aria-label="About Me" onClick={() => open("About Me")}>
