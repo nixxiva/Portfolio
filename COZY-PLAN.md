@@ -77,5 +77,11 @@ Compared live production with PR #6 (8997ada) and the local fixes. The PR base 3
 
 - Lint and production build passed. Local Chromium regression checks passed at 360×800, 390×844, 768×1024 and 1440×900 for artwork isolation, deferred CV loading, reduced motion, outfit changes, monitor return, Classic project images and links, and direct Retro entry. The Resume actions also fit 320×568 and 844×390. A local HTTP download matched the original PDF byte for byte.
 - With a fixed clock and reduced motion, Retro matched the approved baseline pixel for pixel at 390×844, 768×1024 and 1440×900. Village screenshots differ around the artwork. Reviewed hover crops for all outfits and Buchi at the original 1670×941 stage size.
-- The authenticated browser rendered /, /desktop and /classic on the existing Phase 8 preview and loaded /village-preview.jpg at 1200×630. Anonymous requests redirected to Vercel authentication. The absolute social image URL still returns 404 on production. Recheck after an approved release.
-- Phase 9 is local. Repeat hosted checks on the updated private preview after approval.
+- The authenticated Phase 9 preview at commit `eab29ee` served Village, Retro, Classic and the 1200×630 JPEG. The CV preview decoded at 1415×2000. Manual QA was completed before merge.
+
+### Production verification · 2026-12-30
+
+[PR #6](https://github.com/nixxiva/Portfolio/pull/6) merged into `master` as `2615348`. Its Git tree matches the reviewed preview. Vercel reported a successful production deployment.
+
+- Chromium passed at 360×800, 390×844, 768×1024 and 1440×900 against [the public site](https://portfolio-iota-dun-95.vercel.app/). Checks covered direct entries, artwork isolation, reduced motion, portrait blinking, outfit changes, monitor focus, the CV preview and PDF response, and all four Classic project details.
+- The public routes `/`, `/desktop` and `/classic` returned HTTP 200 with the expected canonical and social URLs. The [social image](https://portfolio-iota-dun-95.vercel.app/village-preview.jpg) returned HTTP 200 as a 1200×630 JPEG and matched the reviewed file byte for byte.
