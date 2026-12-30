@@ -64,3 +64,18 @@ The figures below sum the uncompressed sizes of distinct files requested on a fr
 3. On desktop, open View All Projects and verify that Close is fully readable. Open Skills from the bag, tab into the scrollable content and use End. Escape returns focus to the bag. Check the monitor transition in both directions with and without reduced motion.
 4. Open all four Classic project details. Verify that thumbnails and full-size screenshots load, and that demo and code destinations match Village.
 5. Check the public deployment after release. All three routes share the Village card. Verify the absolute URLs in `index.html` and confirm that `/village-preview.jpg` returns the 1200×630 JPEG. Update the URLs if the public domain changes.
+
+## Phase 9 — Private preview QA
+
+Compared live production with PR #6 (8997ada) and the local fixes. The PR base 37b3824 shares its Git tree with 34439df. Production and Phase 8 both showed the forest hover artifacts, bed fragments, direct Resume downloads and missing blink. The same clipping rules existed before WebP conversion.
+
+- The original illustration contains the seated figure, portrait and awake Buchi. Scaling loose crops moved parts of the surrounding scene over those figures. The Village now clears those locations with the existing evening plate and uses fitted SVG masks for the three moving crops. The original 1.055 hover scale and outfit controls remain.
+- Commit c82761f removed the portrait eyelids introduced in e6d888f. The restored blink closes for 100 ms every five seconds with motion enabled. Reduced motion disables it.
+- Both Village Resume entries open the existing dialog. The single-page preview loads on demand. Open PDF and Download CV use the original file. Regenerate the preview when replacing the CV with a single-page PDF using `pdftoppm -singlefile -scale-to 2000 -jpeg -jpegopt quality=88,optimize=y public/resume/Sarah_Bustinera_CV.pdf public/resume/Sarah_Bustinera_CV`. Revisit the preview if the page count changes.
+
+### Verification
+
+- Lint and production build passed. Local Chromium regression checks passed at 360×800, 390×844, 768×1024 and 1440×900 for artwork isolation, deferred CV loading, reduced motion, outfit changes, monitor return, Classic project images and links, and direct Retro entry. The Resume actions also fit 320×568 and 844×390. A local HTTP download matched the original PDF byte for byte.
+- With a fixed clock and reduced motion, Retro matched the approved baseline pixel for pixel at 390×844, 768×1024 and 1440×900. Village screenshots differ around the artwork. Reviewed hover crops for all outfits and Buchi at the original 1670×941 stage size.
+- The authenticated browser rendered /, /desktop and /classic on the existing Phase 8 preview and loaded /village-preview.jpg at 1200×630. Anonymous requests redirected to Vercel authentication. The absolute social image URL still returns 404 on production. Recheck after an approved release.
+- Phase 9 is local. Repeat hosted checks on the updated private preview after approval.

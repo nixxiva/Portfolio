@@ -7,6 +7,7 @@ import { Scene } from "./Scene"
 import { useDeviceLayout } from "./useDeviceLayout"
 import "./art/room.css"
 import "./art/room-touch.css"
+import "./art/resume.css"
 
 const looks = ["charcoal", "forest", "burgundy"]
 const contact = "mailto:sarahbustinera24@gmail.com"
@@ -113,7 +114,7 @@ export default function Room() {
   const toggleLight = () => setNight(value => !value)
   return <>
   {(!desktop || enteredFromRoom) && <main className="roomShell" data-touch={layout === "desktop" ? undefined : layout} inert={showingDesktop}>
-    <Scene {...{night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor, enterDesktop}}>
+    <Scene {...{night, toggleLight, outfit, open, contact, sleep, pets, pat, buchi, monitor, enterDesktop}}>
       {greeting && <div className="buchiTalk">
         <strong>Buchi</strong>
         <span role="status">Woof! I'm Nica's coding buddy!</span>
@@ -134,13 +135,15 @@ export default function Room() {
       <button onClick={pat}>Pet Buchi</button>
       <button onClick={sleep?pat:rest}>{sleep?"Wake Buchi":"Let Buchi sleep"}</button>
       <a href={contact}>Contact</a>
-      <a href={resume} download>Resume</a>
+      <button aria-haspopup="dialog" onClick={() => open("Resume")}>Resume</button>
     </div>
     <dialog ref={dialog} aria-label={panel} onClose={() => { if (!dialog.current.open) setPanel("") }}
       onClick={e=>{if(e.target===dialog.current) dialog.current.close()}}>
       <header><button className="close" onClick={()=>dialog.current.close()}>Close</button>
         <h2>{panel}</h2></header>
-      <article key={panel} tabIndex={panel === "Skills" ? 0 : undefined}>
+      <article key={panel} tabIndex={panel === "Skills" || panel === "Resume" ? 0 : undefined}>
+        {panel === "Resume" && <img className="resumePage" src="/resume/Sarah_Bustinera_CV.jpg"
+          alt="Sarah Angelica Bustinera’s résumé. Open PDF for selectable text."/>}
         {panel==="About Me" && <AboutCard outfit={outfit}/>}
         {panel==="Wardrobe" && <div className="looks">{looks.map(look=>
           <button key={look} aria-pressed={look===outfit} onClick={()=>change(look)}>
@@ -155,6 +158,10 @@ export default function Room() {
           <h3>{name}</h3><p>{items.map(item=>item.name).join("  /  ")}</p>
         </div>)}
       </article>
+      {panel === "Resume" && <footer className="resumeActions">
+        <a href={resume} download>Download CV</a>
+        <a href={resume} target="_blank" rel="noreferrer">Open PDF</a>
+      </footer>}
     </dialog>
   </main>}
   {showingDesktop && <Suspense fallback={<div className="bootScreen" role="status">Starting desktop…</div>}>

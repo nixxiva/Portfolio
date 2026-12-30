@@ -93,7 +93,7 @@ function SceneBubble({ className, label, rect, tip, textWidth, onClick, children
   </button>
 }
 
-export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep, pets, pat, buchi, monitor, enterDesktop, children }) {
+export function Scene({ night, toggleLight, outfit, open, contact, sleep, pets, pat, buchi, monitor, enterDesktop, children }) {
   return <div className={"stageFit" + (night ? " dusk" : "")}>
     {/* Keep the illustrated letters and strokes transparent over the changing sky. */}
     <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
@@ -175,7 +175,7 @@ export function Scene({ night, toggleLight, outfit, open, contact, resume, sleep
           </svg>
         </button>
         <a className="contact print" style={contactSign} href={contact}>Contact</a>
-        <a className="resume print" style={region([1457, 0, 202, 120], signs)} href={resume} download>Resume</a>
+        <button className="resume print" style={region([1457, 0, 202, 120], signs)} aria-haspopup="dialog" onClick={() => open("Resume")}>Resume</button>
       </div>
       <button className="menuToggle print" style={region([1407, 815, 216, 100])}
         popoverTarget="overview" aria-label="Room menu">Menu</button>

@@ -38,11 +38,16 @@
   inset:0;
   pointer-events:none;
 }
+.cozy {
+  --seated: url("./seated.svg");
+  --portrait: url("./portrait.svg");
+  --buchi: url("./buchi.svg");
+}
 .scenery {background:var(--drawing) center / 100% 100% no-repeat}
 .scenery::before {
   content:"";
   background:var(--empty) center / 100% 100% no-repeat;
-  mask-image:url("./underlay.svg"),var(--sky-patch,none),var(--seat-patch,none),var(--bed-patch,none);
+  mask-image:url("./underlay.svg"),var(--sky-patch,radial-gradient(ellipse 7.25% 16% at 10.4% 29%,black 80%,transparent)),var(--seat-patch,none),var(--bed-patch,none);
   mask-size:100% 100%, 100% 100%, 100% 100%, 12.6% 15%;
   mask-repeat:no-repeat;
   mask-position:0 0,0 0,0 0,91.3% 71.5%;
@@ -100,9 +105,7 @@
   background:linear-gradient(#fdb640 20%,#feb947 45%,#feba46 69%);
 }
 .cozy .face {transform-origin:bottom;background-repeat:no-repeat}
-.cozy .forestPortrait {
-  clip-path:polygon(2% 99%,8% 84%,13% 78%,34% 70%,36% 64%,21% 59%,22% 55%,16% 50%,12% 47%,16% 41%,13% 36%,20% 32%,14% 29%,21% 26%,30% 12%,42% 6%,62% 1%,72% 6%,81% 15%,84% 25%,91% 29%,86% 36%,89% 41%,83% 42%,82% 51%,69% 58%,67% 65%,88% 77%,95% 85%,99% 99%);
-}
+.cozy .forestPortrait {mask:var(--portrait) center / 100% 100% no-repeat}
 .cozy nav {
   clip-path:polygon(.5% 10%,2.5% 8%,2.5% 5%,5% 4%,5.8% .8%,94.4% .8%,95.1% 4%,97.6% 5%,97.6% 8%,99.6% 9%,99.6% 91%,97.6% 92%,97.6% 95%,95.1% 96%,94.4% 99.2%,5.8% 99.2%,5% 96%,2.5% 95%,2.5% 92%,.5% 90%);
   isolation:isolate;
@@ -179,9 +182,7 @@
 .roomShell .asleep{background-image:url(characters.webp);aspect-ratio:342/275;background-size:366.6666666666667% auto;background-position:50.219298245614034% 93.76915219611848%}
 
 .cozy .player,.cozy .pet {transform-origin:bottom}
-.cozy .forest {
-  clip-path:polygon(44% 0,91% 0,100% 25%,89% 28%,100% 52%,97% 72%,45% 74%,39% 99%,1% 100%,7% 69%,21% 57%,20% 40%,56% 36%);
-}
+.cozy .forest {mask:var(--seated) center / 100% 100% no-repeat}
 .cozy .hands {display:none}
 .cozy .forest .hands {
   display:block;position:absolute;inset:0;
@@ -203,7 +204,7 @@
 }
 .cozy .pet.awake:before {
   position:absolute;inset:0;content:"";background:var(--drawing) var(--origin) / var(--size) no-repeat;
-  clip-path:polygon(6% 18%,20% 3%,38% 2%,57% 17%,47% 29%,51% 39%,78% 37%,92% 48%,100% 73%,92% 86%,46% 89%,16% 99%,0 97%,2% 82%,15% 68%,19% 50%,14% 42%,14% 23%);
+  mask:var(--buchi) center / 100% 100% no-repeat;
 }
 .cozy .pet.awake {background:none}
 .cozy :is(button,a):focus-visible {
@@ -277,9 +278,21 @@
   .cozy .pet {animation:breathe 3s ease-in-out infinite}
   .cozy .pet .happy {animation:petHeart .9s both}
   .cozy .hands {animation:typeKeys .46s steps(2) infinite alternate}
+  .cozy .face::before,.cozy .face::after {
+    content:"";
+    position:absolute;
+    top:31%;left:42%;width:11%;height:7%;
+    border-radius:50%;
+    background:#e89963;
+    border-bottom:2px solid #431e17;
+    animation:blinkEyes 5s steps(1) infinite;
+  }
+  .cozy .face::after {left:59%}
+  .stageFit:not(.dusk) .forestPortrait::after {left:62%}
   .cozy .face {animation:breathe 4.5s ease-in-out infinite}
   .village i {animation:twinkle 4s steps(6) infinite alternate}
 }
+@keyframes blinkEyes {0%,100%{opacity:0}98%{opacity:1}}
 @keyframes breathe {50%{scale:1 1.012}}
 @keyframes petHeart {50%{scale:1.8;translate:0 -65%}}
 @keyframes typeKeys {to{translate:0 .7%}}
