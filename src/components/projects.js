@@ -6,6 +6,7 @@ export const projects = [
         description:
             "An AI-powered meal planning application that delivers personalized meal recommendations through a React frontend and Ruby on Rails REST API, with PostgreSQL for persistent data storage.",
         image: "/projects/mealiably.jpg",
+        thumbnail: "/projects/mealiably.webp",
         tags: [
             "React",
             "Ruby on Rails",
@@ -23,7 +24,8 @@ export const projects = [
         category: "Full-Stack Marketplace",
         description:
             "A mobile-first marketplace featuring searchable listings, category filtering, multi-photo uploads, detailed product listings, and buyer-seller communication with integrated email notifications.",
-        image: "/projects/kanto-finds.png",
+        image: "/projects/kanto-finds-full.webp",
+        thumbnail: "/projects/kanto-finds.webp",
         tags: [
             "Next.js",
             "React",
@@ -42,6 +44,7 @@ export const projects = [
         description:
             "A full-stack real estate platform featuring property listings, customer inquiries, and RESTful APIs powered by Java Spring Boot and PostgreSQL, with cloud deployment through Render and Neon.",
         image: "/projects/real-estate.jpg",
+        thumbnail: "/projects/real-estate.webp",
         tags: [
             "Java",
             "Spring Boot",
@@ -61,7 +64,8 @@ export const projects = [
         category: "Interactive Web Game",
         description:
             "A playful Cat vs. Dog Tic-Tac-Toe game featuring three switchable themes, animated game results, and score tracking. Supports keyboard and mobile touch interactions, with automated unit and end-to-end testing.",
-        image: "/projects/paw-tac-toe.png",
+        image: "/projects/paw-tac-toe-full.webp",
+        thumbnail: "/projects/paw-tac-toe.webp",
         tags: [
             "Next.js",
             "React",
